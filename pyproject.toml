@@ -1,6 +1,6 @@
 [project]
 name = "libreyolo-exporter"
-version = "0.1.0"
+version = "0.1.0-alpha.1"
 description = "Exports the LibreYOLO26 detect and pose models of LibreYOLO to ONNX files and sidecars for skellytracker"
 license = "AGPL-3.0-or-later"
 license-files = ["LICENSE"]
@@ -14,7 +14,7 @@ dependencies = [
 ]
 
 [dependency-groups]
-dev = ["pytest==9.1.1", "freemocap-plugin-kit"]
+dev = ["pytest==9.1.1", "pre-commit==4.7.0", "freemocap-plugin-kit"]
 
 [tool.uv]
 # The lock covers the systems that skellytracker supports.
@@ -25,9 +25,27 @@ environments = [
 ]
 
 [tool.uv.sources]
-freemocap-plugin-kit = { path = "plugin/freemocap_plugin_kit-0.1.0.dev3-py3-none-any.whl" }
+freemocap-plugin-kit = { path = "plugin/freemocap_plugin_kit-0.1.0.dev4-py3-none-any.whl" }
 skellytracker = { git = "https://github.com/domisjustanumber/skellytracker", rev = "92e6a912b92791816b3ad8866fca8845c273f91f" }
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["tools/tests", "tests"]
 pythonpath = [".", "plugin"]
+
+# The declared format versions (implementer-guide.md of skellyspecs). tests/test_skellyspecs.py checks them.
+# The commit is the one that the pinned skellytracker names. No suite: skellytracker is the host, and it runs the
+# conformance suites.
+[tool.skellyspecs]
+repository = "https://github.com/domisjustanumber/skellyspecs"
+commit = "4692c8be4a46ff4c6efc6e8456c4a2ce3f53e16c"
+suite = []
+
+[[tool.skellyspecs.format]]
+id = "model-sidecars"
+writes = "2.0.0-alpha.2"
+written_in = ["libreyolo_exporter/sidecar/build.py"]
+
+[[tool.skellyspecs.format]]
+id = "tracker-pipelines"
+writes = "2.0.0-alpha.3"
+written_in = ["plugin/libreyolo_plugin/describe.py"]

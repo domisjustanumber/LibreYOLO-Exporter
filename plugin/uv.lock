@@ -148,7 +148,7 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
-    { name = "freemocap-plugin-kit", path = "freemocap_plugin_kit-0.1.0.dev3-py3-none-any.whl" },
+    { name = "freemocap-plugin-kit", path = "freemocap_plugin_kit-0.1.0.dev4-py3-none-any.whl" },
     { name = "libreyolo", specifier = "==1.10.0" },
     { name = "numpy", specifier = "==2.5.5" },
     { name = "onnx", specifier = "==1.22.0" },
@@ -163,10 +163,10 @@ requires-dist = [
 
 [[package]]
 name = "freemocap-plugin-kit"
-version = "0.1.0.dev3"
-source = { path = "freemocap_plugin_kit-0.1.0.dev3-py3-none-any.whl" }
+version = "0.1.0.dev4"
+source = { path = "freemocap_plugin_kit-0.1.0.dev4-py3-none-any.whl" }
 wheels = [
-    { filename = "freemocap_plugin_kit-0.1.0.dev3-py3-none-any.whl", hash = "sha256:feb0169f534c5738f6b0e020e04fe1374e64167f4ef3935dd5b1d2e4b79e9676" },
+    { filename = "freemocap_plugin_kit-0.1.0.dev4-py3-none-any.whl", hash = "sha256:ab973bbf386a9d2146ae7ee44d50fbfcd66b168a8bb3345933be6b51edf4a2aa" },
 ]
 
 [package.metadata]
