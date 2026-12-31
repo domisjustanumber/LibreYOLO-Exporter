@@ -1,0 +1,72 @@
+# The converter plugin of FreeMoCap. `python -m freemocap_plugin_kit.pack` makes its zip.
+# The packages are the ones of export-env/, with the packages of the screens.
+[project]
+name = "freemocap-libreyolo-plugin"
+version = "0.1.0"
+description = "Brings a LibreYOLO26 model that you trained into FreeMoCap"
+license = "AGPL-3.0-or-later"
+requires-python = "==3.13.18"
+dependencies = [
+    "freemocap-plugin-kit",
+    "libreyolo==1.10.0",
+    "torch==2.15.0",
+    "torchvision==0.29.2",
+    "numpy==2.5.5",
+    "onnx==1.22.0",
+    "onnxruntime==1.30.0",
+    "pydantic==2.14.3",
+    "pyyaml==6.0.3",
+]
+
+[tool.freemocap.plugin]
+name = "libreyolo"
+title = "LibreYOLO"
+type = "converter"
+summary = "Converts a LibreYOLO26 detect or pose model that you trained, from a file or a training folder on this computer."
+interface = "2.1.0-alpha.1"
+module = "libreyolo_plugin"
+systems = ["windows-x86_64", "linux-x86_64"]
+writes = { sidecar = "2.0.0-alpha.2", pipeline = "2.0.0-alpha.3" }
+
+[tool.freemocap.pack]
+# The modules of the exporter that the plugin imports. `tests/test_plugin.py` checks that the list is complete.
+include = [
+    "../libreyolo_exporter/__init__.py",
+    "../libreyolo_exporter/export/__init__.py",
+    "../libreyolo_exporter/export/checkpoint.py",
+    "../libreyolo_exporter/export/compare.py",
+    "../libreyolo_exporter/export/convert.py",
+    "../libreyolo_exporter/export/graph.py",
+    "../libreyolo_exporter/export/network.py",
+    "../libreyolo_exporter/families/**/*.py",
+    "../libreyolo_exporter/sidecar/__init__.py",
+    "../libreyolo_exporter/sidecar/build.py",
+]
+
+[tool.uv]
+# The CPU wheel of torch for Linux also names the packages of the CUDA wheel. It does not use them.
+exclude-dependencies = [
+    "cuda-bindings",
+    "cuda-toolkit",
+    "nvidia-cudnn-cu13",
+    "nvidia-cusparselt-cu13",
+    "nvidia-nccl-cu13",
+    "nvidia-nvshmem-cu13",
+    "triton",
+]
+# FreeMoCap starts the module from its folder, and a user can move that folder.
+package = false
+environments = [
+    "sys_platform == 'win32' and platform_machine == 'AMD64'",
+    "sys_platform == 'linux' and platform_machine == 'x86_64'",
+]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+freemocap-plugin-kit = { path = "freemocap_plugin_kit-0.1.0.dev3-py3-none-any.whl" }
+torch = { index = "pytorch-cpu" }
+torchvision = { index = "pytorch-cpu" }

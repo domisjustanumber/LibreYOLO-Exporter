@@ -1,0 +1,33 @@
+[project]
+name = "libreyolo-exporter"
+version = "0.1.0"
+description = "Exports the LibreYOLO26 detect and pose models of LibreYOLO to ONNX files and sidecars for skellytracker"
+license = "AGPL-3.0-or-later"
+license-files = ["LICENSE"]
+requires-python = "==3.13.18"
+# skellytracker brings ONNX Runtime. Do not add an onnxruntime package.
+dependencies = [
+    "skellytracker",
+    "numpy==2.5.5",
+    "onnx==1.22.0",
+    "pyyaml==6.0.3",
+]
+
+[dependency-groups]
+dev = ["pytest==9.1.1", "freemocap-plugin-kit"]
+
+[tool.uv]
+# The lock covers the systems that skellytracker supports.
+environments = [
+    "sys_platform == 'darwin' and platform_machine == 'arm64'",
+    "sys_platform == 'linux' and platform_machine == 'x86_64'",
+    "sys_platform == 'win32' and platform_machine == 'AMD64'",
+]
+
+[tool.uv.sources]
+freemocap-plugin-kit = { path = "plugin/freemocap_plugin_kit-0.1.0.dev3-py3-none-any.whl" }
+skellytracker = { git = "https://github.com/domisjustanumber/skellytracker", rev = "92e6a912b92791816b3ad8866fca8845c273f91f" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "plugin"]

@@ -1,0 +1,26 @@
+# Exported files. The ONNX files never go into git or into a bundle.
+*.onnx
+*.onnx.data
+*.ort
+
+# Checkpoints and downloads
+*.pth
+*.pt
+*.ckpt
+
+# Scratch output of export runs and tests, and the pictures of a parity run
+/temp/
+/data/
+plans/
+
+# Secrets and private data. Never commit them.
+.env*
+*.pem
+*.key
+.private-terms
+
+.claude/
+__pycache__/
+*.py[co]
+.venv/
+.pytest_cache/
