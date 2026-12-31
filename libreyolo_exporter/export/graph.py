@@ -25,27 +25,32 @@ def largest_value(fp32: Path, images) -> float:
     """The largest number inside the network for these images, without the sign.
 
     ONNX Runtime calculates much of an fp16 file in float32 on the CPU, so a comparison there does not find a number that
-    is too large for fp16. This reads each float32 result of the fp32 file.
+    is too large for fp16. This reads each float32 result and each weight of the fp32 file. A NaN gives a NaN.
     """
+    import numpy as np
     import onnx
     import onnxruntime
-    from onnx import TensorProto, helper
+    from onnx import TensorProto, helper, numpy_helper
 
     model = onnx.shape_inference.infer_shapes(onnx.load(fp32))
     floats = [v.name for v in model.graph.value_info if v.type.tensor_type.elem_type == TensorProto.FLOAT]
     peaks = []
     for number, name in enumerate(floats):
-        small, peak = f"peak_{number}_abs", f"peak_{number}"
+        small = f"abs_{number}"
         model.graph.node.append(helper.make_node("Abs", [name], [small]))
-        model.graph.node.append(helper.make_node("ReduceMax", [small], [peak], keepdims=0))
-        peaks.append(peak)
+        # ReduceMax can drop a NaN on the CPU, and ReduceSum keeps it.
+        for kind in ("Max", "Sum"):
+            peaks.append(f"{kind}_{number}")
+            model.graph.node.append(helper.make_node(f"Reduce{kind}", [small], peaks[-1:], keepdims=0))
     del model.graph.output[:]
     model.graph.output.extend(helper.make_tensor_value_info(peak, TensorProto.FLOAT, []) for peak in peaks)
     options = onnxruntime.SessionOptions()
     options.graph_optimization_level = onnxruntime.GraphOptimizationLevel.ORT_DISABLE_ALL
     session = onnxruntime.InferenceSession(model.SerializeToString(), options, providers=["CPUExecutionProvider"])
     (graph_input,) = session.get_inputs()
-    return max(float(value) for value in session.run(None, {graph_input.name: images}))
+    found = np.array(session.run(None, {graph_input.name: images}), np.float64)
+    weights = [np.abs(numpy_helper.to_array(t)).max() for t in model.graph.initializer if t.data_type == TensorProto.FLOAT and 0 not in t.dims]
+    return float("nan") if np.isnan(found).any() else float(np.max([*found[::2], *weights]))
 
 
 def ends(path: Path) -> tuple[list[int], list[int]]:

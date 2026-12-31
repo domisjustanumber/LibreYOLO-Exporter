@@ -6,13 +6,27 @@ The files must be in the sidecar folder of the family, under the export root.
 """
 
 import argparse
+import hashlib
 import json
 import tempfile
 import tomllib
 from pathlib import Path
 
+import yaml
+
 from libreyolo_exporter.families import PRECISIONS, load_family, onnx_name, sidecar_path
-from libreyolo_exporter.sidecar.build import build_sidecar, sidecar_bytes
+from libreyolo_exporter.sidecar.build import SCHEMA_VERSION, build_sidecar
+
+
+class _NoAliases(yaml.SafeDumper):
+    def ignore_aliases(self, data) -> bool:
+        return True
+
+
+def sidecar_bytes(sidecar: dict) -> bytes:
+    body = yaml.dump(sidecar, Dumper=_NoAliases, sort_keys=False, allow_unicode=True, width=1000)
+    # The spec wants quotes on the version. PyYAML writes none.
+    return f'schema_version: "{SCHEMA_VERSION}"\n{body}'.encode()
 
 
 def write_sidecar(family, root: Path) -> Path:
@@ -22,7 +36,10 @@ def write_sidecar(family, root: Path) -> Path:
     project = tomllib.loads((Path(__file__).parents[2] / "pyproject.toml").read_text(encoding="utf-8"))["project"]
     lineage = json.loads((root / "lineage" / f"{family.MODEL_ID}.json").read_text(encoding="utf-8"))
     folder = root / family.SIDECAR_FOLDER
-    sizes = [size for size in family.CHECKPOINTS if (folder / onnx_name(family, size, "fp32")).is_file()]
+    for file in lineage["files"]:
+        if hashlib.sha256((root / file["path"]).read_bytes()).hexdigest() != file["sha256"]:
+            raise ValueError(f"{file['path']} is not the file of the lineage record. Run `finalize` again")
+    sizes = dict.fromkeys(file["size"] for file in lineage["files"])
     data = sidecar_bytes(
         build_sidecar(
             {size: {p: folder / onnx_name(family, size, p) for p in PRECISIONS} for size in sizes},

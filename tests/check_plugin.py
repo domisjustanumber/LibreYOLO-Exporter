@@ -48,14 +48,15 @@ INSTALLED = {
     ],
     "pipelines": [{"key": "yolox-rtmw-wholebody@skellytracker", "name": "YOLOX+RTMW", "description": "", "pipeline": PIPELINE}],
 }
-APACHE = {"choice": "Apache-2.0"}
+APACHE = {"license": "Apache-2.0"}
+WORK = "wörk 鼠"  # OpenCV does not open each path of Windows, and the account of a user can have such a name.
 
 
 def launch(folder: Path, answers: list[dict], work: Path, **more):
     script = ScriptedAnswers({"answers": answers, **more})
     python = folder / (".venv/Scripts/python.exe" if os.name == "nt" else ".venv/bin/python")
     with (work / "log.txt").open("w+b") as log:
-        outcome = try_plugin(folder, script, python=str(python), work_folder=work / "work", data_folder=work / "data", log=log)
+        outcome = try_plugin(folder, script, python=str(python), work_folder=work / WORK, data_folder=work / "data", log=log)
         log.seek(0)
         text = log.read().decode("utf-8", "replace")
     for kind, what in script.shown:
@@ -71,15 +72,15 @@ def launch(folder: Path, answers: list[dict], work: Path, **more):
 
 
 def results(work: Path) -> tuple[dict, dict | None]:
-    (sidecar,) = (work / "work/libreyolo").glob("*/*.yaml")
-    pipelines = list((work / "work/pipelines").glob("*.yaml"))
+    (sidecar,) = (work / WORK / "libreyolo").glob("*/*.yaml")
+    pipelines = list((work / WORK / "pipelines").glob("*.yaml"))
     return yaml.safe_load(sidecar.read_text("utf-8")), yaml.safe_load(pipelines[0].read_text("utf-8")) if pipelines else None
 
 
 def case_folder(install: Path, runs: Path, work: Path) -> None:
     """A folder with no model, then a pose model. The user gives too few names, then the right number."""
     answers = [{"choice": "folder"}, {"folder": str(runs)}, {"folder": str(runs / "pose")}, {"points": ["one"]}, {"points": KEYPOINTS},
-               APACHE, {"name": "My figure", "picture": str(runs / "picture.png")}]  # fmt: skip
+               {"name": "My figure", **APACHE, "picture": str(runs / "picture.png")}]  # fmt: skip
     outcome, script = launch(install, answers, work)
     assert outcome.kind == "imported", outcome
     errors = str([what["errors"] for kind, what in script.shown if kind == "screen"])
@@ -96,8 +97,8 @@ def case_file(install: Path, runs: Path, work: Path) -> None:
     picture, model = work / "Bild é 鼠.png", work / "Modell é 鼠.pt"
     shutil.copy(runs / "picture.png", picture)
     shutil.copy(runs / "detect/weights/best.pt", model)
-    answers = [{"choice": "file"}, {"file": str(model)}, APACHE, {"choice": INSTALLED["pipelines"][0]["key"]}, {"choice": 1},
-               {"name": "Taken"}, {"name": "Finder", "picture": str(picture)}]  # fmt: skip
+    answers = [{"choice": "file"}, {"file": str(model)}, {"choice": INSTALLED["pipelines"][0]["key"]}, {"choice": 1},
+               {"name": "Taken", **APACHE}, {"name": "Finder", **APACHE, "picture": str(picture)}]  # fmt: skip
     outcome, _ = launch(install, answers, work, taken_names=["taken"], **INSTALLED)
     assert outcome.kind == "imported", outcome
     sidecar, pipeline = results(work)
@@ -109,8 +110,8 @@ def case_file(install: Path, runs: Path, work: Path) -> None:
 
 def case_alone(install: Path, runs: Path, work: Path) -> None:
     """A box model with no pipeline that can use it, an unknown license, and a file that is not a picture."""
-    answers = [{"choice": "folder"}, {"folder": str(runs / "detect")}, {"choice": "unknown"},
-               {"name": "Alone", "picture": str(runs / "detect/weights/best.pt")}, {"name": "Alone"}]  # fmt: skip
+    answers = [{"choice": "folder"}, {"folder": str(runs / "detect")},
+               {"name": "Alone", "license": "unknown", "picture": str(runs / "detect/weights/best.pt")}, {"name": "Alone", "license": "unknown"}]  # fmt: skip
     outcome, script = launch(install, answers, work)
     assert outcome.kind == "imported", outcome
     assert results(work)[1] is None and "not a picture" in str(script.shown)
@@ -118,25 +119,32 @@ def case_alone(install: Path, runs: Path, work: Path) -> None:
 
 
 def case_coco(install: Path, runs: Path, work: Path) -> None:
-    """A model with 17 keypoints gets the names, the schema and the lines of COCO17 when the user changes nothing."""
-    outcome, _ = launch(install, [{"choice": "folder"}, {"folder": str(runs / "coco")}, {}, APACHE, {"name": "Body"}], work)
+    """A model with 17 keypoints gets the names, the schema and the lines of COCO17 only when the user says so."""
+    outcome, _ = launch(install, [{"choice": "folder"}, {"folder": str(runs / "coco")}, {"choice": "coco"}, {"name": "Body", **APACHE}], work)
     assert outcome.kind == "imported", outcome
     keypoint = results(work)[0]["keypoint"]
     assert keypoint["landmark_schema"] == "COCO17" and len(keypoint["skeletons"][0]["edges"]) == 19
-    assert not (work / "work/landmark_schemas").exists()
+    assert not (work / WORK / "landmark_schemas").exists()
 
 
-def refused(install: Path, work: Path, file: Path, words: str) -> None:
-    outcome, _ = launch(install, [{"choice": "file"}, {"file": str(file)}], work)
-    assert outcome.kind == "failed" and words in outcome.message, outcome
+def case_animal(install: Path, runs: Path, work: Path) -> None:
+    """A model with 17 other points does not become a human."""
+    answers = [{"choice": "folder"}, {"folder": str(runs / "coco")}, {"choice": "other"}, {}, {"name": "Horse", **APACHE}]
+    outcome, _ = launch(install, answers, work)
+    assert outcome.kind == "imported", outcome
+    keypoint = results(work)[0]["keypoint"]
+    assert keypoint["landmark_schema"] != "COCO17" and keypoint["point_names"][0] == "point_1" and keypoint["skeletons"] == []
 
 
 def case_other_models(install: Path, runs: Path, work: Path) -> None:
-    """Another task, a file that is no model, and a file that would run code. None of them starts."""
-    for name, words in (("segment.pt", "task segment"), ("yolo9.pt", "family yolo9"), ("text.pt", "cannot be read"), ("code.pt", "cannot be read")):
-        folder = work / name
-        folder.mkdir()
-        refused(install, folder, runs / "bad" / name, words)
+    """Another task, a file that is no model, and a file that would run code. Each shows the screen again, and then a good model works."""
+    bad = {"segment.pt": "task segment", "yolo9.pt": "family yolo9", "text.pt": "cannot be read", "code.pt": "cannot be read"}
+    answers = [{"choice": "file"}, *({"file": str(runs / "bad" / name)} for name in bad), {"file": str(runs / "detect/weights/best.pt")},
+               {"name": "Good", "license": "MIT"}]  # fmt: skip
+    outcome, script = launch(install, answers, work)
+    assert outcome.kind == "imported", outcome
+    errors = [what["errors"]["file"] for kind, what in script.shown if kind == "screen" and "file" in what["errors"]]
+    assert len(errors) == len(bad) and all(words in error for words, error in zip(bad.values(), errors, strict=True)), errors
     assert not (runs / "bad/code-ran").exists()
 
 

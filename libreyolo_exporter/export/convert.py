@@ -13,9 +13,7 @@ def go_offline() -> None:
     os.environ.update(HF_HUB_OFFLINE="1", HF_HUB_DISABLE_TELEMETRY="1")
 
 
-def convert(
-    checkpoint: Checkpoint, network, out: Path, stem: str, *, precisions: tuple[str, ...] = PRECISIONS, batch: int = BATCH, image_size: int | None = None
-) -> dict[str, Path]:
+def convert(checkpoint: Checkpoint, network, out: Path, stem: str, *, batch: int = BATCH) -> dict[str, Path]:
     """Write one ONNX file for each precision. `network` comes from `build_network`, and does not change.
 
     The input and the output are float32 in each file.
@@ -25,11 +23,11 @@ def convert(
     from libreyolo_exporter.export.graph import clean
     from libreyolo_exporter.export.network import RowsNetwork
 
-    side = image_size or checkpoint.image_size
+    side = checkpoint.image_size
     out.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=out) as work:  # an error leaves no file in `out`
         done = {}
-        for precision in precisions:
+        for precision in PRECISIONS:
             path = Path(work, file_name(stem, precision, batch))
             rows = RowsNetwork(network, checkpoint.size, side, half=precision == "fp16")
             with torch.no_grad():

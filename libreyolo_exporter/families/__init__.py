@@ -13,7 +13,6 @@ SIZES = ("n", "s", "m", "l", "xl")
 PRECISIONS = ("fp32", "fp16")
 BATCH = 3  # The published batch.
 BATCHES = (1, 2, BATCH, 6)  # The other batches only verify the batch conversion.
-IMAGE_SIZE = 640
 STRIDE = 32  # An image size must be a multiple of it.
 OPSET = 18
 

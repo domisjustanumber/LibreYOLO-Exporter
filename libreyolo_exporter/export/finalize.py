@@ -17,6 +17,9 @@ import onnx
 
 from libreyolo_exporter.families import BATCH, BATCHES, PRECISIONS, SIZES, UPSTREAM, load_family, onnx_name
 
+# What the export changes in the network of LibreYOLO, and how it makes an fp16 file. The two are the same for each file.
+GRAPH_CHANGES = [{"change": "output_rows", "decision": "0001"}]
+FP16 = {"tool": "libreyolo ExportWrapper.half()", "version": UPSTREAM["version"], "float32": "the boxes, the scores, the keypoints, the input and the output"}
 CHECKPOINT_URL = "https://huggingface.co/LibreYOLO/{repo}/resolve/main/{file}"
 
 
@@ -54,6 +57,8 @@ def finalize(family, runs: list[Path], root: Path, commit: str, sizes=SIZES) -> 
                 "export_tool": f"{model.producer_name} {model.producer_version}",
                 "opset": model.opset_import[0].version,
                 "ir_version": model.ir_version,
+                "graph_changes": GRAPH_CHANGES,
+                "fp16_conversion": FP16 if precision == "fp16" else None,
                 "published": None,  # The verdict of the batch-conversion check sets it.
             }
         )

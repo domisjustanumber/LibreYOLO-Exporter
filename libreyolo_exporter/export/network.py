@@ -15,7 +15,8 @@ class RowsNetwork(torch.nn.Module):
     A row has the best class of its cell. LibreYOLO can report a second class of the same cell.
     A pose model has the 300 best cells. LibreYOLO reports the class score joined with the quality that the network expects of
     its keypoints, but it applies its score limit to both the class score and the joined score. A host has one score for its
-    limit, so the row has the lower of the two. Each limit then gives the same detections as in LibreYOLO.
+    limit, so the row has the lower of the two. Each limit then gives almost the same detections as in LibreYOLO: decision 0001
+    has the exceptions.
     """
 
     def __init__(self, network, size: str, image_size: int, half: bool = False):

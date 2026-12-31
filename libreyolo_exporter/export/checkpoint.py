@@ -15,10 +15,6 @@ MAX_IMAGE_SIZE = 4096
 MAX_COUNT = 10_000  # of classes and of keypoints. A hostile file must not ask for a network that fills the memory.
 
 
-class UnsupportedError(ValueError):
-    """The checkpoint is good, but the exporter cannot use the model. The text is a sentence part for the user."""
-
-
 @dataclass(frozen=True)
 class Checkpoint:
     size: str
@@ -56,29 +52,27 @@ def read_checkpoint(path: Path) -> Checkpoint:
 def _checked(content: dict, tensor: type) -> Checkpoint:
     family, task, size = (content.get(key) for key in ("model_family", "task", "size"))
     if family != LIBRARY_FAMILY:
-        raise UnsupportedError(f"it is a model of the family {_text(family)}. Only LibreYOLO26 is supported")
+        raise ValueError(f"it is a model of the family {_text(family)}. Only LibreYOLO26 is supported")
     if task not in TASKS:
-        raise UnsupportedError(f"it is a LibreYOLO26 model for the task {_text(task)}. Only detect and pose are supported")
+        raise ValueError(f"it is a LibreYOLO26 model for the task {_text(task)}. Only detect and pose are supported")
     if size not in SIZES:
         raise ValueError(f"its size is {_text(size)}, which is not a size of LibreYOLO26")
     if content.get("channels") not in (None, 3) or content.get("input_profile") is not None:
-        raise UnsupportedError("it does not take color pictures, and FreeMoCap gives only these")
+        raise ValueError("it does not take color pictures, and FreeMoCap gives only these")
     count, names = content.get("nc"), content.get("names")
     if not _whole(count, 1, MAX_COUNT) or type(names) is not dict or set(names) != set(range(count)):
         raise ValueError("it does not have one name for each class")
     classes = [names[number] for number in range(count)]
-    if not all(type(name) is str and name.strip() for name in classes):
-        raise ValueError("a class has no name")
-    if twice := sorted({name for name in classes if classes.count(name) > 1}):
-        raise ValueError(f"two classes have the name {twice[0]}")
+    if not all(type(name) is str for name in classes):
+        raise ValueError("the name of a class is not a text")
     keypoints = content.get("num_keypoints", 0) if task == "pose" else 0
     if task == "pose" and not _whole(keypoints, 1, MAX_COUNT):
         raise ValueError("it does not say how many keypoints it has")
     image_size = content.get("imgsz")
     if any(content.get(key) not in (None, image_size) for key in ("imgsz_h", "imgsz_w")):
-        raise UnsupportedError("its pictures are not square")
+        raise ValueError("its pictures are not square")
     if not _whole(image_size, STRIDE, MAX_IMAGE_SIZE) or image_size % STRIDE:
-        raise UnsupportedError(f"its image size is {_text(image_size)}, which is not a multiple of {STRIDE}")
+        raise ValueError(f"its image size is {_text(image_size)}, which is not a multiple of {STRIDE}")
     weights = content["model"]
     if not isinstance(weights, dict) or not all(type(key) is str and type(value) is tensor for key, value in weights.items()):
         raise ValueError("its weights have a wrong form")

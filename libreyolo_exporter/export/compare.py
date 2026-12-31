@@ -23,45 +23,45 @@ class NoResultError(ValueError):
 
 
 class Original:
-    """LibreYOLO itself, with the network of a checkpoint."""
+    """LibreYOLO itself: its network, its export wrapper and its postprocess, with the two facts of an output row put in."""
 
     def __init__(self, checkpoint: Checkpoint, network):
-        from libreyolo.models.libreyolo26.model import LibreYOLO26
-
-        # With no path it makes a network with random weights, and downloads nothing. The real network then replaces it.
-        self.model = LibreYOLO26(None, size=checkpoint.size, nb_classes=len(checkpoint.classes), task=checkpoint.task, device="cpu")
-        self.model.model, self.model.num_keypoints = network, checkpoint.keypoints
-        self.model.names = dict(enumerate(checkpoint.classes))
-        self.side = checkpoint.image_size
-
-    def detect(self, picture: np.ndarray, score: float) -> np.ndarray:
-        """The detections of an RGB picture as rows, in pixels of the picture.
-
-        For a pose model the score is the lower of the score of LibreYOLO and the class score (see `RowsNetwork`).
-        """
-        # A tuple keeps the square input of the ONNX file. With a number, LibreYOLO takes the smallest rectangle.
-        found = self.model.predict(picture, conf=score, iou=IOU_THRESHOLD, imgsz=(self.side, self.side), color_format="rgb")
-        found = found[0] if isinstance(found, list) else found
-        boxes = found.boxes
-        columns = [boxes.xyxy, boxes.conf[:, None], boxes.cls[:, None]]
-        if found.keypoints is not None:
-            columns.append(found.keypoints.data.reshape(len(boxes.conf), -1))
-        rows = np.column_stack([np.asarray(column, dtype=np.float64) for column in columns])
-        if self.model.task == "pose" and len(rows):
-            rows[:, 4] = np.minimum(rows[:, 4], self._class_scores(picture, rows))
-        return rows
-
-    def _class_scores(self, picture: np.ndarray, rows: np.ndarray) -> np.ndarray:
-        """The class score of the cell that made each row. LibreYOLO does not report it."""
-        import torch
         from libreyolo.models.libreyolo26.nn import ExportWrapper
 
+        self.task, self.size, self.side = checkpoint.task, checkpoint.size, checkpoint.image_size
+        self.network = ExportWrapper(network, (self.side, self.side)).eval()
+
+    def detect(self, picture: np.ndarray, score: float) -> np.ndarray:
+        """The detections of an RGB picture as rows, in pixels of the picture."""
+        import torch
+        from libreyolo.postprocess.libreyolo26 import postprocess
+
         with torch.no_grad():
-            boxes, scores, *_ = ExportWrapper(self.model.model, (self.side, self.side))(torch.from_numpy(prepare(picture, self.side))[None])
-        cells = np.column_stack([boxes[0].double().numpy(), np.zeros((boxes.shape[1], 2))])
-        cells = to_picture(cells, picture, self.side)[:, :4]
-        nearest = [np.abs(cells - row[:4]).max(axis=1).argmin() for row in rows]
-        return scores[0].double().numpy()[nearest, rows[:, 5].astype(int)]
+            boxes, scores, *pose = self.network(torch.from_numpy(prepare(picture, self.side))[None])
+        best, index = scores.max(-1, keepdim=True)
+        scores = torch.zeros_like(scores).scatter(2, index, best)  # A row has only the best class of its cell.
+        if pose:
+            # The joined score of the lower quality is the lower of the class score and the joined score (see `RowsNetwork`).
+            pose[1] = torch.minimum(pose[1], best)
+        height, width = picture.shape[:2]
+        found = postprocess([boxes, scores, *pose], task=self.task, size=self.size, conf_thres=score, iou_thres=IOU_THRESHOLD,
+                            input_size=self.side, original_size=(width, height))  # fmt: skip
+        columns = [found["boxes"], found["scores"][:, None], found["classes"][:, None]]
+        if pose:
+            columns.append(found["keypoints"].flatten(1))
+        return np.column_stack([np.asarray(column, dtype=np.float64) for column in columns])
+
+
+def read_picture(path: Path) -> np.ndarray | None:
+    """A picture as RGB, or None. `cv2.imread` does not open each path of Windows."""
+    import cv2
+
+    try:
+        data = np.fromfile(path, np.uint8)
+        picture = cv2.imdecode(data, cv2.IMREAD_COLOR) if data.size else None
+    except (OSError, cv2.error):  # A file that another program holds, or a picture above the limit of OpenCV.
+        return None
+    return None if picture is None else cv2.cvtColor(picture, cv2.COLOR_BGR2RGB)
 
 
 def prepare(picture: np.ndarray, side: int) -> np.ndarray:
@@ -96,12 +96,12 @@ def select(rows: np.ndarray, score: float) -> np.ndarray:
     rows = rows[np.argsort(-rows[:, 4], kind="stable")]
     kept = []
     for row in rows:
-        if not any(row[5] == other[5] and _overlap(row, other) > IOU_THRESHOLD for other in kept):
+        if not any(row[5] == other[5] and overlap(row, other) > IOU_THRESHOLD for other in kept):
             kept.append(row)
     return np.array(kept).reshape(-1, rows.shape[1])
 
 
-def _overlap(a: np.ndarray, b: np.ndarray) -> float:
+def overlap(a: np.ndarray, b: np.ndarray) -> float:
     shared = np.prod(np.maximum(0, np.minimum(a[2:4], b[2:4]) - np.maximum(a[:2], b[:2])))
     areas = np.prod(a[2:4] - a[:2]) + np.prod(b[2:4] - b[:2])
     return float(shared / (areas - shared)) if shared else 0.0
@@ -140,11 +140,13 @@ def compare(original: Original, files: dict[str, Path], picture: np.ndarray, bat
     guesses = theirs if len(theirs) else original.detect(picture, WEAK)
     if not len(guesses):
         raise NoResultError("the original model finds nothing in this picture")
-    images = np.stack([prepare(picture, side)] * batch)
+    prepared = prepare(picture, side)
+    # The picture is the last of the batch, after mirrored ones. A file that mixes the pictures then gives other rows.
+    images = np.stack([prepared[..., ::-1]] * (batch - 1) + [prepared])
     scale = side / max(picture.shape[:2])
     result = {"original": {"detections": theirs}}
     for precision, file in files.items():
-        rows = to_picture(run_onnx(file, images)[-1], picture, side)  # The last of the batch: a wrong batch step shows there.
+        rows = to_picture(run_onnx(file, images)[-1], picture, side)
         worst = difference(guesses[np.argsort(-guesses[:, 4])[:STRONGEST]], rows, scale)
         good = all(worst[kind] <= limit for kind, limit in LIMITS[precision].items())
         if precision == "fp16" and "fp32" in files:
@@ -154,7 +156,7 @@ def compare(original: Original, files: dict[str, Path], picture: np.ndarray, bat
     return result
 
 
-def draw(picture: np.ndarray, rows: np.ndarray, classes: list[str]) -> np.ndarray:
+def draw(picture: np.ndarray, rows: np.ndarray, classes: list[str | None]) -> np.ndarray:
     """The RGB picture with a box, a class and the keypoints of each row."""
     import cv2
 
@@ -164,7 +166,7 @@ def draw(picture: np.ndarray, rows: np.ndarray, classes: list[str]) -> np.ndarra
         x1, y1, x2, y2 = (int(round(value)) for value in row[:4])
         cv2.rectangle(shown, (x1, y1), (x2, y2), (255, 90, 0), line)
         name = classes[int(row[5])]
-        text = f"{name if name.isascii() else int(row[5])} {row[4]:.2f}"  # OpenCV has only ASCII letters.
+        text = f"{name if name and name.isascii() else int(row[5])} {row[4]:.2f}"  # OpenCV has only ASCII letters.
         cv2.putText(shown, text, (x1, max(12, y1 - 4)), cv2.FONT_HERSHEY_SIMPLEX, 0.45 * line, (255, 90, 0), line, cv2.LINE_AA)
         for x, y, score in row[len(FIELDS) :].reshape(-1, len(POINT_FIELDS)):
             cv2.circle(shown, (int(round(x)), int(round(y))), 2 * line, (0, 200, 80) if score >= 0.5 else (150, 150, 150), -1)

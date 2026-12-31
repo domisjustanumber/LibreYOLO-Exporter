@@ -2,12 +2,15 @@
 
 import contextlib
 import tempfile
+from dataclasses import replace
 from pathlib import Path
+from typing import Literal
 
 from freemocap_plugin_kit import Host, PluginError, connect, converter
 from pydantic import BaseModel, DirectoryPath, Field, FilePath, field_validator
 
 from libreyolo_exporter.export.checkpoint import build_network, find_checkpoint, read_checkpoint
+from libreyolo_exporter.export.compare import NoResultError, Original, compare, draw, read_picture
 from libreyolo_exporter.export.convert import convert, go_offline
 from libreyolo_exporter.families import BATCH
 from libreyolo_plugin.describe import COCO17, PLUGIN, describe
@@ -38,28 +41,44 @@ class ChooseModelFile(BaseModel):
         return find_checkpoint(file)
 
 
-def get_model(host: Host) -> tuple[Path, str]:
-    """The checkpoint that the user chooses, and a name for it."""
+def get_model(host: Host):
+    """The checkpoint that the user chooses, its network, and a name for it. A model that cannot be used shows the screen again."""
     source = host.choose(
         "Where is your model?",
         {"folder": "In a training folder", "file": "In a .pt file"},
         "FreeMoCap can use a LibreYOLO26 model that finds boxes (detect) or keypoints (pose).",
     )
-    if source == "folder":
-        folder = host.ask(ChooseTrainingFolder).folder
-        return find_checkpoint(folder), folder.resolve().name
-    file = host.ask(ChooseModelFile).file
-    return file, file.stem
+    found = []
+
+    def refuse(answer: BaseModel) -> dict[str, str]:
+        host.progress(None, "Reading the model")
+        try:
+            checkpoint = read_checkpoint(find_checkpoint(getattr(answer, source)))
+            checkpoint = replace(checkpoint, classes=converter.class_names(checkpoint.classes))
+            found[:] = checkpoint, build_network(checkpoint)
+        except ValueError as error:
+            return {source: f"FreeMoCap cannot use this model: {str(error).rstrip('.')}."}
+        return {}
+
+    path = getattr(host.ask(ChooseTrainingFolder if source == "folder" else ChooseModelFile, refuse), source)
+    return *found, path.resolve().name if source == "folder" else path.stem
 
 
 def ask_points(host: Host, count: int) -> list[str]:
-    known = count == len(COCO17)
-    hint = "These are the names of the COCO body points. Change them if your model has other points." if known else ""
+    if count == len(COCO17):
+        # The file does not tell it, and a wrong guess makes a human of an animal.
+        kind = host.choose(
+            "Which points does your model find?",
+            {"coco": "The 17 body points of a person in COCO", "other": "Other points"},
+            "A LibreYOLO model does not hold the names of its keypoints.",
+        )
+        if kind == "coco":
+            return COCO17
 
     class NameTheKeypoints(BaseModel):
-        __doc__ = f"A LibreYOLO model does not hold the names of its {count} keypoints. Give one name on each line, in the order of your training data. {hint}".strip()
+        __doc__ = f"A LibreYOLO model does not hold the names of its {count} keypoints. Give one name on each line, in the order of your training data."
 
-        points: list[str] = Field(COCO17 if known else [f"point_{number}" for number in range(1, count + 1)], title="Keypoints")
+        points: list[str] = Field([f"point_{number}" for number in range(1, count + 1)], title="Keypoints")
 
         @field_validator("points")
         @classmethod
@@ -71,32 +90,15 @@ def ask_points(host: Host, count: int) -> list[str]:
     return host.ask(NameTheKeypoints).points
 
 
-def ask_license(host: Host) -> str:
-    return host.choose(
-        "Which license does your model have?",
-        converter.LICENSES,
-        "The published LibreYOLO26 models have the license Apache-2.0. For a model that you trained, you choose. FreeMoCap writes the license in the model.",
-    )
-
-
-def read_picture(path: Path):
-    """A picture as RGB, or None. `cv2.imread` does not open each path of Windows."""
-    import cv2
-    import numpy as np
-
-    try:
-        data = np.fromfile(path, np.uint8)
-        picture = cv2.imdecode(data, cv2.IMREAD_COLOR) if data.size else None
-    except (OSError, cv2.error):  # A file that another program holds, or a picture above the limit of OpenCV.
-        return None
-    return None if picture is None else cv2.cvtColor(picture, cv2.COLOR_BGR2RGB)
-
-
 def ask_details(host: Host, suggested: str):
     class NameTheModel(BaseModel):
         """The plugin converts the model, and then compares it with the original on one picture."""
 
         name: str = Field(suggested[:40], title="Name", min_length=1, max_length=40)
+        license: Literal[tuple(converter.LICENSES)] = Field(
+            title="License of your model",
+            description="The published LibreYOLO26 models have the license Apache-2.0. For a model that you trained, you choose.",
+        )
         picture: FilePath | None = Field(
             None,
             title="A picture for the comparison",
@@ -126,8 +128,6 @@ def check(host: Host, checkpoint, network, files: dict[str, Path], picture_file:
     import numpy as np
     from libreyolo import SAMPLE_IMAGE
 
-    from libreyolo_exporter.export.compare import NoResultError, Original, compare, draw
-
     picture = read_picture(picture_file or Path(SAMPLE_IMAGE))
     host.progress(0.6, "Comparing the converted model with the original")
     try:
@@ -144,7 +144,8 @@ def check(host: Host, checkpoint, network, files: dict[str, Path], picture_file:
     shown = np.concatenate(shown, axis=1)
     scale = min(1.0, 1600 / shown.shape[1])
     shown = cv2.resize(shown, None, fx=scale, fy=scale, interpolation=cv2.INTER_AREA)
-    cv2.imwrite(str(host.work_folder / "comparison.jpg"), cv2.cvtColor(shown, cv2.COLOR_RGB2BGR))
+    # `cv2.imwrite` does not open each path of Windows, and tells it only with its result.
+    cv2.imencode(".jpg", cv2.cvtColor(shown, cv2.COLOR_RGB2BGR))[1].tofile(host.work_folder / "comparison.jpg")
     host.show_picture("comparison.jpg", "Left: the original model. Right: the converted model.")
     found = f"Objects that the original finds in the picture: {count}" if count else "The original finds nothing in the picture, so its weak guesses were compared"
     host.notice(f"{found}. The converted model agrees within {fp32['pixels']:.2f} pixels.")
@@ -158,16 +159,8 @@ def check(host: Host, checkpoint, network, files: dict[str, Path], picture_file:
 def main() -> None:
     go_offline()
     with connect() as host, tempfile.TemporaryDirectory(dir=host.work_folder, ignore_cleanup_errors=True) as scratch, contextlib.chdir(scratch):
-        path, name = get_model(host)
-        host.progress(None, "Reading the model")
-        try:
-            checkpoint = read_checkpoint(path)
-            network = build_network(checkpoint)
-        except ValueError as error:
-            raise PluginError(f"FreeMoCap cannot use this model: {error}.") from error
-
+        checkpoint, network, name = get_model(host)
         points = ask_points(host, checkpoint.keypoints) if checkpoint.keypoints else None
-        license_id = ask_license(host)
         place = None if points else converter.ask_detector_place(host, checkpoint.classes)
         details = ask_details(host, name)
 
@@ -179,7 +172,7 @@ def main() -> None:
         files = check(host, checkpoint, network, files, details.picture)
 
         host.progress(0.95, "Writing the files")
-        host.done(**describe(host.work_folder, details.name, files, size, checkpoint.classes, points, place, license_id))
+        host.done(**describe(host.work_folder, details.name, files, size, checkpoint.classes, points, place, details.license))
 
 
 if __name__ == "__main__":

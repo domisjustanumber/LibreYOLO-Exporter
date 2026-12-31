@@ -40,9 +40,8 @@ def rows_of(found) -> np.ndarray:
     columns = [found.boxes, np.asarray(found.scores)[:, None], np.asarray(found.class_indices)[:, None]]
     if found.keypoints is not None:
         points = np.concatenate([found.keypoints.keypoints, found.keypoints.raw_scores[..., None]], axis=-1)
-        columns.append(points.reshape(len(points), -1))
-    width = sum(column.shape[-1] for column in columns)
-    return np.column_stack(columns).astype(np.float64).reshape(-1, width)
+        columns.append(points.reshape(len(points), points.shape[1] * len(POINT_FIELDS)))
+    return np.column_stack(columns).astype(np.float64)
 
 
 def match(theirs: np.ndarray, ours: np.ndarray, scale: float) -> dict[str, float]:
@@ -65,11 +64,7 @@ def match(theirs: np.ndarray, ours: np.ndarray, scale: float) -> dict[str, float
 
 def without_nms(detector):
     """A detector with the same session that gives each row, in pixels of the picture."""
-    from dataclasses import replace
-
-    decode = detector.sidecar.object.decode
-    changes = {"selection": "none", "nms": None}
-    decode = decode.model_copy(update=changes) if hasattr(decode, "model_copy") else replace(decode, **changes)
+    decode = detector.sidecar.object.decode.model_copy(update={"selection": "none", "nms": None})
     return type(detector)(detector.sidecar, detector.size, detector.precision, detector.session, decode)
 
 

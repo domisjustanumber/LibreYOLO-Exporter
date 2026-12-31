@@ -6,8 +6,6 @@ The values here are of the library LibreYOLO: they are the same for each model o
 import hashlib
 from pathlib import Path
 
-import yaml
-
 from libreyolo_exporter.export.graph import ends
 from libreyolo_exporter.families import (
     BATCH,
@@ -123,14 +121,3 @@ def _size(size: str, files: dict[str, Path], columns: int) -> dict:
             "output_shapes": [output],
         },
     }
-
-
-class _NoAliases(yaml.SafeDumper):
-    def ignore_aliases(self, data) -> bool:
-        return True
-
-
-def sidecar_bytes(sidecar: dict) -> bytes:
-    body = yaml.dump(sidecar, Dumper=_NoAliases, sort_keys=False, allow_unicode=True, width=1000)
-    # The spec wants quotes on the version. PyYAML writes none.
-    return f'schema_version: "{SCHEMA_VERSION}"\n{body}'.encode()

@@ -3,7 +3,7 @@
 MODEL_ID = "libreyolo26"
 TASK = "detect"
 # size: (checkpoint, its SHA-256). The pages on Hugging Face give the same values (2026-12-31).
-CHECKPOINTS: dict[str, tuple[str, str | None]] = {
+CHECKPOINTS: dict[str, tuple[str, str]] = {
     "n": ("LibreYOLO26n.pt", "a522e29901d2fa6c80ef530dec8d301d37ffdcedd8f2262ef865f6e378ffe74c"),
     "s": ("LibreYOLO26s.pt", "183c9d093c42d5725284bcf75d58907667f4683f7c7097f1aceab0921425b09d"),
     "m": ("LibreYOLO26m.pt", "2f90603108f2a107098043fce4c2e9032c7547bb534378b99f745437fd05b843"),

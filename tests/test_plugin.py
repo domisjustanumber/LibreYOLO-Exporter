@@ -63,7 +63,6 @@ def test_the_zip_has_each_module_that_it_imports(tmp_path):
     # A copy, so the test needs no lock and no commit. The real `pack` command demands both.
     for folder in ("plugin", "libreyolo_exporter"):
         shutil.copytree(ROOT / folder, tmp_path / folder, ignore=shutil.ignore_patterns(".venv", "__pycache__"))
-    (tmp_path / "plugin/uv.lock").touch()
     with zipfile.ZipFile(pack(tmp_path / "plugin", tmp_path / "zip")) as archive:
         names = set(archive.namelist())
         code = {name: archive.read(name).decode() for name in names if name.endswith(".py")}
