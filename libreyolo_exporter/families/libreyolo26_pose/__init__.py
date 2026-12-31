@@ -5,8 +5,14 @@ from libreyolo_exporter.families.libreyolo26_detect import WEIGHTS_LICENSE as WE
 
 MODEL_ID = "libreyolo26-coco17"
 TASK = "pose"
-# size: (checkpoint, its SHA-256). None: nobody has checked the file yet, and the export then refuses it.
-CHECKPOINTS: dict[str, tuple[str, str | None]] = {size: (f"LibreYOLO26{size}-pose.pt", None) for size in ("n", "s", "m", "l", "xl")}
+# size: (checkpoint, its SHA-256). The pages on Hugging Face give the same values (2026-12-31).
+CHECKPOINTS: dict[str, tuple[str, str | None]] = {
+    "n": ("LibreYOLO26n-pose.pt", "dcce90baa3e52ad3f253fae0ea3eaf40251a78cb30ef9fd803fd1e29592fbba9"),
+    "s": ("LibreYOLO26s-pose.pt", "5c91480edc0d518a2482263e9efdfe658e0c5f67950e9e88706f525ff074893d"),
+    "m": ("LibreYOLO26m-pose.pt", "c3e1209327ad5ac4f9ff65f2e89f68d2a14ece85774dba0443f1e176d94f2e95"),
+    "l": ("LibreYOLO26l-pose.pt", "47d8b6d8028870860a65e0d4b0807883fc0a4bf9ff55da54826cff1e716d3cfa"),
+    "xl": ("LibreYOLO26xl-pose.pt", "3f24391fd8ea17a66fe6e4f92e0bf23c3120712445a69d7e8ec03e21a471b433"),
+}
 
 DISPLAY_NAME = "LibreYOLO26 Pose"
 SIDECAR_FOLDER = "detectors/keypoint_detectors/libreyolo26/coco17"
