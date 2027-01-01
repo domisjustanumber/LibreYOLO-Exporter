@@ -41,8 +41,7 @@ class Original:
         best, index = scores.max(-1, keepdim=True)
         scores = torch.zeros_like(scores).scatter(2, index, best)  # A row has only the best class of its cell.
         if pose:
-            # The joined score of the lower quality is the lower of the class score and the joined score (see `RowsNetwork`).
-            pose[1] = torch.minimum(pose[1], best)
+            pose[1] = best  # The joined score is then the class score, which is the score of a row.
         height, width = picture.shape[:2]
         found = postprocess([boxes, scores, *pose], task=self.task, size=self.size, conf_thres=score, iou_thres=IOU_THRESHOLD,
                             input_size=self.side, original_size=(width, height))  # fmt: skip

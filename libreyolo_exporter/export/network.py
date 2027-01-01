@@ -6,7 +6,6 @@ with keypoints, so this module puts them in one row: the box, the score, the cla
 
 import torch
 from libreyolo.models.libreyolo26.nn import ExportWrapper
-from libreyolo.postprocess.libreyolo26 import fuse_quality
 
 
 class TwoByTwoMax(torch.nn.Module):
@@ -21,16 +20,15 @@ class RowsNetwork(torch.nn.Module):
     """Takes [B, 3, S, S] in RGB from 0 to 1, in float32 also in the fp16 file. Gives [B, rows, 6 + 3 * keypoints] in float32.
 
     A row has the best class of its cell. LibreYOLO can report a second class of the same cell.
-    A pose model has the 300 best cells. LibreYOLO reports the class score joined with the quality that the network expects of
-    its keypoints, but it applies its score limit to both the class score and the joined score. A host has one score for its
-    limit, so the row has the lower of the two. Each limit then gives almost the same detections as in LibreYOLO: ADR-D3TV
-    has the exceptions.
+    A pose model has the 300 best cells. The score of its row is the class score, as in the files of Ultralytics YOLO26, and each
+    keypoint has its own score. LibreYOLO reports the class score joined with the quality that the network expects of the
+    keypoints. The class score alone finds the same persons (ADR-D3TV).
     """
 
-    def __init__(self, network, size: str, image_size: int, half: bool = False):
+    def __init__(self, network, image_size: int, half: bool = False):
         super().__init__()
         self.inner = ExportWrapper(network, (image_size, image_size)).eval()
-        self.size, self.pose, self.is_half = size, network.task == "pose", half
+        self.is_half = half
         for block in list(self.inner.modules()):
             pool = getattr(block, "pool", None)
             if isinstance(pool, torch.nn.MaxPool2d) and (pool.kernel_size, pool.stride, pool.padding) == (2, 1, 0):
@@ -42,8 +40,6 @@ class RowsNetwork(torch.nn.Module):
         boxes, scores, *pose = self.inner(images.half() if self.is_half else images)
         score, best = scores.topk(1, dim=-1)  # one node, which each GPU EP has
         rows = [boxes, score, best.to(boxes.dtype)]
-        if self.pose:
-            keypoints, quality = pose
-            rows[1] = torch.minimum(score, fuse_quality(score, quality, "pose", self.size))
-            rows.append(keypoints.flatten(2))
+        if pose:
+            rows.append(pose[0].flatten(2))  # the second output is the quality
         return torch.cat(rows, dim=-1)

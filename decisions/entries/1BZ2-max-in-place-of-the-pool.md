@@ -1,6 +1,6 @@
 # 1BZ2 — Maximum nodes in place of the 2 x 2 pool of the first block
 
-**Status:** proposed, 2026-12-31. The user decides it in the graph review.
+**Status:** accepted, 2026-12-31 (user).
 
 ## Decision
 

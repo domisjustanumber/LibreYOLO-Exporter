@@ -29,7 +29,7 @@ def convert(checkpoint: Checkpoint, network, out: Path, stem: str, *, batch: int
         done = {}
         for precision in PRECISIONS:
             path = Path(work, file_name(stem, precision, batch))
-            rows = RowsNetwork(network, checkpoint.size, side, half=precision == "fp16")
+            rows = RowsNetwork(network, side, half=precision == "fp16")
             images = torch.zeros(batch, 3, side, side)
             with torch.no_grad():
                 shape = rows(images).shape
