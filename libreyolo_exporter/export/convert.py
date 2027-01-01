@@ -30,10 +30,12 @@ def convert(checkpoint: Checkpoint, network, out: Path, stem: str, *, batch: int
         for precision in PRECISIONS:
             path = Path(work, file_name(stem, precision, batch))
             rows = RowsNetwork(network, checkpoint.size, side, half=precision == "fp16")
+            images = torch.zeros(batch, 3, side, side)
             with torch.no_grad():
+                shape = rows(images).shape
                 torch.onnx.export(
-                    rows, (torch.zeros(batch, 3, side, side),), str(path), dynamo=False, opset_version=OPSET, input_names=[INPUT], output_names=[OUTPUT]
+                    rows, (images,), str(path), dynamo=False, opset_version=OPSET, input_names=[INPUT], output_names=[OUTPUT]
                 )
-            clean(path)
+            clean(path, shape)
             done[precision] = path
         return {precision: path.replace(out / path.name) for precision, path in done.items()}

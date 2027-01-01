@@ -9,6 +9,14 @@ from libreyolo.models.libreyolo26.nn import ExportWrapper
 from libreyolo.postprocess.libreyolo26 import fuse_quality
 
 
+class TwoByTwoMax(torch.nn.Module):
+    """`MaxPool2d(2, stride=1)` without a pool node: TensorRT gives wrong numbers for that node (ADR-1BZ2)."""
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        x = torch.maximum(x[:, :, :-1], x[:, :, 1:])
+        return torch.maximum(x[..., :-1], x[..., 1:])
+
+
 class RowsNetwork(torch.nn.Module):
     """Takes [B, 3, S, S] in RGB from 0 to 1, in float32 also in the fp16 file. Gives [B, rows, 6 + 3 * keypoints] in float32.
 
@@ -23,6 +31,10 @@ class RowsNetwork(torch.nn.Module):
         super().__init__()
         self.inner = ExportWrapper(network, (image_size, image_size)).eval()
         self.size, self.pose, self.is_half = size, network.task == "pose", half
+        for block in list(self.inner.modules()):
+            pool = getattr(block, "pool", None)
+            if isinstance(pool, torch.nn.MaxPool2d) and (pool.kernel_size, pool.stride, pool.padding) == (2, 1, 0):
+                block.pool = TwoByTwoMax()
         if half:
             self.inner.half()
 

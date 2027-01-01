@@ -5,8 +5,12 @@ from pathlib import Path
 HALF_LIMIT = 65504.0  # the largest number of fp16
 
 
-def clean(path: Path) -> None:
-    """Remove what the exporter of torch writes for a developer. It can hold the path of a folder of the user."""
+def clean(path: Path, output_shape) -> None:
+    """Remove what the exporter of torch writes for a developer, and state the shape of the output.
+
+    Those texts can hold the path of a folder of the user. The exporter of torch gives no output shape for the sizes that
+    pad in the first block, and a reader of the file needs it.
+    """
     import onnx
 
     model = onnx.load(path)
@@ -17,6 +21,8 @@ def clean(path: Path) -> None:
     for node in model.graph.node:
         node.doc_string = ""
         del node.metadata_props[:]
+    (output,) = model.graph.output
+    output.CopyFrom(onnx.helper.make_tensor_value_info(output.name, output.type.tensor_type.elem_type, output_shape))
     onnx.checker.check_model(model, full_check=True)
     onnx.save(model, path)
 
