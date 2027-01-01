@@ -93,6 +93,7 @@ def build_sidecar(
                 "class_field": "class_index",
                 "min_score": MIN_SCORE,
                 "clamp_boxes": True,
+                "min_box_size": 0,  # LibreYOLO drops a box that lies in the padding. After the clamp, such a box has no area.
                 "nms": {
                     "iou_threshold": IOU_THRESHOLD,
                     "score_threshold": NMS_SCORE_THRESHOLD,

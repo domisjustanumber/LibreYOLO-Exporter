@@ -29,7 +29,8 @@ The ten published models are exported, compared and checked on an RTX 3070 (ADR-
 1. **The real app.** Import a model in FreeMoCap, record with it, and look at the result. Also cancel an import while it converts.
 2. **The upload.** The folder for Hugging Face and the payloads are ready ([ADR-84NK](decisions/entries/84NK-upload-package-and-pipeline.md)).
    The upload waits for Dom.
-3. **The two differences** of ADR-84NK, item 4. Dom accepts them, or skellyspecs gets the value.
+3. **The scale of the positions** ([ADR-63WC](decisions/entries/63WC-accepted-differences-of-the-box-positions.md)). Dom accepted it, but the gate of
+   skellyspecs cannot pass. skellyspecs needs a value for it, or Dom decides on the limit.
 
 ## Dom decides
 

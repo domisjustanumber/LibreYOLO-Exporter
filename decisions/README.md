@@ -22,6 +22,7 @@ These entries are `accepted`.
 | [0001](entries/0001-decision-log-agents-md-and-private-data.md) | Decision log and its rules; `AGENTS.md` files hold the instructions; `plans/` is local; no private data | accepted |
 | [1KSP](entries/1KSP-source-of-the-families.md) | The source is LibreYOLO 1.10.0 at one commit, with its checkpoints on Hugging Face, each with a SHA-256; the weights are Apache-2.0 | accepted |
 | [36K1](entries/36K1-fp16-method-and-comparison-limits.md) | `ExportWrapper.half()` makes the fp16 files; boxes, scores and keypoint layer stay float32; the comparison limits and the measured differences | accepted |
+| [63WC](entries/63WC-accepted-differences-of-the-box-positions.md) | Two accepted differences from LibreYOLO: the scale of the positions, and the order of the padding filter; the sidecars drop a box with no area | accepted |
 | [9ADW](entries/9ADW-opset-20.md) | The files use opset 20: each node is on the GPU EP at the opsets 18, 19 and 20, and the time is the same | accepted |
 | [1BZ2](entries/1BZ2-max-in-place-of-the-pool.md) | Maximum nodes replace the 2 x 2 pool of the first block of the sizes s to xl, because `trt-rtx` gives wrong numbers for it | accepted |
 | [D3TV](entries/D3TV-convert-step-and-output-rows.md) | One convert step; one output with a row for each candidate; the score of a pose row; one class for each cell | accepted |
@@ -33,7 +34,7 @@ These entries wait for a decision of the user. Section is the section or area of
 
 | # | Decision | Section | Status |
 |---|----------|---------|--------|
-| [84NK](entries/84NK-upload-package-and-pipeline.md) | The pipeline with RTMW, the folder for the upload, the exception to the publish ban, and two differences to accept | none | proposed |
+| [84NK](entries/84NK-upload-package-and-pipeline.md) | The pipeline with RTMW, the folder for the upload, and the exception to the publish ban | none | proposed |
 
 The entries that are `rejected`, `superseded by XXXX`, `absorbed into <path>#<anchor>`,
 `evidence; used by XXXX`, `evidence; replaced by XXXX` or `done` are in [historical.md](historical.md).

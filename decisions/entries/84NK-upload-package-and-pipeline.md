@@ -1,6 +1,6 @@
 # 84NK — The upload package and the pipeline
 
-**Status:** proposed, 2027-01-01 (exporter). It waits for the word of the user on the upload and on the two differences in item 4.
+**Status:** proposed, 2027-01-01 (exporter). It waits for the word of the user on the upload.
 
 ## Decision
 
@@ -12,11 +12,8 @@
    repository with a section for LibreYOLO26. It uploads nothing.
 3. **Upload.** The sidecars and the pipeline have a pre-release `schema_version`, and skellyspecs does not permit the publication of
    such a file. The yes of the user to the upload is an exception to that rule, for that upload only.
-4. **Differences for the user to accept.** The intakes have two differences from LibreYOLO with no decision of the user:
-   - LibreYOLO divides both axes by one scale, and skellytracker divides each axis by its own scale.
-   - LibreYOLO drops a box with no area before its NMS, and skellytracker does it after the NMS.
-
-   Until the user accepts them, or the spec changes, the verdict of the two intakes is `does not describe`.
+4. **Verdict.** The user accepted the differences from LibreYOLO ([ADR-63WC](63WC-accepted-differences-of-the-box-positions.md)). The
+   verdict of the two intakes stays `does not describe`, for the reason in that entry.
 
 ## Reason
 

@@ -38,7 +38,7 @@ nodes:
     run_if: trigger.redetect
   params:
     key: libreyolo26@libreyolo-exporter
-    sidecar_sha256: 036fa51df84451462f658cea8d00f7507857196c25cc53575a577c16975391ad
+    sidecar_sha256: 4e2569ebe6ea1ee53118ea7aac25d3bd6ecc4de3b0f2eb2c65746c7264600757
     size: m
     object_decode:
       keep_classes:
