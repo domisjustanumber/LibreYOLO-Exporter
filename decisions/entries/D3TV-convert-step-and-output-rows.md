@@ -1,6 +1,6 @@
 # D3TV — The convert step, the output rows and the score of a pose model
 
-**Status:** proposed, 2026-12-31. The user accepted points 2 and 4 in the graph review, and decides point 3.
+**Status:** accepted, 2026-12-31 (user). The user decided points 2, 3 and 4 in the graph review.
 
 ## Decision
 
