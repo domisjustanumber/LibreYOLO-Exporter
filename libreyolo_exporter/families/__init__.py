@@ -14,7 +14,7 @@ PRECISIONS = ("fp32", "fp16")
 BATCH = 3  # The published batch.
 BATCHES = (1, 2, BATCH, 6)  # The other batches only verify the batch conversion.
 STRIDE = 32  # An image size must be a multiple of it.
-OPSET = 18
+OPSET = 20  # the newest that this exporter of torch writes. Each node stays on the GPU with it.
 
 # The defaults of `predict` (libreyolo/models/base/model.py:1668-1669, 1.10.0), and its limit of results.
 MIN_SCORE = 0.25
