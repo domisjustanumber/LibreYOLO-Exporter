@@ -35,4 +35,4 @@ makes that true.
 
 - skellyspecs ADR-Z8BV applies an accepted difference to the reference, and keeps the limits of the gate. With that,
   [`gate.py`](../../libreyolo_exporter/parity/gate.py) gives no fault of the two steps of this entry, for each of the 20 files (2027-01-01).
-- The intakes stay `does not describe`, for two other reasons. See [ADR-D3TV](D3TV-convert-step-and-output-rows.md), "The gate of skellyspecs".
+- The gate passes, so the verdict of the two intakes is `describes`. See [ADR-D3TV](D3TV-convert-step-and-output-rows.md), "The gate of skellyspecs".

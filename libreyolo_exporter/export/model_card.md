@@ -28,10 +28,10 @@ The FreeMoCap team accepted these differences. The sizes come from 19 pictures: 
 |---|---|---|
 | A position uses the rounded size of each side of the resized picture. LibreYOLO uses one scale for the two sides. | all | at most 0.50 pixels of the 640-pixel input |
 | A box that is fully in the padding goes after the NMS. LibreYOLO drops it before. | all | no change in the 19 pictures. A false box in the padding can push out a real box that it overlaps. |
-| A candidate has only its best class. LibreYOLO can give one object two classes. | boxes | sizes s, l and xl: 1 detection fewer, of 142, 160 and 167. Sizes n and m: none. |
-| The score of a person is the class score. LibreYOLO joins it with the expected quality of the pose. | pose | the score differs by 0.10 to 0.12 on average, and by 0.36 at most. No person is missing or extra, and no keypoint moves. |
+| A candidate has only its best class. LibreYOLO can give one object two classes. | boxes | sizes s, l and xl: 1 detection fewer, of 142, 160 and 167. It is always a second class of an object. In xl, one score is also 0.026 lower. Sizes n and m: no change. |
+| The score of a person is the **class score**: how sure the model is that it sees a person. LibreYOLO reports a **joined score**: the class score joined with the expected quality of the pose. | pose | the two scores differ by 0.10 to 0.12 on average, and by 0.36 at most. No person is missing or extra, and no keypoint moves. |
 
-The last one is more than the 0.05 that FreeMoCap permits for the mean difference of a score. Thus the pose models do not pass the comparison with the original.
+The comparison with the original uses the class score of LibreYOLO, which LibreYOLO itself uses to keep and to order its detections. Each file passes it.
 
 The conversion adds less than 0.004 pixels and 0.00002 in a score to an fp32 file. For the fp16 files, each cell has the value that 95 % of the results do not exceed (COCO pictures), then the largest value of a pair (all 19 pictures):
 

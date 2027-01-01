@@ -9,7 +9,8 @@
 
 `files` runs each ONNX file alone and in skellytracker. `check` compares and prints one line of JSON for each file. It writes the
 folder `parity/` only when each file passes, and it needs the code as in a commit. `--report` writes nothing in `--out`.
-No limit here comes from a result. They are the limits of skellyspecs ADR-MJ9R, ADR-2XB7, ADR-NHS9 and ADR-V59Y.
+No limit here comes from a result. They are the limits of skellyspecs ADR-MJ9R, ADR-2XB7, ADR-NHS9 and ADR-V59Y. An accepted step can
+add or remove a detection (ADR-DAB4). A detection that no accepted step explains fails.
 """
 
 import argparse
@@ -165,29 +166,42 @@ def check_file(rows: dict, pictures: dict, scales: dict, precision: str, side: i
     failures += [f"gate: a raw {kind} differs by {raw[kinds == kind].max()}" for kind in limit if not raw[kinds == kind].max() <= raw_limit[kind]]
 
     # The comparison with the original, items 1 and 2.
-    values = limit if precision == "fp32" else {kind: point_95(v) for kind, v in kinds_of(between("accepted", package, dataset)).items()}
+    values = limit if precision == "fp32" else {kind: point_95(v) for kind, v in kinds_of(between("accepted", precision, dataset)).items()}
     bounds = EXPORT_LIMIT[precision]
     failures += [f"export error: {kind} {value}" for kind, value in values.items() if not value <= bounds["position" if kind in POSITIONS else "score"]]
 
-    # Item 3: the clear difference, against LibreYOLO as it is.
-    clear = {name: clear_difference(between("final", package, some)) for name, some in (("dataset", dataset), ("all", keys))}
+    # Item 3: the clear difference, against LibreYOLO as it is. The score is compared with the same score of LibreYOLO (ADR-110M).
+    clear = {name: clear_difference(between("same_score", package, some)) for name, some in (("dataset", dataset), ("all", keys))}
     failures += [f"clear difference over the pictures '{name}'" for name, one in clear.items() if not one["passes"]]
     return {
         "precision": precision, "detections": sum(len(rows[f"{key}/accepted"]) for key in keys), "final_limit": limit, "measured": measured,
-        "one_side": sum(len(side) for one in against for side in one["alone"]), "export_error": values, "largest": measured,
+        "one_side": sum(len(side) for one in against for side in one["alone"]), "export_error": values, "largest": largest(error),
         "clear_difference": clear, "raw_limit": raw_limit, "failures": failures,
     }  # fmt: skip
 
 
 def accepted_effect(rows: dict, scales: dict) -> dict:
-    """`accepted` against `final`: the effect of all accepted steps together, and the pictures with another number of detections."""
-    found = {key: compare(rows[f"{key}/final"], rows[f"{key}/accepted"], scale) for key, scale in scales.items()}
-    return {"largest": largest(list(found.values())), "clear": clear_difference(list(found.values())),
-            "other_count": {key: [len(side) for side in one["alone"]] for key, one in found.items() if len(one["alone"][0]) or len(one["alone"][1])}}  # fmt: skip
+    """`accepted` against `final`: the effect of all accepted steps together.
+
+    `score` compares two scores of LibreYOLO for each row of `final`: the class score and the score that it reports. `one_side` names
+    each detection that only one side has. Its `step` is None when the step "one class for each cell" alone does not cause it.
+    """
+    found = {key: compare(rows[f"{key}/same_score"], rows[f"{key}/accepted"], scale) for key, scale in scales.items()}
+    scores = np.concatenate([np.abs(rows[f"{key}/same_score"][:, 4] - rows[f"{key}/final"][:, 4]) for key in scales])
+    one_side = []
+    for key, one in found.items():
+        alone = compare(rows[f"{key}/final"], rows[f"{key}/one_class"], scales[key])["alone"]
+        for side, mine, causes in zip(("LibreYOLO", "accepted"), one["alone"], alone, strict=True):
+            for row in mine:
+                caused = len(causes) and overlaps(row[None], causes).max() > 0.9
+                one_side.append({"picture": key, "side": side, "class": int(row[5]), "box": [round(float(v), 2) for v in row[:4]],
+                                 "score": round(float(row[4]), 4), "step": "one class for each cell" if caused else None})  # fmt: skip
+    return {"largest": largest(list(found.values())), "score": [float(scores.mean()), float(scores.max())],
+            "detections": [sum(len(rows[f"{key}/{name}"]) for key in scales) for name in ("final", "accepted")], "one_side": one_side}  # fmt: skip
 
 
 def stored(rows: dict, keys: list[str], precision: str) -> dict[str, np.ndarray]:
-    """The arrays of one file. An accepted array has the shape of its final array, so its row count must be the same."""
+    """The arrays of one file."""
     arrays, choice = {}, np.random.default_rng(SEED)
     for key in keys:
         raw = rows[f"{key}/{precision}_rows"]
@@ -200,7 +214,7 @@ def stored(rows: dict, keys: list[str], precision: str) -> dict[str, np.ndarray]
             found = rows[f"{key}/{name}"]
             arrays |= {f"{key}__{name}_boxes": found[:, :4], f"{key}__{name}_scores": found[:, 4], f"{key}__{name}_classes": found[:, 5].astype(np.int32)}
             if raw.shape[1] > len(FIELDS):
-                points = found[:, len(FIELDS) :].reshape(len(found), -1, len(POINT_FIELDS))
+                points = found[:, len(FIELDS) :].reshape(len(found), (raw.shape[1] - len(FIELDS)) // len(POINT_FIELDS), len(POINT_FIELDS))
                 arrays |= {f"{key}__{name}_row_keypoints": points[..., :2], f"{key}__{name}_row_keypoint_scores": points[..., 2]}
     return arrays
 
@@ -229,7 +243,7 @@ def check(args) -> None:
         scales = {key: scale_of(picture, side) for key, picture in pictures.items()}
         effect = accepted_effect(rows, scales)
         print(json.dumps({"size": size, "accepted_steps": effect}), flush=True)
-        good &= not effect["other_count"]
+        good &= not any(row["step"] is None for row in effect["one_side"])
         for precision in PRECISIONS:
             result = check_file(rows, pictures, scales, precision, side)
             print(json.dumps({"size": size, **result}), flush=True)

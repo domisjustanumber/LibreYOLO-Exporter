@@ -7,6 +7,9 @@ between the two steps of `gate`, which gives all commands:
 For each picture it writes rows in the columns of the ONNX file, in pixels of the picture:
 
 - `final`: LibreYOLO as it is, in float32, with the defaults of its `predict`.
+- `same_score`: the rows of `final`, with the class score of LibreYOLO in place of the joined score that it reports for a pose
+  (skellyspecs ADR-110M). LibreYOLO keeps its candidates and orders its NMS by the class score.
+- `one_class`: LibreYOLO as it is, but a cell has only its best class. It shows which detections that step alone adds or removes.
 - `accepted`: the same raw outputs, with the value of the sidecar for each difference that the user accepted, all in one calculation:
   the score of a row is the class score (ADR-D3TV item 3), a cell has only its best class (ADR-D3TV item 4), each axis has its own
   scale, and a box in the padding goes after the NMS (ADR-63WC items 1 and 2). Each other step is the code of LibreYOLO.
@@ -44,14 +47,37 @@ def unchanged(raw: list, task: str, size: str, side: int, shape: tuple[int, int]
     return table(postprocess(raw, task=task, size=size, conf_thres=score, iou_thres=IOU_THRESHOLD, input_size=side, original_size=(width, height)))
 
 
-def with_accepted_steps(raw: list, task: str, size: str, side: int, shape: tuple[int, int], score: float = MIN_SCORE) -> np.ndarray:
+def best_class(scores):
+    """The scores with only the best class of each cell."""
     import torch
+
+    best, index = scores.max(-1, keepdim=True)
+    return torch.zeros_like(scores).scatter(2, index, best)
+
+
+def same_score(final: np.ndarray, raw: list, task: str, size: str, side: int, shape: tuple[int, int]) -> np.ndarray:
+    """`final` with the class score that LibreYOLO has for each row. The weight 0 for the quality leaves the class score as it is."""
+    from libreyolo.postprocess.libreyolo26 import QUALITY_WEIGHT
+
+    if task != "pose":
+        return final
+    with patch.dict(QUALITY_WEIGHT["pose"], {size: 0.0}):
+        every = unchanged(raw, task, size, side, shape)
+    found = final.copy()
+    for row in found:
+        same = (np.delete(every, 4, axis=1) == np.delete(row, 4)).all(axis=1)
+        if same.sum() != 1:
+            raise SystemExit(f"{same.sum()} rows of LibreYOLO have the values of the row {row[:6]}")
+        row[4] = every[same][0, 4]
+    return found
+
+
+def with_accepted_steps(raw: list, task: str, size: str, side: int, shape: tuple[int, int], score: float = MIN_SCORE) -> np.ndarray:
     from libreyolo.postprocess import libreyolo26 as post
     from libreyolo.preprocess.libreyolo26 import letterbox_shape
 
     boxes, scores, *pose = raw
-    best, index = scores.max(-1, keepdim=True)
-    scores = torch.zeros_like(scores).scatter(2, index, best)
+    scores = best_class(scores)
     height, width = shape
     _, new_h, new_w, left, top = letterbox_shape(height, width, side, side)
     # LibreYOLO takes the padding off, with the scale 1 and the limits of the resized picture. It drops no box here: `_clip` comes later.
@@ -98,6 +124,8 @@ def run(family, size: str, checkpoints: Path, work: Path, threads: int) -> None:
         with torch.no_grad():
             raw = list(original.network(torch.from_numpy(tensor)[None]))
         found[f"{key}/final"] = unchanged(raw, task, size, side, shape)
+        found[f"{key}/same_score"] = same_score(found[f"{key}/final"], raw, task, size, side, shape)
+        found[f"{key}/one_class"] = unchanged([raw[0], best_class(raw[1]), *raw[2:]], task, size, side, shape)
         sources = {"accepted": raw} | {p: as_raw(files[f"{key}/{p}_rows"], len(checkpoint.classes), task) for p in PRECISIONS}
         for name, source in sources.items():
             found[f"{key}/{name}"] = with_accepted_steps(source, task, size, side, shape)

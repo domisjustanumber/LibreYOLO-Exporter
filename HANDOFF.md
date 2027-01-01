@@ -29,9 +29,7 @@ The ten published models are exported, compared and checked on an RTX 3070 (ADR-
 1. **The real app.** Import a model in FreeMoCap, record with it, and look at the result. Also cancel an import while it converts.
 2. **The upload.** The folder for Hugging Face and the payloads are ready ([ADR-84NK](decisions/entries/84NK-upload-package-and-pipeline.md)).
    The upload waits for Dom.
-3. **The gate of skellyspecs** ([ADR-D3TV](decisions/entries/D3TV-convert-step-and-output-rows.md), "The gate of skellyspecs"). The box models pass each
-   check, but skellyspecs must permit another number of rows in an `__accepted_` array. The pose models fail one check, by their
-   score. Dom decides on that.
+3. **skellyspecs.** The intakes and the reference files use rules of its branch `dom/more-models` (667fd93), which is not merged.
 
 ## Dom decides
 

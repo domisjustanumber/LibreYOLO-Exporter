@@ -44,7 +44,7 @@ def judge(package: np.ndarray, file: np.ndarray | None = None, final: np.ndarray
     """The failures of an fp32 file whose reference is PERSON."""
     reference = changed(PERSON)
     file = reference if file is None else file
-    rows = {"accepted": reference, "accepted_low": reference, "final": reference if final is None else final, "fp32": file, "fp32_low": file}
+    rows = {"accepted": reference, "accepted_low": reference, "same_score": reference if final is None else final, "fp32": file, "fp32_low": file}
     rows |= {"fp32_package": package, "fp32_raw_difference": np.zeros(len(PERSON))}
     return gate.check_file({f"a/{name}": value for name, value in rows.items()}, {"a": None}, {"a": (1, 1)}, "fp32", 640)["failures"]
 
@@ -63,3 +63,16 @@ def test_each_check_stops_its_own_fault(arguments: dict, start: str):
     assert judge(changed(PERSON)) == []
     failures = judge(**arguments)
     assert failures and failures[0].startswith(start)
+
+
+def test_a_lost_detection_needs_a_step_that_causes_it():
+    both, one = np.concatenate([changed(PERSON), changed(OTHER)]), changed(PERSON)
+    rows = {"a/final": both, "a/same_score": both, "a/accepted": one, "a/one_class": one}
+    assert [row["step"] for row in gate.accepted_effect(rows, {"a": (1, 1)})["one_side"]] == ["one class for each cell"]
+    assert [row["step"] for row in gate.accepted_effect(rows | {"a/one_class": both}, {"a": (1, 1)})["one_side"]] == [None]
+
+
+def test_a_picture_with_no_person_can_be_stored():
+    none = np.zeros((0, len(PERSON)), np.float32)
+    arrays = gate.stored({"a/fp32_rows": changed(PERSON), "a/final": none, "a/accepted": none}, ["a"], "fp32")
+    assert arrays["a__final_row_keypoints"].shape == (0, 2, 2) and arrays["a__accepted_boxes"].shape == (0, 4)

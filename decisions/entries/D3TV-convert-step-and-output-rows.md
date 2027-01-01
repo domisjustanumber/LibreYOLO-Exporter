@@ -43,14 +43,14 @@
 
 ## The gate of skellyspecs
 
-Measured on 2027-01-01 with [`gate.py`](../../libreyolo_exporter/parity/gate.py), on 19 pictures, against LibreYOLO as it is:
+Measured on 2027-01-01 with [`gate.py`](../../libreyolo_exporter/parity/gate.py), on 19 pictures, against LibreYOLO as it is. Each of the
+20 files passes, with the rules of skellyspecs 667fd93:
 
-- **Point 3.** The mean difference of the score of a person is 0.10 to 0.12, and the largest is 0.36. The value above is from other
-  pictures. The limit of a clear difference is 0.05 (skellyspecs ADR-NHS9), and no acceptance changes it. Thus each pose file fails.
-  No detection is missing or extra, and no keypoint moves.
-- **Point 4.** The box models `s`, `l` and `xl` have one detection fewer than LibreYOLO. This is in the limits. But an array
-  `__accepted_` must have the shape of its final array, so the reference files cannot hold the result.
-- Each other check passes, for each of the 20 files.
-- Two other forms of the score of a pose also fail on 100 pictures of COCO, for the sizes `n`, `s` and `m`. The
+- **Point 3.** The mean difference between the class score and the joined score of a person is 0.10 to 0.12, and the largest is 0.36. The
+  value above is from other pictures. skellyspecs ADR-110M compares the class score of the file with the class score of LibreYOLO. LibreYOLO
+  keeps its candidates and orders its NMS by that score. No detection is missing or extra, and no keypoint moves.
+- **Point 4.** The box models `s`, `l` and `xl` have one detection fewer than LibreYOLO, and it is always a second class of an object.
+  In `xl`, the NMS also keeps another cell for one spoon, and its score is 0.026 lower. skellyspecs ADR-DAB4 permits another number of rows.
+- Two other forms of the score of a pose do not agree with LibreYOLO on 100 pictures of COCO, for the sizes `n`, `s` and `m`. The
   joined score gives about two times the detections. The joined score, with 0 for a class score below the limit, gives the same detections,
-  but the NMS then keeps another row for some persons: on the 100 pictures, more than 10 % of the keypoints move.
+  but the NMS then keeps another row for some persons, and more than 10 % of the keypoints move.

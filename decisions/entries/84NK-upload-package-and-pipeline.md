@@ -12,8 +12,8 @@
    repository with a section for LibreYOLO26. It uploads nothing.
 3. **Upload.** The sidecars and the pipeline have a pre-release `schema_version`, and skellyspecs does not permit the publication of
    such a file. The yes of the user to the upload is an exception to that rule, for that upload only.
-4. **Verdict.** The user accepted the differences from LibreYOLO ([ADR-63WC](63WC-accepted-differences-of-the-box-positions.md)). The
-   verdict of the two intakes stays `does not describe`, for the reason in that entry.
+4. **Verdict.** The user accepted the differences from LibreYOLO ([ADR-63WC](63WC-accepted-differences-of-the-box-positions.md),
+   [ADR-D3TV](D3TV-convert-step-and-output-rows.md)), and the gate of skellyspecs passes. The verdict of the two intakes is `describes`.
 
 ## Reason
 
