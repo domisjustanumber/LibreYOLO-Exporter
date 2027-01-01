@@ -27,8 +27,9 @@ The ten published models are exported, compared and checked on an RTX 3070 (ADR-
 `tests/check_plugin.py` on Windows and in a Linux container (2026-12-31).
 
 1. **The real app.** Import a model in FreeMoCap, record with it, and look at the result. Also cancel an import while it converts.
-2. **The payload** of the model addition workflow, and the step that sets `published` in the lineage. Nothing sets it now.
-3. **The repository.** Make the GitHub repository and push. The name `LibreYOLO-Exporter` is a proposal.
+2. **The upload.** The folder for Hugging Face and the payloads are ready ([ADR-84NK](decisions/entries/84NK-upload-package-and-pipeline.md)).
+   The upload waits for Dom.
+3. **The two differences** of ADR-84NK, item 4. Dom accepts them, or skellyspecs gets the value.
 
 ## Dom decides
 

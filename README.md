@@ -50,6 +50,14 @@ The ONNX files are not in this repository.
 To compare the files with LibreYOLO in skellytracker, use `libreyolo_exporter.parity.upstream` and then
 `libreyolo_exporter.parity.host`. Their docstrings give the commands.
 
+### The pipeline and the upload folder
+
+`exports/pipelines/` has the pipeline `libreyolo26-rtmw-wholebody`: LibreYOLO26 finds a person, and RTMW finds 133 keypoints of the whole
+body. `libreyolo_exporter.sidecar.pipeline` writes it.
+
+`libreyolo_exporter.export.package` makes the folder that an upload to Hugging Face takes. It uploads nothing. Its docstring
+gives the steps and the upload command.
+
 ## Work on this repository
 
 ```

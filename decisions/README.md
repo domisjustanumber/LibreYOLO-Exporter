@@ -33,6 +33,7 @@ These entries wait for a decision of the user. Section is the section or area of
 
 | # | Decision | Section | Status |
 |---|----------|---------|--------|
+| [84NK](entries/84NK-upload-package-and-pipeline.md) | The pipeline with RTMW, the folder for the upload, the exception to the publish ban, and two differences to accept | none | proposed |
 
 The entries that are `rejected`, `superseded by XXXX`, `absorbed into <path>#<anchor>`,
 `evidence; used by XXXX`, `evidence; replaced by XXXX` or `done` are in [historical.md](historical.md).

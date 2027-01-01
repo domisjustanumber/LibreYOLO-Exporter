@@ -52,4 +52,8 @@ written_in = [
 [[tool.skellyspecs.format]]
 id = "tracker-pipelines"
 writes = "2.0.0-alpha.3"
-written_in = ["plugin/libreyolo_plugin/describe.py"]
+written_in = [
+    "plugin/libreyolo_plugin/describe.py",
+    "libreyolo_exporter/sidecar/pipeline.py",
+    "exports/pipelines/libreyolo26-rtmw-wholebody.pipeline.yaml",
+]

@@ -31,7 +31,7 @@
         }
       ],
       "fp16_conversion": null,
-      "published": null
+      "published": false
     },
     {
       "path": "verification/libreyolo26-coco17/libreyolo26-coco17-n_b2_fp32.onnx",
@@ -54,7 +54,7 @@
         }
       ],
       "fp16_conversion": null,
-      "published": null
+      "published": false
     },
     {
       "path": "detectors/keypoint_detectors/libreyolo26/coco17/libreyolo26-coco17-n_b3_fp32.onnx",
@@ -77,7 +77,7 @@
         }
       ],
       "fp16_conversion": null,
-      "published": null
+      "published": true
     },
     {
       "path": "verification/libreyolo26-coco17/libreyolo26-coco17-n_b6_fp32.onnx",
@@ -100,7 +100,7 @@
         }
       ],
       "fp16_conversion": null,
-      "published": null
+      "published": false
     },
     {
       "path": "verification/libreyolo26-coco17/libreyolo26-coco17-n_b1_fp16.onnx",
@@ -127,7 +127,7 @@
         "version": "1.10.0",
         "float32": "the boxes, the scores, the keypoints, the input and the output"
       },
-      "published": null
+      "published": false
     },
     {
       "path": "verification/libreyolo26-coco17/libreyolo26-coco17-n_b2_fp16.onnx",
@@ -154,7 +154,7 @@
         "version": "1.10.0",
         "float32": "the boxes, the scores, the keypoints, the input and the output"
       },
-      "published": null
+      "published": false
     },
     {
       "path": "detectors/keypoint_detectors/libreyolo26/coco17/libreyolo26-coco17-n_b3_fp16.onnx",
@@ -181,7 +181,7 @@
         "version": "1.10.0",
         "float32": "the boxes, the scores, the keypoints, the input and the output"
       },
-      "published": null
+      "published": true
     },
     {
       "path": "verification/libreyolo26-coco17/libreyolo26-coco17-n_b6_fp16.onnx",
@@ -208,7 +208,7 @@
         "version": "1.10.0",
         "float32": "the boxes, the scores, the keypoints, the input and the output"
       },
-      "published": null
+      "published": false
     },
     {
       "path": "verification/libreyolo26-coco17/libreyolo26-coco17-s_b1_fp32.onnx",
@@ -235,7 +235,7 @@
         }
       ],
       "fp16_conversion": null,
-      "published": null
+      "published": false
     },
     {
       "path": "verification/libreyolo26-coco17/libreyolo26-coco17-s_b2_fp32.onnx",
@@ -262,7 +262,7 @@
         }
       ],
       "fp16_conversion": null,
-      "published": null
+      "published": false
     },
     {
       "path": "detectors/keypoint_detectors/libreyolo26/coco17/libreyolo26-coco17-s_b3_fp32.onnx",
@@ -289,7 +289,7 @@
         }
       ],
       "fp16_conversion": null,
-      "published": null
+      "published": true
     },
     {
       "path": "verification/libreyolo26-coco17/libreyolo26-coco17-s_b6_fp32.onnx",
@@ -316,7 +316,7 @@
         }
       ],
       "fp16_conversion": null,
-      "published": null
+      "published": false
     },
     {
       "path": "verification/libreyolo26-coco17/libreyolo26-coco17-s_b1_fp16.onnx",
@@ -347,7 +347,7 @@
         "version": "1.10.0",
         "float32": "the boxes, the scores, the keypoints, the input and the output"
       },
-      "published": null
+      "published": false
     },
     {
       "path": "verification/libreyolo26-coco17/libreyolo26-coco17-s_b2_fp16.onnx",
@@ -378,7 +378,7 @@
         "version": "1.10.0",
         "float32": "the boxes, the scores, the keypoints, the input and the output"
       },
-      "published": null
+      "published": false
     },
     {
       "path": "detectors/keypoint_detectors/libreyolo26/coco17/libreyolo26-coco17-s_b3_fp16.onnx",
@@ -409,7 +409,7 @@
         "version": "1.10.0",
         "float32": "the boxes, the scores, the keypoints, the input and the output"
       },
-      "published": null
+      "published": true
     },
     {
       "path": "verification/libreyolo26-coco17/libreyolo26-coco17-s_b6_fp16.onnx",
@@ -440,7 +440,7 @@
         "version": "1.10.0",
         "float32": "the boxes, the scores, the keypoints, the input and the output"
       },
-      "published": null
+      "published": false
     },
     {
       "path": "verification/libreyolo26-coco17/libreyolo26-coco17-m_b1_fp32.onnx",
@@ -467,7 +467,7 @@
         }
       ],
       "fp16_conversion": null,
-      "published": null
+      "published": false
     },
     {
       "path": "verification/libreyolo26-coco17/libreyolo26-coco17-m_b2_fp32.onnx",
@@ -494,7 +494,7 @@
         }
       ],
       "fp16_conversion": null,
-      "published": null
+      "published": false
     },
     {
       "path": "detectors/keypoint_detectors/libreyolo26/coco17/libreyolo26-coco17-m_b3_fp32.onnx",
@@ -521,7 +521,7 @@
         }
       ],
       "fp16_conversion": null,
-      "published": null
+      "published": true
     },
     {
       "path": "verification/libreyolo26-coco17/libreyolo26-coco17-m_b6_fp32.onnx",
@@ -548,7 +548,7 @@
         }
       ],
       "fp16_conversion": null,
-      "published": null
+      "published": false
     },
     {
       "path": "verification/libreyolo26-coco17/libreyolo26-coco17-m_b1_fp16.onnx",
@@ -579,7 +579,7 @@
         "version": "1.10.0",
         "float32": "the boxes, the scores, the keypoints, the input and the output"
       },
-      "published": null
+      "published": false
     },
     {
       "path": "verification/libreyolo26-coco17/libreyolo26-coco17-m_b2_fp16.onnx",
@@ -610,7 +610,7 @@
         "version": "1.10.0",
         "float32": "the boxes, the scores, the keypoints, the input and the output"
       },
-      "published": null
+      "published": false
     },
     {
       "path": "detectors/keypoint_detectors/libreyolo26/coco17/libreyolo26-coco17-m_b3_fp16.onnx",
@@ -641,7 +641,7 @@
         "version": "1.10.0",
         "float32": "the boxes, the scores, the keypoints, the input and the output"
       },
-      "published": null
+      "published": true
     },
     {
       "path": "verification/libreyolo26-coco17/libreyolo26-coco17-m_b6_fp16.onnx",
@@ -672,7 +672,7 @@
         "version": "1.10.0",
         "float32": "the boxes, the scores, the keypoints, the input and the output"
       },
-      "published": null
+      "published": false
     },
     {
       "path": "verification/libreyolo26-coco17/libreyolo26-coco17-l_b1_fp32.onnx",
@@ -699,7 +699,7 @@
         }
       ],
       "fp16_conversion": null,
-      "published": null
+      "published": false
     },
     {
       "path": "verification/libreyolo26-coco17/libreyolo26-coco17-l_b2_fp32.onnx",
@@ -726,7 +726,7 @@
         }
       ],
       "fp16_conversion": null,
-      "published": null
+      "published": false
     },
     {
       "path": "detectors/keypoint_detectors/libreyolo26/coco17/libreyolo26-coco17-l_b3_fp32.onnx",
@@ -753,7 +753,7 @@
         }
       ],
       "fp16_conversion": null,
-      "published": null
+      "published": true
     },
     {
       "path": "verification/libreyolo26-coco17/libreyolo26-coco17-l_b6_fp32.onnx",
@@ -780,7 +780,7 @@
         }
       ],
       "fp16_conversion": null,
-      "published": null
+      "published": false
     },
     {
       "path": "verification/libreyolo26-coco17/libreyolo26-coco17-l_b1_fp16.onnx",
@@ -811,7 +811,7 @@
         "version": "1.10.0",
         "float32": "the boxes, the scores, the keypoints, the input and the output"
       },
-      "published": null
+      "published": false
     },
     {
       "path": "verification/libreyolo26-coco17/libreyolo26-coco17-l_b2_fp16.onnx",
@@ -842,7 +842,7 @@
         "version": "1.10.0",
         "float32": "the boxes, the scores, the keypoints, the input and the output"
       },
-      "published": null
+      "published": false
     },
     {
       "path": "detectors/keypoint_detectors/libreyolo26/coco17/libreyolo26-coco17-l_b3_fp16.onnx",
@@ -873,7 +873,7 @@
         "version": "1.10.0",
         "float32": "the boxes, the scores, the keypoints, the input and the output"
       },
-      "published": null
+      "published": true
     },
     {
       "path": "verification/libreyolo26-coco17/libreyolo26-coco17-l_b6_fp16.onnx",
@@ -904,7 +904,7 @@
         "version": "1.10.0",
         "float32": "the boxes, the scores, the keypoints, the input and the output"
       },
-      "published": null
+      "published": false
     },
     {
       "path": "verification/libreyolo26-coco17/libreyolo26-coco17-xl_b1_fp32.onnx",
@@ -931,7 +931,7 @@
         }
       ],
       "fp16_conversion": null,
-      "published": null
+      "published": false
     },
     {
       "path": "verification/libreyolo26-coco17/libreyolo26-coco17-xl_b2_fp32.onnx",
@@ -958,7 +958,7 @@
         }
       ],
       "fp16_conversion": null,
-      "published": null
+      "published": false
     },
     {
       "path": "detectors/keypoint_detectors/libreyolo26/coco17/libreyolo26-coco17-xl_b3_fp32.onnx",
@@ -985,7 +985,7 @@
         }
       ],
       "fp16_conversion": null,
-      "published": null
+      "published": true
     },
     {
       "path": "verification/libreyolo26-coco17/libreyolo26-coco17-xl_b6_fp32.onnx",
@@ -1012,7 +1012,7 @@
         }
       ],
       "fp16_conversion": null,
-      "published": null
+      "published": false
     },
     {
       "path": "verification/libreyolo26-coco17/libreyolo26-coco17-xl_b1_fp16.onnx",
@@ -1043,7 +1043,7 @@
         "version": "1.10.0",
         "float32": "the boxes, the scores, the keypoints, the input and the output"
       },
-      "published": null
+      "published": false
     },
     {
       "path": "verification/libreyolo26-coco17/libreyolo26-coco17-xl_b2_fp16.onnx",
@@ -1074,7 +1074,7 @@
         "version": "1.10.0",
         "float32": "the boxes, the scores, the keypoints, the input and the output"
       },
-      "published": null
+      "published": false
     },
     {
       "path": "detectors/keypoint_detectors/libreyolo26/coco17/libreyolo26-coco17-xl_b3_fp16.onnx",
@@ -1105,7 +1105,7 @@
         "version": "1.10.0",
         "float32": "the boxes, the scores, the keypoints, the input and the output"
       },
-      "published": null
+      "published": true
     },
     {
       "path": "verification/libreyolo26-coco17/libreyolo26-coco17-xl_b6_fp16.onnx",
@@ -1136,7 +1136,7 @@
         "version": "1.10.0",
         "float32": "the boxes, the scores, the keypoints, the input and the output"
       },
-      "published": null
+      "published": false
     }
   ]
 }
