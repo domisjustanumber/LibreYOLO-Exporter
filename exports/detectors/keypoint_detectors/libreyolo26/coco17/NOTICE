@@ -1,0 +1,184 @@
+These files are modified. LibreYOLO-Exporter (https://github.com/domisjustanumber/LibreYOLO-Exporter) converted the
+weights of LibreYOLO to ONNX and changed the form of the output. LibreYOLO did not make or check these files.
+
+The notices of the five checkpoints follow, as LibreYOLO publishes them.
+
+----
+
+LibreYOLO26n-pose
+Copyright (c) 2026 Xuban Ceccon
+
+These weights are trained by the LibreYOLO project. They build on the work below.
+
+D-FINE
+  https://github.com/Peterande/D-FINE
+  Copyright (c) 2024 The D-FINE Authors. Apache License, Version 2.0.
+  Used: the HGNetv2 backbone weights of dfine_s_obj365.pth, as initialization.
+  Changes: backbone adapted to LibreYOLO26 and trained further.
+
+PaddleClas
+  https://github.com/PaddlePaddle/PaddleClas
+  Copyright (c) PaddlePaddle Authors. Apache License, Version 2.0.
+  The original authors of HGNetv2 and its ImageNet weights, which D-FINE started from.
+
+timm
+  https://github.com/huggingface/pytorch-image-models
+  Copyright Ross Wightman. Apache License, Version 2.0.
+  The PyTorch version of HGNetv2 that our code loads.
+
+OpenMMLab MMPose (RTMO)
+  https://github.com/open-mmlab/mmpose
+  Copyright (c) OpenMMLab. Apache License, Version 2.0.
+  The keypoint head and its training losses are adapted from RTMO.
+
+Objects365 v2
+  https://www.objects365.org
+  Annotations: Objects365 Consortium, CC BY 4.0. Images: their respective Flickr authors.
+
+COCO 2017
+  https://cocodataset.org
+  Annotations: COCO Consortium, CC BY 4.0. Images: their respective Flickr authors.
+
+----
+
+LibreYOLO26s-pose
+Copyright (c) 2026 Xuban Ceccon
+
+These weights are trained by the LibreYOLO project. They build on the work below.
+
+D-FINE
+  https://github.com/Peterande/D-FINE
+  Copyright (c) 2024 The D-FINE Authors. Apache License, Version 2.0.
+  Used: the HGNetv2 backbone weights of dfine_m_obj365.pth, as initialization.
+  Changes: backbone adapted to LibreYOLO26 and trained further.
+
+PaddleClas
+  https://github.com/PaddlePaddle/PaddleClas
+  Copyright (c) PaddlePaddle Authors. Apache License, Version 2.0.
+  The original authors of HGNetv2 and its ImageNet weights, which D-FINE started from.
+
+timm
+  https://github.com/huggingface/pytorch-image-models
+  Copyright Ross Wightman. Apache License, Version 2.0.
+  The PyTorch version of HGNetv2 that our code loads.
+
+OpenMMLab MMPose (RTMO)
+  https://github.com/open-mmlab/mmpose
+  Copyright (c) OpenMMLab. Apache License, Version 2.0.
+  The keypoint head and its training losses are adapted from RTMO.
+
+Objects365 v2
+  https://www.objects365.org
+  Annotations: Objects365 Consortium, CC BY 4.0. Images: their respective Flickr authors.
+
+COCO 2017
+  https://cocodataset.org
+  Annotations: COCO Consortium, CC BY 4.0. Images: their respective Flickr authors.
+
+----
+
+LibreYOLO26m-pose
+Copyright (c) 2026 Xuban Ceccon
+
+These weights are trained by the LibreYOLO project. They build on the work below.
+
+D-FINE
+  https://github.com/Peterande/D-FINE
+  Copyright (c) 2024 The D-FINE Authors. Apache License, Version 2.0.
+  Used: the HGNetv2 backbone weights of dfine_m_obj365.pth, as initialization.
+  Changes: backbone adapted to LibreYOLO26 and trained further.
+
+PaddleClas
+  https://github.com/PaddlePaddle/PaddleClas
+  Copyright (c) PaddlePaddle Authors. Apache License, Version 2.0.
+  The original authors of HGNetv2 and its ImageNet weights, which D-FINE started from.
+
+timm
+  https://github.com/huggingface/pytorch-image-models
+  Copyright Ross Wightman. Apache License, Version 2.0.
+  The PyTorch version of HGNetv2 that our code loads.
+
+OpenMMLab MMPose (RTMO)
+  https://github.com/open-mmlab/mmpose
+  Copyright (c) OpenMMLab. Apache License, Version 2.0.
+  The keypoint head and its training losses are adapted from RTMO.
+
+Objects365 v2
+  https://www.objects365.org
+  Annotations: Objects365 Consortium, CC BY 4.0. Images: their respective Flickr authors.
+
+COCO 2017
+  https://cocodataset.org
+  Annotations: COCO Consortium, CC BY 4.0. Images: their respective Flickr authors.
+
+----
+
+LibreYOLO26l-pose
+Copyright (c) 2026 Xuban Ceccon
+
+These weights are trained by the LibreYOLO project. They build on the work below.
+
+D-FINE
+  https://github.com/Peterande/D-FINE
+  Copyright (c) 2024 The D-FINE Authors. Apache License, Version 2.0.
+  Used: the HGNetv2 backbone weights of dfine_l_obj365.pth, as initialization.
+  Changes: backbone adapted to LibreYOLO26 and trained further.
+
+PaddleClas
+  https://github.com/PaddlePaddle/PaddleClas
+  Copyright (c) PaddlePaddle Authors. Apache License, Version 2.0.
+  The original authors of HGNetv2 and its ImageNet weights, which D-FINE started from.
+
+timm
+  https://github.com/huggingface/pytorch-image-models
+  Copyright Ross Wightman. Apache License, Version 2.0.
+  The PyTorch version of HGNetv2 that our code loads.
+
+OpenMMLab MMPose (RTMO)
+  https://github.com/open-mmlab/mmpose
+  Copyright (c) OpenMMLab. Apache License, Version 2.0.
+  The keypoint head and its training losses are adapted from RTMO.
+
+Objects365 v2
+  https://www.objects365.org
+  Annotations: Objects365 Consortium, CC BY 4.0. Images: their respective Flickr authors.
+
+COCO 2017
+  https://cocodataset.org
+  Annotations: COCO Consortium, CC BY 4.0. Images: their respective Flickr authors.
+
+----
+
+LibreYOLO26xl-pose
+Copyright (c) 2026 Xuban Ceccon
+
+These weights are trained by the LibreYOLO project. They build on the work below.
+
+D-FINE
+  https://github.com/Peterande/D-FINE
+  Copyright (c) 2024 The D-FINE Authors. Apache License, Version 2.0.
+  Used: the HGNetv2 backbone weights of dfine_x_obj365.pth, as initialization.
+  Changes: backbone adapted to LibreYOLO26 and trained further.
+
+PaddleClas
+  https://github.com/PaddlePaddle/PaddleClas
+  Copyright (c) PaddlePaddle Authors. Apache License, Version 2.0.
+  The original authors of HGNetv2 and its ImageNet weights, which D-FINE started from.
+
+timm
+  https://github.com/huggingface/pytorch-image-models
+  Copyright Ross Wightman. Apache License, Version 2.0.
+  The PyTorch version of HGNetv2 that our code loads.
+
+OpenMMLab MMPose (RTMO)
+  https://github.com/open-mmlab/mmpose
+  Copyright (c) OpenMMLab. Apache License, Version 2.0.
+  The keypoint head and its training losses are adapted from RTMO.
+
+Objects365 v2
+  https://www.objects365.org
+  Annotations: Objects365 Consortium, CC BY 4.0. Images: their respective Flickr authors.
+
+COCO 2017
+  https://cocodataset.org
+  Annotations: COCO Consortium, CC BY 4.0. Images: their respective Flickr authors.
