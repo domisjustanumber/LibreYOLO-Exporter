@@ -1,0 +1,356 @@
+{
+ "bundle_format": 1,
+ "kind": "model",
+ "name": "libreyolo26",
+ "contributor": "libreyolo-exporter",
+ "source_commit": "c92c738d250117849c74be18b5f37991589e51c9",
+ "spec_commit": "dec16b15e4bd444ef1c499f385dd0bcca0ced0fc",
+ "sections": [
+  "format.versioning",
+  "format.composition",
+  "format.file_layout",
+  "common.identity",
+  "common.license",
+  "common.sizes_and_artifacts",
+  "common.batching",
+  "common.batch_conversion",
+  "common.input",
+  "common.outputs",
+  "pre.normalize",
+  "pre.resize.interpolation",
+  "pre.resize.letterbox",
+  "post.object.outputs",
+  "post.object.decode",
+  "post.object.selection.nms",
+  "post.unprojection"
+ ],
+ "related": [],
+ "verdict": "does not describe",
+ "batch_conversion": "converts",
+ "batch_conversion_reason": null,
+ "batch_forced": null,
+ "batch_forced_reason": null,
+ "no_static_reason": null,
+ "external": [
+  {
+   "path": "../../LibreYOLO-Exporter/exports/verification/libreyolo26/libreyolo26-n_b1_fp32.onnx",
+   "role": "artifact",
+   "size": "n",
+   "batch": 1,
+   "precision": "fp32",
+   "published": false
+  },
+  {
+   "path": "../../LibreYOLO-Exporter/exports/verification/libreyolo26/libreyolo26-n_b2_fp32.onnx",
+   "role": "artifact",
+   "size": "n",
+   "batch": 2,
+   "precision": "fp32",
+   "published": false
+  },
+  {
+   "path": "../../LibreYOLO-Exporter/exports/detectors/object_detectors/libreyolo26/libreyolo26-n_b3_fp32.onnx",
+   "role": "artifact",
+   "size": "n",
+   "batch": 3,
+   "precision": "fp32",
+   "published": true
+  },
+  {
+   "path": "../../LibreYOLO-Exporter/exports/verification/libreyolo26/libreyolo26-n_b6_fp32.onnx",
+   "role": "artifact",
+   "size": "n",
+   "batch": 6,
+   "precision": "fp32",
+   "published": false
+  },
+  {
+   "path": "../../LibreYOLO-Exporter/exports/verification/libreyolo26/libreyolo26-n_b1_fp16.onnx",
+   "role": "artifact",
+   "size": "n",
+   "batch": 1,
+   "precision": "fp16",
+   "published": false
+  },
+  {
+   "path": "../../LibreYOLO-Exporter/exports/verification/libreyolo26/libreyolo26-n_b2_fp16.onnx",
+   "role": "artifact",
+   "size": "n",
+   "batch": 2,
+   "precision": "fp16",
+   "published": false
+  },
+  {
+   "path": "../../LibreYOLO-Exporter/exports/detectors/object_detectors/libreyolo26/libreyolo26-n_b3_fp16.onnx",
+   "role": "artifact",
+   "size": "n",
+   "batch": 3,
+   "precision": "fp16",
+   "published": true
+  },
+  {
+   "path": "../../LibreYOLO-Exporter/exports/verification/libreyolo26/libreyolo26-n_b6_fp16.onnx",
+   "role": "artifact",
+   "size": "n",
+   "batch": 6,
+   "precision": "fp16",
+   "published": false
+  },
+  {
+   "path": "../../LibreYOLO-Exporter/exports/verification/libreyolo26/libreyolo26-s_b1_fp32.onnx",
+   "role": "artifact",
+   "size": "s",
+   "batch": 1,
+   "precision": "fp32",
+   "published": false
+  },
+  {
+   "path": "../../LibreYOLO-Exporter/exports/verification/libreyolo26/libreyolo26-s_b2_fp32.onnx",
+   "role": "artifact",
+   "size": "s",
+   "batch": 2,
+   "precision": "fp32",
+   "published": false
+  },
+  {
+   "path": "../../LibreYOLO-Exporter/exports/detectors/object_detectors/libreyolo26/libreyolo26-s_b3_fp32.onnx",
+   "role": "artifact",
+   "size": "s",
+   "batch": 3,
+   "precision": "fp32",
+   "published": true
+  },
+  {
+   "path": "../../LibreYOLO-Exporter/exports/verification/libreyolo26/libreyolo26-s_b6_fp32.onnx",
+   "role": "artifact",
+   "size": "s",
+   "batch": 6,
+   "precision": "fp32",
+   "published": false
+  },
+  {
+   "path": "../../LibreYOLO-Exporter/exports/verification/libreyolo26/libreyolo26-s_b1_fp16.onnx",
+   "role": "artifact",
+   "size": "s",
+   "batch": 1,
+   "precision": "fp16",
+   "published": false
+  },
+  {
+   "path": "../../LibreYOLO-Exporter/exports/verification/libreyolo26/libreyolo26-s_b2_fp16.onnx",
+   "role": "artifact",
+   "size": "s",
+   "batch": 2,
+   "precision": "fp16",
+   "published": false
+  },
+  {
+   "path": "../../LibreYOLO-Exporter/exports/detectors/object_detectors/libreyolo26/libreyolo26-s_b3_fp16.onnx",
+   "role": "artifact",
+   "size": "s",
+   "batch": 3,
+   "precision": "fp16",
+   "published": true
+  },
+  {
+   "path": "../../LibreYOLO-Exporter/exports/verification/libreyolo26/libreyolo26-s_b6_fp16.onnx",
+   "role": "artifact",
+   "size": "s",
+   "batch": 6,
+   "precision": "fp16",
+   "published": false
+  },
+  {
+   "path": "../../LibreYOLO-Exporter/exports/verification/libreyolo26/libreyolo26-m_b1_fp32.onnx",
+   "role": "artifact",
+   "size": "m",
+   "batch": 1,
+   "precision": "fp32",
+   "published": false
+  },
+  {
+   "path": "../../LibreYOLO-Exporter/exports/verification/libreyolo26/libreyolo26-m_b2_fp32.onnx",
+   "role": "artifact",
+   "size": "m",
+   "batch": 2,
+   "precision": "fp32",
+   "published": false
+  },
+  {
+   "path": "../../LibreYOLO-Exporter/exports/detectors/object_detectors/libreyolo26/libreyolo26-m_b3_fp32.onnx",
+   "role": "artifact",
+   "size": "m",
+   "batch": 3,
+   "precision": "fp32",
+   "published": true
+  },
+  {
+   "path": "../../LibreYOLO-Exporter/exports/verification/libreyolo26/libreyolo26-m_b6_fp32.onnx",
+   "role": "artifact",
+   "size": "m",
+   "batch": 6,
+   "precision": "fp32",
+   "published": false
+  },
+  {
+   "path": "../../LibreYOLO-Exporter/exports/verification/libreyolo26/libreyolo26-m_b1_fp16.onnx",
+   "role": "artifact",
+   "size": "m",
+   "batch": 1,
+   "precision": "fp16",
+   "published": false
+  },
+  {
+   "path": "../../LibreYOLO-Exporter/exports/verification/libreyolo26/libreyolo26-m_b2_fp16.onnx",
+   "role": "artifact",
+   "size": "m",
+   "batch": 2,
+   "precision": "fp16",
+   "published": false
+  },
+  {
+   "path": "../../LibreYOLO-Exporter/exports/detectors/object_detectors/libreyolo26/libreyolo26-m_b3_fp16.onnx",
+   "role": "artifact",
+   "size": "m",
+   "batch": 3,
+   "precision": "fp16",
+   "published": true
+  },
+  {
+   "path": "../../LibreYOLO-Exporter/exports/verification/libreyolo26/libreyolo26-m_b6_fp16.onnx",
+   "role": "artifact",
+   "size": "m",
+   "batch": 6,
+   "precision": "fp16",
+   "published": false
+  },
+  {
+   "path": "../../LibreYOLO-Exporter/exports/verification/libreyolo26/libreyolo26-l_b1_fp32.onnx",
+   "role": "artifact",
+   "size": "l",
+   "batch": 1,
+   "precision": "fp32",
+   "published": false
+  },
+  {
+   "path": "../../LibreYOLO-Exporter/exports/verification/libreyolo26/libreyolo26-l_b2_fp32.onnx",
+   "role": "artifact",
+   "size": "l",
+   "batch": 2,
+   "precision": "fp32",
+   "published": false
+  },
+  {
+   "path": "../../LibreYOLO-Exporter/exports/detectors/object_detectors/libreyolo26/libreyolo26-l_b3_fp32.onnx",
+   "role": "artifact",
+   "size": "l",
+   "batch": 3,
+   "precision": "fp32",
+   "published": true
+  },
+  {
+   "path": "../../LibreYOLO-Exporter/exports/verification/libreyolo26/libreyolo26-l_b6_fp32.onnx",
+   "role": "artifact",
+   "size": "l",
+   "batch": 6,
+   "precision": "fp32",
+   "published": false
+  },
+  {
+   "path": "../../LibreYOLO-Exporter/exports/verification/libreyolo26/libreyolo26-l_b1_fp16.onnx",
+   "role": "artifact",
+   "size": "l",
+   "batch": 1,
+   "precision": "fp16",
+   "published": false
+  },
+  {
+   "path": "../../LibreYOLO-Exporter/exports/verification/libreyolo26/libreyolo26-l_b2_fp16.onnx",
+   "role": "artifact",
+   "size": "l",
+   "batch": 2,
+   "precision": "fp16",
+   "published": false
+  },
+  {
+   "path": "../../LibreYOLO-Exporter/exports/detectors/object_detectors/libreyolo26/libreyolo26-l_b3_fp16.onnx",
+   "role": "artifact",
+   "size": "l",
+   "batch": 3,
+   "precision": "fp16",
+   "published": true
+  },
+  {
+   "path": "../../LibreYOLO-Exporter/exports/verification/libreyolo26/libreyolo26-l_b6_fp16.onnx",
+   "role": "artifact",
+   "size": "l",
+   "batch": 6,
+   "precision": "fp16",
+   "published": false
+  },
+  {
+   "path": "../../LibreYOLO-Exporter/exports/verification/libreyolo26/libreyolo26-xl_b1_fp32.onnx",
+   "role": "artifact",
+   "size": "xl",
+   "batch": 1,
+   "precision": "fp32",
+   "published": false
+  },
+  {
+   "path": "../../LibreYOLO-Exporter/exports/verification/libreyolo26/libreyolo26-xl_b2_fp32.onnx",
+   "role": "artifact",
+   "size": "xl",
+   "batch": 2,
+   "precision": "fp32",
+   "published": false
+  },
+  {
+   "path": "../../LibreYOLO-Exporter/exports/detectors/object_detectors/libreyolo26/libreyolo26-xl_b3_fp32.onnx",
+   "role": "artifact",
+   "size": "xl",
+   "batch": 3,
+   "precision": "fp32",
+   "published": true
+  },
+  {
+   "path": "../../LibreYOLO-Exporter/exports/verification/libreyolo26/libreyolo26-xl_b6_fp32.onnx",
+   "role": "artifact",
+   "size": "xl",
+   "batch": 6,
+   "precision": "fp32",
+   "published": false
+  },
+  {
+   "path": "../../LibreYOLO-Exporter/exports/verification/libreyolo26/libreyolo26-xl_b1_fp16.onnx",
+   "role": "artifact",
+   "size": "xl",
+   "batch": 1,
+   "precision": "fp16",
+   "published": false
+  },
+  {
+   "path": "../../LibreYOLO-Exporter/exports/verification/libreyolo26/libreyolo26-xl_b2_fp16.onnx",
+   "role": "artifact",
+   "size": "xl",
+   "batch": 2,
+   "precision": "fp16",
+   "published": false
+  },
+  {
+   "path": "../../LibreYOLO-Exporter/exports/detectors/object_detectors/libreyolo26/libreyolo26-xl_b3_fp16.onnx",
+   "role": "artifact",
+   "size": "xl",
+   "batch": 3,
+   "precision": "fp16",
+   "published": true
+  },
+  {
+   "path": "../../LibreYOLO-Exporter/exports/verification/libreyolo26/libreyolo26-xl_b6_fp16.onnx",
+   "role": "artifact",
+   "size": "xl",
+   "batch": 6,
+   "precision": "fp16",
+   "published": false
+  }
+ ]
+}

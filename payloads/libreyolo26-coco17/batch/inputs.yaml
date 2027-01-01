@@ -1,0 +1,10 @@
+script:
+  repository: https://github.com/domisjustanumber/LibreYOLO-Exporter
+  commit: def34f3c1d7f7bc59a5ddc57b5055bdde1a8f465
+  path: libreyolo_exporter/parity/batch_inputs.py
+sha256:
+  n.npy: 4b4acc00aa1941b8acd317d040be4a2e32fe27c75fc09640216787372aed389f
+  s.npy: 4b4acc00aa1941b8acd317d040be4a2e32fe27c75fc09640216787372aed389f
+  m.npy: 4b4acc00aa1941b8acd317d040be4a2e32fe27c75fc09640216787372aed389f
+  l.npy: 4b4acc00aa1941b8acd317d040be4a2e32fe27c75fc09640216787372aed389f
+  xl.npy: 4b4acc00aa1941b8acd317d040be4a2e32fe27c75fc09640216787372aed389f

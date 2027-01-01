@@ -1,0 +1,1702 @@
+{
+  "tool": "skellytracker/tests/repo_tools/intake_gate.py batch",
+  "skellytracker_commit": "db6483ca9ebd72d813825f3182eaae4074007410",
+  "versions": {
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "onnx": "1.22.0",
+    "onnxruntime": "1.30.0"
+  },
+  "profile_id": "static-batch-v1",
+  "S": 3,
+  "v0": {
+    "result": "pass",
+    "missing": []
+  },
+  "v0b": {},
+  "tuples": [
+    {
+      "size": "l",
+      "precision": "fp16",
+      "target": 1,
+      "source": {
+        "file": "../../LibreYOLO-Exporter/exports/detectors/object_detectors/libreyolo26/libreyolo26-l_b3_fp16.onnx",
+        "sha256": "1c30d9c93e81aae6d235be51cbcda70dd82ce1cff06d48cd1879d1f3e168d029"
+      },
+      "native": {
+        "file": "../../LibreYOLO-Exporter/exports/verification/libreyolo26/libreyolo26-l_b1_fp16.onnx",
+        "sha256": "7f33726563c6d1f5b1b083645ff331582447f19922bdaa69e14d43f379035290"
+      },
+      "v1_counts": {
+        "inputs": 1,
+        "outputs": 1
+      },
+      "v3": {
+        "result": "pass"
+      },
+      "v4_counts": {},
+      "v5": {
+        "A": {
+          "pass": true,
+          "outputs": {
+            "detections": {
+              "shape": [
+                1,
+                8400,
+                6
+              ],
+              "rows": 1,
+              "max_abs": 0.0,
+              "max_rel": 0.0
+            }
+          },
+          "empty": false
+        },
+        "B": {
+          "pass": true,
+          "outputs": {
+            "detections": {
+              "shape": [
+                1,
+                8400,
+                6
+              ],
+              "rows": 1,
+              "max_abs": 0.0,
+              "max_rel": 0.0
+            }
+          },
+          "empty": false
+        },
+        "result": "pass"
+      }
+    },
+    {
+      "size": "l",
+      "precision": "fp16",
+      "target": 2,
+      "source": {
+        "file": "../../LibreYOLO-Exporter/exports/detectors/object_detectors/libreyolo26/libreyolo26-l_b3_fp16.onnx",
+        "sha256": "1c30d9c93e81aae6d235be51cbcda70dd82ce1cff06d48cd1879d1f3e168d029"
+      },
+      "native": {
+        "file": "../../LibreYOLO-Exporter/exports/verification/libreyolo26/libreyolo26-l_b2_fp16.onnx",
+        "sha256": "1082414460da4ca9ae37729e1aac9096396ec6b2996aab4f714862ee8540cf84"
+      },
+      "v1_counts": {
+        "inputs": 1,
+        "outputs": 1
+      },
+      "v3": {
+        "result": "pass"
+      },
+      "v4_counts": {},
+      "v5": {
+        "A": {
+          "pass": true,
+          "outputs": {
+            "detections": {
+              "shape": [
+                2,
+                8400,
+                6
+              ],
+              "rows": 2,
+              "max_abs": 0.0,
+              "max_rel": 0.0
+            }
+          },
+          "empty": false
+        },
+        "B": {
+          "pass": true,
+          "outputs": {
+            "detections": {
+              "shape": [
+                2,
+                8400,
+                6
+              ],
+              "rows": 2,
+              "max_abs": 0.0,
+              "max_rel": 0.0
+            }
+          },
+          "empty": false
+        },
+        "result": "pass"
+      }
+    },
+    {
+      "size": "l",
+      "precision": "fp16",
+      "target": 6,
+      "source": {
+        "file": "../../LibreYOLO-Exporter/exports/detectors/object_detectors/libreyolo26/libreyolo26-l_b3_fp16.onnx",
+        "sha256": "1c30d9c93e81aae6d235be51cbcda70dd82ce1cff06d48cd1879d1f3e168d029"
+      },
+      "native": {
+        "file": "../../LibreYOLO-Exporter/exports/verification/libreyolo26/libreyolo26-l_b6_fp16.onnx",
+        "sha256": "17d979e7a7cbe8970c71d8b64cf0f889edf747b8e4900882170fafa3bfb2894b"
+      },
+      "v1_counts": {
+        "inputs": 1,
+        "outputs": 1
+      },
+      "v3": {
+        "result": "pass"
+      },
+      "v4_counts": {},
+      "v5": {
+        "A": {
+          "pass": true,
+          "outputs": {
+            "detections": {
+              "shape": [
+                6,
+                8400,
+                6
+              ],
+              "rows": 6,
+              "max_abs": 0.0,
+              "max_rel": 0.0
+            }
+          },
+          "empty": false
+        },
+        "B": {
+          "pass": true,
+          "outputs": {
+            "detections": {
+              "shape": [
+                6,
+                8400,
+                6
+              ],
+              "rows": 6,
+              "max_abs": 0.0,
+              "max_rel": 0.0
+            }
+          },
+          "empty": false
+        },
+        "result": "pass"
+      }
+    },
+    {
+      "size": "l",
+      "precision": "fp32",
+      "target": 1,
+      "source": {
+        "file": "../../LibreYOLO-Exporter/exports/detectors/object_detectors/libreyolo26/libreyolo26-l_b3_fp32.onnx",
+        "sha256": "78324fb339717c7e83a06a8ca1b3d4a0b718e47b189de86f01f984718a56b364"
+      },
+      "native": {
+        "file": "../../LibreYOLO-Exporter/exports/verification/libreyolo26/libreyolo26-l_b1_fp32.onnx",
+        "sha256": "a19978f3bc5f54e2b834d44d57751f2b6215fb73a1cc07d43116270e21f250e5"
+      },
+      "v1_counts": {
+        "inputs": 1,
+        "outputs": 1
+      },
+      "v3": {
+        "result": "pass"
+      },
+      "v4_counts": {},
+      "v5": {
+        "A": {
+          "pass": true,
+          "outputs": {
+            "detections": {
+              "shape": [
+                1,
+                8400,
+                6
+              ],
+              "rows": 1,
+              "max_abs": 0.0,
+              "max_rel": 0.0
+            }
+          },
+          "empty": false
+        },
+        "B": {
+          "pass": true,
+          "outputs": {
+            "detections": {
+              "shape": [
+                1,
+                8400,
+                6
+              ],
+              "rows": 1,
+              "max_abs": 0.0,
+              "max_rel": 0.0
+            }
+          },
+          "empty": false
+        },
+        "result": "pass"
+      }
+    },
+    {
+      "size": "l",
+      "precision": "fp32",
+      "target": 2,
+      "source": {
+        "file": "../../LibreYOLO-Exporter/exports/detectors/object_detectors/libreyolo26/libreyolo26-l_b3_fp32.onnx",
+        "sha256": "78324fb339717c7e83a06a8ca1b3d4a0b718e47b189de86f01f984718a56b364"
+      },
+      "native": {
+        "file": "../../LibreYOLO-Exporter/exports/verification/libreyolo26/libreyolo26-l_b2_fp32.onnx",
+        "sha256": "296df01074c22c4eed1e250510f7bb6d90aa785950fb05d4e5c9682ce17f5818"
+      },
+      "v1_counts": {
+        "inputs": 1,
+        "outputs": 1
+      },
+      "v3": {
+        "result": "pass"
+      },
+      "v4_counts": {},
+      "v5": {
+        "A": {
+          "pass": true,
+          "outputs": {
+            "detections": {
+              "shape": [
+                2,
+                8400,
+                6
+              ],
+              "rows": 2,
+              "max_abs": 0.0,
+              "max_rel": 0.0
+            }
+          },
+          "empty": false
+        },
+        "B": {
+          "pass": true,
+          "outputs": {
+            "detections": {
+              "shape": [
+                2,
+                8400,
+                6
+              ],
+              "rows": 2,
+              "max_abs": 0.0,
+              "max_rel": 0.0
+            }
+          },
+          "empty": false
+        },
+        "result": "pass"
+      }
+    },
+    {
+      "size": "l",
+      "precision": "fp32",
+      "target": 6,
+      "source": {
+        "file": "../../LibreYOLO-Exporter/exports/detectors/object_detectors/libreyolo26/libreyolo26-l_b3_fp32.onnx",
+        "sha256": "78324fb339717c7e83a06a8ca1b3d4a0b718e47b189de86f01f984718a56b364"
+      },
+      "native": {
+        "file": "../../LibreYOLO-Exporter/exports/verification/libreyolo26/libreyolo26-l_b6_fp32.onnx",
+        "sha256": "7ce9287cac885b5f97b52d56faaaab25a49d492cd81694df2b67c40c69c0c2d3"
+      },
+      "v1_counts": {
+        "inputs": 1,
+        "outputs": 1
+      },
+      "v3": {
+        "result": "pass"
+      },
+      "v4_counts": {},
+      "v5": {
+        "A": {
+          "pass": true,
+          "outputs": {
+            "detections": {
+              "shape": [
+                6,
+                8400,
+                6
+              ],
+              "rows": 6,
+              "max_abs": 0.0,
+              "max_rel": 0.0
+            }
+          },
+          "empty": false
+        },
+        "B": {
+          "pass": true,
+          "outputs": {
+            "detections": {
+              "shape": [
+                6,
+                8400,
+                6
+              ],
+              "rows": 6,
+              "max_abs": 0.0,
+              "max_rel": 0.0
+            }
+          },
+          "empty": false
+        },
+        "result": "pass"
+      }
+    },
+    {
+      "size": "m",
+      "precision": "fp16",
+      "target": 1,
+      "source": {
+        "file": "../../LibreYOLO-Exporter/exports/detectors/object_detectors/libreyolo26/libreyolo26-m_b3_fp16.onnx",
+        "sha256": "37e69ef3564807018516ba05b205d6a3d17fa89036b4124c15b9d1187bca553c"
+      },
+      "native": {
+        "file": "../../LibreYOLO-Exporter/exports/verification/libreyolo26/libreyolo26-m_b1_fp16.onnx",
+        "sha256": "064bc4a1abbd3c56386206035fdf0ad24c687194cedf40690b4e4533398c994c"
+      },
+      "v1_counts": {
+        "inputs": 1,
+        "outputs": 1
+      },
+      "v3": {
+        "result": "pass"
+      },
+      "v4_counts": {},
+      "v5": {
+        "A": {
+          "pass": true,
+          "outputs": {
+            "detections": {
+              "shape": [
+                1,
+                8400,
+                6
+              ],
+              "rows": 1,
+              "max_abs": 0.0,
+              "max_rel": 0.0
+            }
+          },
+          "empty": false
+        },
+        "B": {
+          "pass": true,
+          "outputs": {
+            "detections": {
+              "shape": [
+                1,
+                8400,
+                6
+              ],
+              "rows": 1,
+              "max_abs": 0.0,
+              "max_rel": 0.0
+            }
+          },
+          "empty": false
+        },
+        "result": "pass"
+      }
+    },
+    {
+      "size": "m",
+      "precision": "fp16",
+      "target": 2,
+      "source": {
+        "file": "../../LibreYOLO-Exporter/exports/detectors/object_detectors/libreyolo26/libreyolo26-m_b3_fp16.onnx",
+        "sha256": "37e69ef3564807018516ba05b205d6a3d17fa89036b4124c15b9d1187bca553c"
+      },
+      "native": {
+        "file": "../../LibreYOLO-Exporter/exports/verification/libreyolo26/libreyolo26-m_b2_fp16.onnx",
+        "sha256": "31b160a81544a2db9a7d77f0851d98b4145c24fdbaf10014861aee735ce42924"
+      },
+      "v1_counts": {
+        "inputs": 1,
+        "outputs": 1
+      },
+      "v3": {
+        "result": "pass"
+      },
+      "v4_counts": {},
+      "v5": {
+        "A": {
+          "pass": true,
+          "outputs": {
+            "detections": {
+              "shape": [
+                2,
+                8400,
+                6
+              ],
+              "rows": 2,
+              "max_abs": 0.0,
+              "max_rel": 0.0
+            }
+          },
+          "empty": false
+        },
+        "B": {
+          "pass": true,
+          "outputs": {
+            "detections": {
+              "shape": [
+                2,
+                8400,
+                6
+              ],
+              "rows": 2,
+              "max_abs": 0.0,
+              "max_rel": 0.0
+            }
+          },
+          "empty": false
+        },
+        "result": "pass"
+      }
+    },
+    {
+      "size": "m",
+      "precision": "fp16",
+      "target": 6,
+      "source": {
+        "file": "../../LibreYOLO-Exporter/exports/detectors/object_detectors/libreyolo26/libreyolo26-m_b3_fp16.onnx",
+        "sha256": "37e69ef3564807018516ba05b205d6a3d17fa89036b4124c15b9d1187bca553c"
+      },
+      "native": {
+        "file": "../../LibreYOLO-Exporter/exports/verification/libreyolo26/libreyolo26-m_b6_fp16.onnx",
+        "sha256": "9792a51f265813e562e7282b1f2e000312486b8d3f425e77cd48c1a4facc97e1"
+      },
+      "v1_counts": {
+        "inputs": 1,
+        "outputs": 1
+      },
+      "v3": {
+        "result": "pass"
+      },
+      "v4_counts": {},
+      "v5": {
+        "A": {
+          "pass": true,
+          "outputs": {
+            "detections": {
+              "shape": [
+                6,
+                8400,
+                6
+              ],
+              "rows": 6,
+              "max_abs": 0.0,
+              "max_rel": 0.0
+            }
+          },
+          "empty": false
+        },
+        "B": {
+          "pass": true,
+          "outputs": {
+            "detections": {
+              "shape": [
+                6,
+                8400,
+                6
+              ],
+              "rows": 6,
+              "max_abs": 0.0,
+              "max_rel": 0.0
+            }
+          },
+          "empty": false
+        },
+        "result": "pass"
+      }
+    },
+    {
+      "size": "m",
+      "precision": "fp32",
+      "target": 1,
+      "source": {
+        "file": "../../LibreYOLO-Exporter/exports/detectors/object_detectors/libreyolo26/libreyolo26-m_b3_fp32.onnx",
+        "sha256": "f10ea554566ffa98838c808e7981219a6e19bb20557a01758b6628f18b8065e8"
+      },
+      "native": {
+        "file": "../../LibreYOLO-Exporter/exports/verification/libreyolo26/libreyolo26-m_b1_fp32.onnx",
+        "sha256": "f64fe1f862ec93b24f0915b276761458b13d6af44566a4673ea8ddbb9e0f13e0"
+      },
+      "v1_counts": {
+        "inputs": 1,
+        "outputs": 1
+      },
+      "v3": {
+        "result": "pass"
+      },
+      "v4_counts": {},
+      "v5": {
+        "A": {
+          "pass": true,
+          "outputs": {
+            "detections": {
+              "shape": [
+                1,
+                8400,
+                6
+              ],
+              "rows": 1,
+              "max_abs": 0.0,
+              "max_rel": 0.0
+            }
+          },
+          "empty": false
+        },
+        "B": {
+          "pass": true,
+          "outputs": {
+            "detections": {
+              "shape": [
+                1,
+                8400,
+                6
+              ],
+              "rows": 1,
+              "max_abs": 0.0,
+              "max_rel": 0.0
+            }
+          },
+          "empty": false
+        },
+        "result": "pass"
+      }
+    },
+    {
+      "size": "m",
+      "precision": "fp32",
+      "target": 2,
+      "source": {
+        "file": "../../LibreYOLO-Exporter/exports/detectors/object_detectors/libreyolo26/libreyolo26-m_b3_fp32.onnx",
+        "sha256": "f10ea554566ffa98838c808e7981219a6e19bb20557a01758b6628f18b8065e8"
+      },
+      "native": {
+        "file": "../../LibreYOLO-Exporter/exports/verification/libreyolo26/libreyolo26-m_b2_fp32.onnx",
+        "sha256": "1f3703658a9f9eae4a64102e92fbdb03a07192ffd0dd5039818f09c495daa997"
+      },
+      "v1_counts": {
+        "inputs": 1,
+        "outputs": 1
+      },
+      "v3": {
+        "result": "pass"
+      },
+      "v4_counts": {},
+      "v5": {
+        "A": {
+          "pass": true,
+          "outputs": {
+            "detections": {
+              "shape": [
+                2,
+                8400,
+                6
+              ],
+              "rows": 2,
+              "max_abs": 0.0,
+              "max_rel": 0.0
+            }
+          },
+          "empty": false
+        },
+        "B": {
+          "pass": true,
+          "outputs": {
+            "detections": {
+              "shape": [
+                2,
+                8400,
+                6
+              ],
+              "rows": 2,
+              "max_abs": 0.0,
+              "max_rel": 0.0
+            }
+          },
+          "empty": false
+        },
+        "result": "pass"
+      }
+    },
+    {
+      "size": "m",
+      "precision": "fp32",
+      "target": 6,
+      "source": {
+        "file": "../../LibreYOLO-Exporter/exports/detectors/object_detectors/libreyolo26/libreyolo26-m_b3_fp32.onnx",
+        "sha256": "f10ea554566ffa98838c808e7981219a6e19bb20557a01758b6628f18b8065e8"
+      },
+      "native": {
+        "file": "../../LibreYOLO-Exporter/exports/verification/libreyolo26/libreyolo26-m_b6_fp32.onnx",
+        "sha256": "c581335675d303c7b1480a3d6532e5ebce272543b7c5ece7974198ff91081e64"
+      },
+      "v1_counts": {
+        "inputs": 1,
+        "outputs": 1
+      },
+      "v3": {
+        "result": "pass"
+      },
+      "v4_counts": {},
+      "v5": {
+        "A": {
+          "pass": true,
+          "outputs": {
+            "detections": {
+              "shape": [
+                6,
+                8400,
+                6
+              ],
+              "rows": 6,
+              "max_abs": 0.0,
+              "max_rel": 0.0
+            }
+          },
+          "empty": false
+        },
+        "B": {
+          "pass": true,
+          "outputs": {
+            "detections": {
+              "shape": [
+                6,
+                8400,
+                6
+              ],
+              "rows": 6,
+              "max_abs": 0.0,
+              "max_rel": 0.0
+            }
+          },
+          "empty": false
+        },
+        "result": "pass"
+      }
+    },
+    {
+      "size": "n",
+      "precision": "fp16",
+      "target": 1,
+      "source": {
+        "file": "../../LibreYOLO-Exporter/exports/detectors/object_detectors/libreyolo26/libreyolo26-n_b3_fp16.onnx",
+        "sha256": "1e350be459e65d76510beab7f09348cacf48378658b4e1ccd89e5058a2cf099a"
+      },
+      "native": {
+        "file": "../../LibreYOLO-Exporter/exports/verification/libreyolo26/libreyolo26-n_b1_fp16.onnx",
+        "sha256": "6bcde383900b15fcdf572ce38e5c29e57d7568cead45b539c1d9a29f818a5238"
+      },
+      "v1_counts": {
+        "inputs": 1,
+        "outputs": 1
+      },
+      "v3": {
+        "result": "pass"
+      },
+      "v4_counts": {},
+      "v5": {
+        "A": {
+          "pass": true,
+          "outputs": {
+            "detections": {
+              "shape": [
+                1,
+                8400,
+                6
+              ],
+              "rows": 1,
+              "max_abs": 0.0,
+              "max_rel": 0.0
+            }
+          },
+          "empty": false
+        },
+        "B": {
+          "pass": true,
+          "outputs": {
+            "detections": {
+              "shape": [
+                1,
+                8400,
+                6
+              ],
+              "rows": 1,
+              "max_abs": 0.0,
+              "max_rel": 0.0
+            }
+          },
+          "empty": false
+        },
+        "result": "pass"
+      }
+    },
+    {
+      "size": "n",
+      "precision": "fp16",
+      "target": 2,
+      "source": {
+        "file": "../../LibreYOLO-Exporter/exports/detectors/object_detectors/libreyolo26/libreyolo26-n_b3_fp16.onnx",
+        "sha256": "1e350be459e65d76510beab7f09348cacf48378658b4e1ccd89e5058a2cf099a"
+      },
+      "native": {
+        "file": "../../LibreYOLO-Exporter/exports/verification/libreyolo26/libreyolo26-n_b2_fp16.onnx",
+        "sha256": "b02a546a29a95f3309ae22a8f58f2b2f4f37f12bba9db327413bc94e8ec65d45"
+      },
+      "v1_counts": {
+        "inputs": 1,
+        "outputs": 1
+      },
+      "v3": {
+        "result": "pass"
+      },
+      "v4_counts": {},
+      "v5": {
+        "A": {
+          "pass": true,
+          "outputs": {
+            "detections": {
+              "shape": [
+                2,
+                8400,
+                6
+              ],
+              "rows": 2,
+              "max_abs": 0.0,
+              "max_rel": 0.0
+            }
+          },
+          "empty": false
+        },
+        "B": {
+          "pass": true,
+          "outputs": {
+            "detections": {
+              "shape": [
+                2,
+                8400,
+                6
+              ],
+              "rows": 2,
+              "max_abs": 0.0,
+              "max_rel": 0.0
+            }
+          },
+          "empty": false
+        },
+        "result": "pass"
+      }
+    },
+    {
+      "size": "n",
+      "precision": "fp16",
+      "target": 6,
+      "source": {
+        "file": "../../LibreYOLO-Exporter/exports/detectors/object_detectors/libreyolo26/libreyolo26-n_b3_fp16.onnx",
+        "sha256": "1e350be459e65d76510beab7f09348cacf48378658b4e1ccd89e5058a2cf099a"
+      },
+      "native": {
+        "file": "../../LibreYOLO-Exporter/exports/verification/libreyolo26/libreyolo26-n_b6_fp16.onnx",
+        "sha256": "5efb4b7b64c85b44087043d8ea4f628ae8796d96832e814bc64f0aab1023d465"
+      },
+      "v1_counts": {
+        "inputs": 1,
+        "outputs": 1
+      },
+      "v3": {
+        "result": "pass"
+      },
+      "v4_counts": {},
+      "v5": {
+        "A": {
+          "pass": true,
+          "outputs": {
+            "detections": {
+              "shape": [
+                6,
+                8400,
+                6
+              ],
+              "rows": 6,
+              "max_abs": 0.0,
+              "max_rel": 0.0
+            }
+          },
+          "empty": false
+        },
+        "B": {
+          "pass": true,
+          "outputs": {
+            "detections": {
+              "shape": [
+                6,
+                8400,
+                6
+              ],
+              "rows": 6,
+              "max_abs": 0.0,
+              "max_rel": 0.0
+            }
+          },
+          "empty": false
+        },
+        "result": "pass"
+      }
+    },
+    {
+      "size": "n",
+      "precision": "fp32",
+      "target": 1,
+      "source": {
+        "file": "../../LibreYOLO-Exporter/exports/detectors/object_detectors/libreyolo26/libreyolo26-n_b3_fp32.onnx",
+        "sha256": "81a55f9d92723685665d96c4d3eedc6021277b3c4892f45eb648030a06cb4906"
+      },
+      "native": {
+        "file": "../../LibreYOLO-Exporter/exports/verification/libreyolo26/libreyolo26-n_b1_fp32.onnx",
+        "sha256": "d4459d770220aee5b75dc65c1d2c4b753ad97c1d1b832031ba668e7397165fc5"
+      },
+      "v1_counts": {
+        "inputs": 1,
+        "outputs": 1
+      },
+      "v3": {
+        "result": "pass"
+      },
+      "v4_counts": {},
+      "v5": {
+        "A": {
+          "pass": true,
+          "outputs": {
+            "detections": {
+              "shape": [
+                1,
+                8400,
+                6
+              ],
+              "rows": 1,
+              "max_abs": 0.0,
+              "max_rel": 0.0
+            }
+          },
+          "empty": false
+        },
+        "B": {
+          "pass": true,
+          "outputs": {
+            "detections": {
+              "shape": [
+                1,
+                8400,
+                6
+              ],
+              "rows": 1,
+              "max_abs": 0.0,
+              "max_rel": 0.0
+            }
+          },
+          "empty": false
+        },
+        "result": "pass"
+      }
+    },
+    {
+      "size": "n",
+      "precision": "fp32",
+      "target": 2,
+      "source": {
+        "file": "../../LibreYOLO-Exporter/exports/detectors/object_detectors/libreyolo26/libreyolo26-n_b3_fp32.onnx",
+        "sha256": "81a55f9d92723685665d96c4d3eedc6021277b3c4892f45eb648030a06cb4906"
+      },
+      "native": {
+        "file": "../../LibreYOLO-Exporter/exports/verification/libreyolo26/libreyolo26-n_b2_fp32.onnx",
+        "sha256": "e14078fe285b4455e6ca4a9730be226981e4099ecf7bfd6f87b0ddcd945e8195"
+      },
+      "v1_counts": {
+        "inputs": 1,
+        "outputs": 1
+      },
+      "v3": {
+        "result": "pass"
+      },
+      "v4_counts": {},
+      "v5": {
+        "A": {
+          "pass": true,
+          "outputs": {
+            "detections": {
+              "shape": [
+                2,
+                8400,
+                6
+              ],
+              "rows": 2,
+              "max_abs": 0.0,
+              "max_rel": 0.0
+            }
+          },
+          "empty": false
+        },
+        "B": {
+          "pass": true,
+          "outputs": {
+            "detections": {
+              "shape": [
+                2,
+                8400,
+                6
+              ],
+              "rows": 2,
+              "max_abs": 0.0,
+              "max_rel": 0.0
+            }
+          },
+          "empty": false
+        },
+        "result": "pass"
+      }
+    },
+    {
+      "size": "n",
+      "precision": "fp32",
+      "target": 6,
+      "source": {
+        "file": "../../LibreYOLO-Exporter/exports/detectors/object_detectors/libreyolo26/libreyolo26-n_b3_fp32.onnx",
+        "sha256": "81a55f9d92723685665d96c4d3eedc6021277b3c4892f45eb648030a06cb4906"
+      },
+      "native": {
+        "file": "../../LibreYOLO-Exporter/exports/verification/libreyolo26/libreyolo26-n_b6_fp32.onnx",
+        "sha256": "e06c71eaeecdf622f3aa52275b7599e7de6156f30cf00f8261e9a2fd08a25565"
+      },
+      "v1_counts": {
+        "inputs": 1,
+        "outputs": 1
+      },
+      "v3": {
+        "result": "pass"
+      },
+      "v4_counts": {},
+      "v5": {
+        "A": {
+          "pass": true,
+          "outputs": {
+            "detections": {
+              "shape": [
+                6,
+                8400,
+                6
+              ],
+              "rows": 6,
+              "max_abs": 0.0,
+              "max_rel": 0.0
+            }
+          },
+          "empty": false
+        },
+        "B": {
+          "pass": true,
+          "outputs": {
+            "detections": {
+              "shape": [
+                6,
+                8400,
+                6
+              ],
+              "rows": 6,
+              "max_abs": 0.0,
+              "max_rel": 0.0
+            }
+          },
+          "empty": false
+        },
+        "result": "pass"
+      }
+    },
+    {
+      "size": "s",
+      "precision": "fp16",
+      "target": 1,
+      "source": {
+        "file": "../../LibreYOLO-Exporter/exports/detectors/object_detectors/libreyolo26/libreyolo26-s_b3_fp16.onnx",
+        "sha256": "cc921697d88d716624fbe6fdd1b5ad8034f8950fe1c2a05552022ee732172f75"
+      },
+      "native": {
+        "file": "../../LibreYOLO-Exporter/exports/verification/libreyolo26/libreyolo26-s_b1_fp16.onnx",
+        "sha256": "bc40d3c12107af15dd6ed4720fabeabd56f6262eebcb0b87fa7186f67dc8353f"
+      },
+      "v1_counts": {
+        "inputs": 1,
+        "outputs": 1
+      },
+      "v3": {
+        "result": "pass"
+      },
+      "v4_counts": {},
+      "v5": {
+        "A": {
+          "pass": true,
+          "outputs": {
+            "detections": {
+              "shape": [
+                1,
+                8400,
+                6
+              ],
+              "rows": 1,
+              "max_abs": 0.0,
+              "max_rel": 0.0
+            }
+          },
+          "empty": false
+        },
+        "B": {
+          "pass": true,
+          "outputs": {
+            "detections": {
+              "shape": [
+                1,
+                8400,
+                6
+              ],
+              "rows": 1,
+              "max_abs": 0.0,
+              "max_rel": 0.0
+            }
+          },
+          "empty": false
+        },
+        "result": "pass"
+      }
+    },
+    {
+      "size": "s",
+      "precision": "fp16",
+      "target": 2,
+      "source": {
+        "file": "../../LibreYOLO-Exporter/exports/detectors/object_detectors/libreyolo26/libreyolo26-s_b3_fp16.onnx",
+        "sha256": "cc921697d88d716624fbe6fdd1b5ad8034f8950fe1c2a05552022ee732172f75"
+      },
+      "native": {
+        "file": "../../LibreYOLO-Exporter/exports/verification/libreyolo26/libreyolo26-s_b2_fp16.onnx",
+        "sha256": "49f65ae98fc85a36c047368ac1a8f4eef9d7a5b1c9995e4f946b321099d4de32"
+      },
+      "v1_counts": {
+        "inputs": 1,
+        "outputs": 1
+      },
+      "v3": {
+        "result": "pass"
+      },
+      "v4_counts": {},
+      "v5": {
+        "A": {
+          "pass": true,
+          "outputs": {
+            "detections": {
+              "shape": [
+                2,
+                8400,
+                6
+              ],
+              "rows": 2,
+              "max_abs": 0.0,
+              "max_rel": 0.0
+            }
+          },
+          "empty": false
+        },
+        "B": {
+          "pass": true,
+          "outputs": {
+            "detections": {
+              "shape": [
+                2,
+                8400,
+                6
+              ],
+              "rows": 2,
+              "max_abs": 0.0,
+              "max_rel": 0.0
+            }
+          },
+          "empty": false
+        },
+        "result": "pass"
+      }
+    },
+    {
+      "size": "s",
+      "precision": "fp16",
+      "target": 6,
+      "source": {
+        "file": "../../LibreYOLO-Exporter/exports/detectors/object_detectors/libreyolo26/libreyolo26-s_b3_fp16.onnx",
+        "sha256": "cc921697d88d716624fbe6fdd1b5ad8034f8950fe1c2a05552022ee732172f75"
+      },
+      "native": {
+        "file": "../../LibreYOLO-Exporter/exports/verification/libreyolo26/libreyolo26-s_b6_fp16.onnx",
+        "sha256": "919a34b5845cb391bd88c2f357db289e512bfcf9ff85d35d2035409864860b03"
+      },
+      "v1_counts": {
+        "inputs": 1,
+        "outputs": 1
+      },
+      "v3": {
+        "result": "pass"
+      },
+      "v4_counts": {},
+      "v5": {
+        "A": {
+          "pass": true,
+          "outputs": {
+            "detections": {
+              "shape": [
+                6,
+                8400,
+                6
+              ],
+              "rows": 6,
+              "max_abs": 0.0,
+              "max_rel": 0.0
+            }
+          },
+          "empty": false
+        },
+        "B": {
+          "pass": true,
+          "outputs": {
+            "detections": {
+              "shape": [
+                6,
+                8400,
+                6
+              ],
+              "rows": 6,
+              "max_abs": 0.0,
+              "max_rel": 0.0
+            }
+          },
+          "empty": false
+        },
+        "result": "pass"
+      }
+    },
+    {
+      "size": "s",
+      "precision": "fp32",
+      "target": 1,
+      "source": {
+        "file": "../../LibreYOLO-Exporter/exports/detectors/object_detectors/libreyolo26/libreyolo26-s_b3_fp32.onnx",
+        "sha256": "0c6b73ebaa845757330c2d39c759dc73e4b54921a1538ea2aacb1aeb09c5664a"
+      },
+      "native": {
+        "file": "../../LibreYOLO-Exporter/exports/verification/libreyolo26/libreyolo26-s_b1_fp32.onnx",
+        "sha256": "74edd73b6841774c8ebd9bbb0deaceae34189bb236bf8cc8f7617006cc1dbfa2"
+      },
+      "v1_counts": {
+        "inputs": 1,
+        "outputs": 1
+      },
+      "v3": {
+        "result": "pass"
+      },
+      "v4_counts": {},
+      "v5": {
+        "A": {
+          "pass": true,
+          "outputs": {
+            "detections": {
+              "shape": [
+                1,
+                8400,
+                6
+              ],
+              "rows": 1,
+              "max_abs": 0.0,
+              "max_rel": 0.0
+            }
+          },
+          "empty": false
+        },
+        "B": {
+          "pass": true,
+          "outputs": {
+            "detections": {
+              "shape": [
+                1,
+                8400,
+                6
+              ],
+              "rows": 1,
+              "max_abs": 0.0,
+              "max_rel": 0.0
+            }
+          },
+          "empty": false
+        },
+        "result": "pass"
+      }
+    },
+    {
+      "size": "s",
+      "precision": "fp32",
+      "target": 2,
+      "source": {
+        "file": "../../LibreYOLO-Exporter/exports/detectors/object_detectors/libreyolo26/libreyolo26-s_b3_fp32.onnx",
+        "sha256": "0c6b73ebaa845757330c2d39c759dc73e4b54921a1538ea2aacb1aeb09c5664a"
+      },
+      "native": {
+        "file": "../../LibreYOLO-Exporter/exports/verification/libreyolo26/libreyolo26-s_b2_fp32.onnx",
+        "sha256": "68916644a1c14c261bc50cecac19871c578d17aceb9995f72c582eb5b128b9f4"
+      },
+      "v1_counts": {
+        "inputs": 1,
+        "outputs": 1
+      },
+      "v3": {
+        "result": "pass"
+      },
+      "v4_counts": {},
+      "v5": {
+        "A": {
+          "pass": true,
+          "outputs": {
+            "detections": {
+              "shape": [
+                2,
+                8400,
+                6
+              ],
+              "rows": 2,
+              "max_abs": 0.0,
+              "max_rel": 0.0
+            }
+          },
+          "empty": false
+        },
+        "B": {
+          "pass": true,
+          "outputs": {
+            "detections": {
+              "shape": [
+                2,
+                8400,
+                6
+              ],
+              "rows": 2,
+              "max_abs": 0.0,
+              "max_rel": 0.0
+            }
+          },
+          "empty": false
+        },
+        "result": "pass"
+      }
+    },
+    {
+      "size": "s",
+      "precision": "fp32",
+      "target": 6,
+      "source": {
+        "file": "../../LibreYOLO-Exporter/exports/detectors/object_detectors/libreyolo26/libreyolo26-s_b3_fp32.onnx",
+        "sha256": "0c6b73ebaa845757330c2d39c759dc73e4b54921a1538ea2aacb1aeb09c5664a"
+      },
+      "native": {
+        "file": "../../LibreYOLO-Exporter/exports/verification/libreyolo26/libreyolo26-s_b6_fp32.onnx",
+        "sha256": "37b27264a92266d168d01ae8d882ca1fb570b7949daf7499568e53ba6462677a"
+      },
+      "v1_counts": {
+        "inputs": 1,
+        "outputs": 1
+      },
+      "v3": {
+        "result": "pass"
+      },
+      "v4_counts": {},
+      "v5": {
+        "A": {
+          "pass": true,
+          "outputs": {
+            "detections": {
+              "shape": [
+                6,
+                8400,
+                6
+              ],
+              "rows": 6,
+              "max_abs": 0.0,
+              "max_rel": 0.0
+            }
+          },
+          "empty": false
+        },
+        "B": {
+          "pass": true,
+          "outputs": {
+            "detections": {
+              "shape": [
+                6,
+                8400,
+                6
+              ],
+              "rows": 6,
+              "max_abs": 0.0,
+              "max_rel": 0.0
+            }
+          },
+          "empty": false
+        },
+        "result": "pass"
+      }
+    },
+    {
+      "size": "xl",
+      "precision": "fp16",
+      "target": 1,
+      "source": {
+        "file": "../../LibreYOLO-Exporter/exports/detectors/object_detectors/libreyolo26/libreyolo26-xl_b3_fp16.onnx",
+        "sha256": "ac5147b07b57125dc5a36c2fe26928592a3f2369e39398318435fd7658a88f7b"
+      },
+      "native": {
+        "file": "../../LibreYOLO-Exporter/exports/verification/libreyolo26/libreyolo26-xl_b1_fp16.onnx",
+        "sha256": "832ca1e717a83f78da6aabb4aadfaacf843588c3bcec51c65d3a25f3340a7ef5"
+      },
+      "v1_counts": {
+        "inputs": 1,
+        "outputs": 1
+      },
+      "v3": {
+        "result": "pass"
+      },
+      "v4_counts": {},
+      "v5": {
+        "A": {
+          "pass": true,
+          "outputs": {
+            "detections": {
+              "shape": [
+                1,
+                8400,
+                6
+              ],
+              "rows": 1,
+              "max_abs": 0.0,
+              "max_rel": 0.0
+            }
+          },
+          "empty": false
+        },
+        "B": {
+          "pass": true,
+          "outputs": {
+            "detections": {
+              "shape": [
+                1,
+                8400,
+                6
+              ],
+              "rows": 1,
+              "max_abs": 0.0,
+              "max_rel": 0.0
+            }
+          },
+          "empty": false
+        },
+        "result": "pass"
+      }
+    },
+    {
+      "size": "xl",
+      "precision": "fp16",
+      "target": 2,
+      "source": {
+        "file": "../../LibreYOLO-Exporter/exports/detectors/object_detectors/libreyolo26/libreyolo26-xl_b3_fp16.onnx",
+        "sha256": "ac5147b07b57125dc5a36c2fe26928592a3f2369e39398318435fd7658a88f7b"
+      },
+      "native": {
+        "file": "../../LibreYOLO-Exporter/exports/verification/libreyolo26/libreyolo26-xl_b2_fp16.onnx",
+        "sha256": "138525db2a507db08a0f40817589b6208d7047593fa625c41f5cae7a4fcb34b7"
+      },
+      "v1_counts": {
+        "inputs": 1,
+        "outputs": 1
+      },
+      "v3": {
+        "result": "pass"
+      },
+      "v4_counts": {},
+      "v5": {
+        "A": {
+          "pass": true,
+          "outputs": {
+            "detections": {
+              "shape": [
+                2,
+                8400,
+                6
+              ],
+              "rows": 2,
+              "max_abs": 0.0,
+              "max_rel": 0.0
+            }
+          },
+          "empty": false
+        },
+        "B": {
+          "pass": true,
+          "outputs": {
+            "detections": {
+              "shape": [
+                2,
+                8400,
+                6
+              ],
+              "rows": 2,
+              "max_abs": 0.0,
+              "max_rel": 0.0
+            }
+          },
+          "empty": false
+        },
+        "result": "pass"
+      }
+    },
+    {
+      "size": "xl",
+      "precision": "fp16",
+      "target": 6,
+      "source": {
+        "file": "../../LibreYOLO-Exporter/exports/detectors/object_detectors/libreyolo26/libreyolo26-xl_b3_fp16.onnx",
+        "sha256": "ac5147b07b57125dc5a36c2fe26928592a3f2369e39398318435fd7658a88f7b"
+      },
+      "native": {
+        "file": "../../LibreYOLO-Exporter/exports/verification/libreyolo26/libreyolo26-xl_b6_fp16.onnx",
+        "sha256": "fc148b68198e6f584c3a7175988d26b21777791ad15ed8d6635a8d6e4ffa21fb"
+      },
+      "v1_counts": {
+        "inputs": 1,
+        "outputs": 1
+      },
+      "v3": {
+        "result": "pass"
+      },
+      "v4_counts": {},
+      "v5": {
+        "A": {
+          "pass": true,
+          "outputs": {
+            "detections": {
+              "shape": [
+                6,
+                8400,
+                6
+              ],
+              "rows": 6,
+              "max_abs": 0.0,
+              "max_rel": 0.0
+            }
+          },
+          "empty": false
+        },
+        "B": {
+          "pass": true,
+          "outputs": {
+            "detections": {
+              "shape": [
+                6,
+                8400,
+                6
+              ],
+              "rows": 6,
+              "max_abs": 0.0,
+              "max_rel": 0.0
+            }
+          },
+          "empty": false
+        },
+        "result": "pass"
+      }
+    },
+    {
+      "size": "xl",
+      "precision": "fp32",
+      "target": 1,
+      "source": {
+        "file": "../../LibreYOLO-Exporter/exports/detectors/object_detectors/libreyolo26/libreyolo26-xl_b3_fp32.onnx",
+        "sha256": "7fdb867902a1e570475e49f1cf21bc12f8eb937fff54cc04d3185f57d95e4ebe"
+      },
+      "native": {
+        "file": "../../LibreYOLO-Exporter/exports/verification/libreyolo26/libreyolo26-xl_b1_fp32.onnx",
+        "sha256": "d049537678ad0b113f73f3bfadd467f7b201c9067e9f4d1a6d1492b9f8b45b24"
+      },
+      "v1_counts": {
+        "inputs": 1,
+        "outputs": 1
+      },
+      "v3": {
+        "result": "pass"
+      },
+      "v4_counts": {},
+      "v5": {
+        "A": {
+          "pass": true,
+          "outputs": {
+            "detections": {
+              "shape": [
+                1,
+                8400,
+                6
+              ],
+              "rows": 1,
+              "max_abs": 0.0,
+              "max_rel": 0.0
+            }
+          },
+          "empty": false
+        },
+        "B": {
+          "pass": true,
+          "outputs": {
+            "detections": {
+              "shape": [
+                1,
+                8400,
+                6
+              ],
+              "rows": 1,
+              "max_abs": 0.0,
+              "max_rel": 0.0
+            }
+          },
+          "empty": false
+        },
+        "result": "pass"
+      }
+    },
+    {
+      "size": "xl",
+      "precision": "fp32",
+      "target": 2,
+      "source": {
+        "file": "../../LibreYOLO-Exporter/exports/detectors/object_detectors/libreyolo26/libreyolo26-xl_b3_fp32.onnx",
+        "sha256": "7fdb867902a1e570475e49f1cf21bc12f8eb937fff54cc04d3185f57d95e4ebe"
+      },
+      "native": {
+        "file": "../../LibreYOLO-Exporter/exports/verification/libreyolo26/libreyolo26-xl_b2_fp32.onnx",
+        "sha256": "2e886cddb216bcd277e6c6a5c451419a6f1a1b48ca6623fb0c0e777ee8878439"
+      },
+      "v1_counts": {
+        "inputs": 1,
+        "outputs": 1
+      },
+      "v3": {
+        "result": "pass"
+      },
+      "v4_counts": {},
+      "v5": {
+        "A": {
+          "pass": true,
+          "outputs": {
+            "detections": {
+              "shape": [
+                2,
+                8400,
+                6
+              ],
+              "rows": 2,
+              "max_abs": 0.0,
+              "max_rel": 0.0
+            }
+          },
+          "empty": false
+        },
+        "B": {
+          "pass": true,
+          "outputs": {
+            "detections": {
+              "shape": [
+                2,
+                8400,
+                6
+              ],
+              "rows": 2,
+              "max_abs": 0.0,
+              "max_rel": 0.0
+            }
+          },
+          "empty": false
+        },
+        "result": "pass"
+      }
+    },
+    {
+      "size": "xl",
+      "precision": "fp32",
+      "target": 6,
+      "source": {
+        "file": "../../LibreYOLO-Exporter/exports/detectors/object_detectors/libreyolo26/libreyolo26-xl_b3_fp32.onnx",
+        "sha256": "7fdb867902a1e570475e49f1cf21bc12f8eb937fff54cc04d3185f57d95e4ebe"
+      },
+      "native": {
+        "file": "../../LibreYOLO-Exporter/exports/verification/libreyolo26/libreyolo26-xl_b6_fp32.onnx",
+        "sha256": "66d0364ac5466561461ef028017021674c8e7acd609e669b0c08da9e1bda4057"
+      },
+      "v1_counts": {
+        "inputs": 1,
+        "outputs": 1
+      },
+      "v3": {
+        "result": "pass"
+      },
+      "v4_counts": {},
+      "v5": {
+        "A": {
+          "pass": true,
+          "outputs": {
+            "detections": {
+              "shape": [
+                6,
+                8400,
+                6
+              ],
+              "rows": 6,
+              "max_abs": 0.0,
+              "max_rel": 0.0
+            }
+          },
+          "empty": false
+        },
+        "B": {
+          "pass": true,
+          "outputs": {
+            "detections": {
+              "shape": [
+                6,
+                8400,
+                6
+              ],
+              "rows": 6,
+              "max_abs": 0.0,
+              "max_rel": 0.0
+            }
+          },
+          "empty": false
+        },
+        "result": "pass"
+      }
+    }
+  ],
+  "dynamic_check": [],
+  "batch_conversion": "converts",
+  "batch_conversion_reason": null
+}
