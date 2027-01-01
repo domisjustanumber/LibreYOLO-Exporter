@@ -32,7 +32,7 @@ def convert(checkpoint: Checkpoint, network, out: Path, stem: str, *, batch: int
             rows = RowsNetwork(network, side, half=precision == "fp16")
             images = torch.zeros(batch, 3, side, side)
             with torch.no_grad():
-                shape = rows(images).shape
+                shape = (batch, *rows(images[:1]).shape[1:])  # one picture: fp16 is slow on the CPU
                 torch.onnx.export(
                     rows, (images,), str(path), dynamo=False, opset_version=OPSET, input_names=[INPUT], output_names=[OUTPUT]
                 )
