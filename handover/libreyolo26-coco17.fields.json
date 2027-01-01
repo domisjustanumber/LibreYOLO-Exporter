@@ -3,8 +3,8 @@
  "kind": "model",
  "name": "libreyolo26-coco17",
  "contributor": "libreyolo-exporter",
- "source_commit": "67f866909a8b5bfcd568b3047cf091fe3202f0db",
- "spec_commit": "ac7b69b0f3a3fef363d7f76ea8d88bc8db8a46a8",
+ "source_commit": "2ae95ff47abc8f98786a982db0d2b0d66027612b",
+ "spec_commit": "667fd9316195bd0f0397a23bcb8ba14d84b73b89",
  "sections": [
   "format.versioning",
   "format.composition",
@@ -29,7 +29,7 @@
   "post.keypoint.decode.coordinate"
  ],
  "related": [],
- "verdict": "does not describe",
+ "verdict": "describes",
  "batch_conversion": "converts",
  "batch_conversion_reason": null,
  "batch_forced": null,
