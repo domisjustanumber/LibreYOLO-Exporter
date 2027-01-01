@@ -33,6 +33,6 @@ makes that true.
 
 ## Consequences
 
-- The gate of `parity.md` in skellyspecs permits only the export error and a rounding allowance of 0.00006 pixels. The scale
-  difference is larger, so the gate cannot pass. The intakes stay `does not describe` until skellyspecs has a value for this scale, or the
-  user decides on the limit of the gate.
+- skellyspecs ADR-Z8BV applies an accepted difference to the reference, and keeps the limits of the gate. With that,
+  [`gate.py`](../../libreyolo_exporter/parity/gate.py) gives no fault of the two steps of this entry, for each of the 20 files (2027-01-01).
+- The intakes stay `does not describe`, for two other reasons. See [ADR-D3TV](D3TV-convert-step-and-output-rows.md), "The gate of skellyspecs".

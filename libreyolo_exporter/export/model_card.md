@@ -20,6 +20,34 @@ These are not the original files of LibreYOLO, and LibreYOLO did not make or che
 - A maximum of four values replaces one pooling step, because TensorRT gave wrong numbers for it. The result is the same.
 - The fp16 files have float16 weights. The inputs, the outputs, the boxes and the scores stay float32.
 
+### Differences from LibreYOLO
+
+The FreeMoCap team accepted these differences. The sizes come from 19 pictures: 13 of COCO val2017, and 6 made from them.
+
+| Difference | Models | Size |
+|---|---|---|
+| A position uses the rounded size of each side of the resized picture. LibreYOLO uses one scale for the two sides. | all | at most 0.50 pixels of the 640-pixel input |
+| A box that is fully in the padding goes after the NMS. LibreYOLO drops it before. | all | no change in the 19 pictures. A false box in the padding can push out a real box that it overlaps. |
+| A candidate has only its best class. LibreYOLO can give one object two classes. | boxes | sizes s, l and xl: 1 detection fewer, of 142, 160 and 167. Sizes n and m: none. |
+| The score of a person is the class score. LibreYOLO joins it with the expected quality of the pose. | pose | the score differs by 0.10 to 0.12 on average, and by 0.36 at most. No person is missing or extra, and no keypoint moves. |
+
+The last one is more than the 0.05 that FreeMoCap permits for the mean difference of a score. Thus the pose models do not pass the comparison with the original.
+
+The conversion adds less than 0.004 pixels and 0.00002 in a score to an fp32 file. For the fp16 files, each cell has the value that 95 % of the results do not exceed (COCO pictures), then the largest value of a pair (all 19 pictures):
+
+| Model | Box, pixels | Box score | Keypoint, pixels | Keypoint score |
+|---|---|---|---|---|
+| Boxes n | 0.92 / 2.36 | 0.0090 / 0.0145 | - | - |
+| Boxes s | 0.14 / 1.07 | 0.0037 / 0.0151 | - | - |
+| Boxes m | 0.20 / 1.33 | 0.0098 / 0.0426 | - | - |
+| Boxes l | 0.11 / 0.36 | 0.0030 / 0.0083 | - | - |
+| Boxes xl | 0.11 / 1.45 | 0.0039 / 0.0092 | - | - |
+| Pose n | 0.50 / 1.21 | 0.0028 / 0.0040 | 0.24 / 3.25 | 0.0024 / 0.0125 |
+| Pose s | 0.13 / 0.24 | 0.0020 / 0.0023 | 0.10 / 0.89 | 0.0015 / 0.0041 |
+| Pose m | 0.08 / 0.79 | 0.0009 / 0.0013 | 0.06 / 1.02 | 0.0010 / 0.0837 |
+| Pose l | 0.14 / 0.29 | 0.0011 / 0.0016 | 0.07 / 2.44 | 0.0012 / 0.0040 |
+| Pose xl | 0.19 / 0.24 | 0.0011 / 0.0012 | 0.06 / 0.63 | 0.0014 / 0.0055 |
+
 ### Accuracy of LibreYOLO26
 
 COCO val2017, 5000 pictures, fp32 files in skellytracker. The limits are those of the sidecars (NMS IoU 0.45, score 0.01). The published scores use the IoU 0.7 and the score 0.001.

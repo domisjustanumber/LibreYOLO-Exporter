@@ -30,7 +30,7 @@ It also holds the converter plugin of FreeMoCap for models that a user trained.
 | `libreyolo_exporter/families/` | The plain values of each family. `__init__.py` holds the settings that the families share. |
 | `libreyolo_exporter/export/` | The convert step: `checkpoint.py` (safe read), `network.py` (the output rows), `convert.py`, `graph.py`, `compare.py`. The published export: `raw_export.py`, `finalize.py`, `publish.py`. `package.py` makes the folder of an upload, with `model_card.md`. |
 | `libreyolo_exporter/sidecar/` | `build.py` makes a sidecar. `writer.py` writes the sidecar of a family and loads it with skellytracker. `pipeline.py` writes the pipeline. |
-| `libreyolo_exporter/parity/` | The parity run: `upstream.py` in `export-env/`, then `host.py` with skellytracker. `gpu.py` checks each file on each GPU EP. `batch_inputs.py` writes the inputs of the batch-conversion check. `unprojection.py` measures the difference of the scale. |
+| `libreyolo_exporter/parity/` | The parity run: `upstream.py` in `export-env/`, then `host.py` with skellytracker. `gpu.py` checks each file on each GPU EP. `batch_inputs.py` writes the inputs of the batch-conversion check. `unprojection.py` measures the difference of the scale. `gate.py`, with `reference.py` in `export-env/`, is the gate of skellyspecs on the reference files. |
 | `payloads/`, `handover/` | The hand-over bundle of each model, and its fields file for `intake_bundle.py pack`. The `external` paths of a fields file start at the parent of `--root`: use `--root temp/intakes`. |
 | `export-env/` | The environment of LibreYOLO |
 | `plugin/` | The plugin, with its own environment. It uses `export/` and `sidecar/build.py`. |

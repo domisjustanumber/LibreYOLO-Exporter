@@ -23,7 +23,7 @@ from libreyolo_exporter.families import BATCH, BATCHES, FIELDS, POINT_FIELDS, PR
 SAME_PIXELS = 8.0  # Two detections of one class with a larger distance, in pixels of the input, are different objects.
 
 
-def open_detector(sidecar, root: Path, family, size: str, precision: str, provider: str, batch: int):
+def open_detector(sidecar, root: Path, family, size: str, precision: str, provider: str, batch: int, threads: int | None = None):
     """The detector of skellytracker for a file under the export root, and the report of its session."""
     from skellytracker.core.detectors.generic.batch_conversion import model_batch_convert
     from skellytracker.core.detectors.generic.object_detector import GenericObjectDetector
@@ -31,7 +31,7 @@ def open_detector(sidecar, root: Path, family, size: str, precision: str, provid
 
     path = root / family.SIDECAR_FOLDER / onnx_name(family, size, precision)
     model = path if batch == BATCH else model_batch_convert(path, source_batch=BATCH, target_batch=batch)
-    session, report = build_session(model, execution_provider=provider)
+    session, report = build_session(model, execution_provider=provider, cpu_threads=threads)
     return GenericObjectDetector(sidecar, size, precision, session), report
 
 

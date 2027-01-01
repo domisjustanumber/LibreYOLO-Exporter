@@ -4,6 +4,7 @@ LibreYOLO prepares the picture for both, so a difference comes from the ONNX fil
 """
 
 from pathlib import Path
+from unittest.mock import patch
 
 import numpy as np
 
@@ -34,17 +35,17 @@ class Original:
     def detect(self, picture: np.ndarray, score: float) -> np.ndarray:
         """The detections of an RGB picture as rows, in pixels of the picture."""
         import torch
-        from libreyolo.postprocess.libreyolo26 import postprocess
+        from libreyolo.postprocess.libreyolo26 import QUALITY_WEIGHT, postprocess
 
         with torch.no_grad():
             boxes, scores, *pose = self.network(torch.from_numpy(prepare(picture, self.side))[None])
         best, index = scores.max(-1, keepdim=True)
         scores = torch.zeros_like(scores).scatter(2, index, best)  # A row has only the best class of its cell.
-        if pose:
-            pose[1] = best  # The joined score is then the class score, which is the score of a row.
         height, width = picture.shape[:2]
-        found = postprocess([boxes, scores, *pose], task=self.task, size=self.size, conf_thres=score, iou_thres=IOU_THRESHOLD,
-                            input_size=self.side, original_size=(width, height))  # fmt: skip
+        # With the weight 0 for the quality, the joined score is the class score, which is the score of a row, with no rounding.
+        with patch.dict(QUALITY_WEIGHT["pose"], {self.size: 0.0}):
+            found = postprocess([boxes, scores, *pose], task=self.task, size=self.size, conf_thres=score, iou_thres=IOU_THRESHOLD,
+                                input_size=self.side, original_size=(width, height))  # fmt: skip
         columns = [found["boxes"], found["scores"][:, None], found["classes"][:, None]]
         if pose:
             columns.append(found["keypoints"].flatten(1))

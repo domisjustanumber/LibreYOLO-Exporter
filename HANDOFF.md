@@ -29,8 +29,9 @@ The ten published models are exported, compared and checked on an RTX 3070 (ADR-
 1. **The real app.** Import a model in FreeMoCap, record with it, and look at the result. Also cancel an import while it converts.
 2. **The upload.** The folder for Hugging Face and the payloads are ready ([ADR-84NK](decisions/entries/84NK-upload-package-and-pipeline.md)).
    The upload waits for Dom.
-3. **The scale of the positions** ([ADR-63WC](decisions/entries/63WC-accepted-differences-of-the-box-positions.md)). Dom accepted it, but the gate of
-   skellyspecs cannot pass. skellyspecs needs a value for it, or Dom decides on the limit.
+3. **The gate of skellyspecs** ([ADR-D3TV](decisions/entries/D3TV-convert-step-and-output-rows.md), "The gate of skellyspecs"). The box models pass each
+   check, but skellyspecs must permit another number of rows in an `__accepted_` array. The pose models fail one check, by their
+   score. Dom decides on that.
 
 ## Dom decides
 
