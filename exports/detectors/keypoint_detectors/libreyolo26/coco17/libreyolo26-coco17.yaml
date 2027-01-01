@@ -1,0 +1,266 @@
+schema_version: "2.0.0-alpha.2"
+source:
+  name: libreyolo-exporter
+  version: 0.1.0-alpha.1
+model_id: libreyolo26-coco17
+display_name: LibreYOLO26 Pose
+role:
+- object_detector
+- keypoint_detector
+license:
+  model:
+    id: Apache-2.0
+    url: https://github.com/LibreYOLO/libreyolo/blob/a25f88c84310e003c2478aee2ce642e952b5ed2c/weights/LICENSE_NOTICE.txt
+  training_data:
+  - name: COCO 2017 (train2017)
+    url: https://cocodataset.org/
+    use: training
+    license:
+      id: CC-BY-4.0 AND LicenseRef-COCO-Images
+      url: https://cocodataset.org/#termsofuse
+  - name: Objects365
+    url: https://www.objects365.org/
+    use: pretraining
+    license:
+      id: CC-BY-4.0 AND LicenseRef-Objects365-Terms
+      url: https://www.objects365.org/download.html
+  - name: ImageNet-1K
+    url: https://www.image-net.org/
+    use: pretraining
+    license:
+      id: LicenseRef-ImageNet-Terms
+      url: https://www.image-net.org/download.php
+input:
+  name: images
+  dtype:
+    fp32: float32
+    fp16: float32
+  color_format: rgb
+  normalization: unit_float
+  resize:
+    method: letterbox
+    pad_position: center
+    rounding: half_even
+    pad_value: 114
+    interpolation: linear
+batching:
+  batch: 3
+  batch_conversion:
+    profile_id: static-batch-v1
+outputs:
+- name: detections
+  dtype:
+    fp32: float32
+    fp16: float32
+  semantic: packed_detections
+  fields:
+  - x1
+  - y1
+  - x2
+  - y2
+  - score
+  - class_index
+  packed_keypoints:
+    offset: 6
+    components:
+    - x
+    - y
+    - score
+object:
+  classes:
+  - person
+  decode:
+    selection: nms
+    box_format: xyxy
+    box_space: pixel
+    score_field: score
+    class_field: class_index
+    min_score: 0.25
+    clamp_boxes: true
+    nms:
+      iou_threshold: 0.45
+      score_threshold: 0.01
+      class_agnostic: false
+      post_nms_top_k: 300
+keypoint:
+  estimator_type: bottom_up
+  geometry: 2d
+  landmark_schema: COCO17
+  point_names:
+  - nose
+  - left_eye
+  - right_eye
+  - left_ear
+  - right_ear
+  - left_shoulder
+  - right_shoulder
+  - left_elbow
+  - right_elbow
+  - left_wrist
+  - right_wrist
+  - left_hip
+  - right_hip
+  - left_knee
+  - right_knee
+  - left_ankle
+  - right_ankle
+  skeletons:
+  - name: coco_17
+    edges:
+    - - left_ankle
+      - left_knee
+    - - left_knee
+      - left_hip
+    - - right_ankle
+      - right_knee
+    - - right_knee
+      - right_hip
+    - - left_hip
+      - right_hip
+    - - left_shoulder
+      - left_hip
+    - - right_shoulder
+      - right_hip
+    - - left_shoulder
+      - right_shoulder
+    - - left_shoulder
+      - left_elbow
+    - - right_shoulder
+      - right_elbow
+    - - left_elbow
+      - left_wrist
+    - - right_elbow
+      - right_wrist
+    - - left_eye
+      - right_eye
+    - - nose
+      - left_eye
+    - - nose
+      - right_eye
+    - - left_eye
+      - left_ear
+    - - right_eye
+      - right_ear
+    - - left_ear
+      - left_shoulder
+    - - right_ear
+      - right_shoulder
+  decode:
+    method: coordinate
+    clamp_keypoints: true
+sizes:
+  n:
+    input:
+      shape:
+      - -1
+      - 3
+      - 640
+      - 640
+      resize:
+        target_size:
+        - 640
+        - 640
+    onnx:
+      precision_artifacts:
+        fp32:
+          filename: libreyolo26-coco17-n_b3_fp32.onnx
+          sha256: ae86c81767ec8f74788df8936a10ddc406b1663c011d4b46f7b611000dfd8f85
+        fp16:
+          filename: libreyolo26-coco17-n_b3_fp16.onnx
+          sha256: d3eacdd6091b00a18bb2265ac4de235e977676da57831cbc145b0f2719c9635f
+      output_shapes:
+      - - 3
+        - 300
+        - 57
+  s:
+    input:
+      shape:
+      - -1
+      - 3
+      - 640
+      - 640
+      resize:
+        target_size:
+        - 640
+        - 640
+    onnx:
+      precision_artifacts:
+        fp32:
+          filename: libreyolo26-coco17-s_b3_fp32.onnx
+          sha256: 3dc832731336a4d1ac5099ef4b10e30721e18f22b4f17f3e72b33dace0277096
+        fp16:
+          filename: libreyolo26-coco17-s_b3_fp16.onnx
+          sha256: 9488cb94112ab53d9748c7d7f3f04907129d2b41fd2aa946859ab13c20def1cf
+      output_shapes:
+      - - 3
+        - 300
+        - 57
+  m:
+    input:
+      shape:
+      - -1
+      - 3
+      - 640
+      - 640
+      resize:
+        target_size:
+        - 640
+        - 640
+    onnx:
+      precision_artifacts:
+        fp32:
+          filename: libreyolo26-coco17-m_b3_fp32.onnx
+          sha256: bf56984ff78a4f3d121f7f4dd38246a65b810726fe3f83f712bb908b970f3457
+        fp16:
+          filename: libreyolo26-coco17-m_b3_fp16.onnx
+          sha256: b34cd8879ad444419067977ec3bc1c5dbcea318ef9fd413de666c2500ee351db
+      output_shapes:
+      - - 3
+        - 300
+        - 57
+  l:
+    input:
+      shape:
+      - -1
+      - 3
+      - 640
+      - 640
+      resize:
+        target_size:
+        - 640
+        - 640
+    onnx:
+      precision_artifacts:
+        fp32:
+          filename: libreyolo26-coco17-l_b3_fp32.onnx
+          sha256: df4c076bb2f050dc88928863334715f8da08907d9b1da46338549b96ad4d7dcf
+        fp16:
+          filename: libreyolo26-coco17-l_b3_fp16.onnx
+          sha256: 0aa0102adea070b70759bf5a6561e8a31e31805d483287c59dd72fa3f45006a8
+      output_shapes:
+      - - 3
+        - 300
+        - 57
+  xl:
+    input:
+      shape:
+      - -1
+      - 3
+      - 640
+      - 640
+      resize:
+        target_size:
+        - 640
+        - 640
+    onnx:
+      precision_artifacts:
+        fp32:
+          filename: libreyolo26-coco17-xl_b3_fp32.onnx
+          sha256: da46edb0e0e895f8199dd45d1f622cc261af9ad164e6b120716b6d810687f70b
+        fp16:
+          filename: libreyolo26-coco17-xl_b3_fp16.onnx
+          sha256: 84e67802bd3e254ebf68044ea4de6c5ecf734180d517626266b86179087fd2de
+      output_shapes:
+      - - 3
+        - 300
+        - 57

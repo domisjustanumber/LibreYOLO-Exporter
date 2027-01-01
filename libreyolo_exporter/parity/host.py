@@ -69,12 +69,16 @@ def without_nms(detector):
 
 
 def compare_size(detector, upstream: Path, folder: Path, batch: int) -> dict:
-    """The worst difference over all pictures. The pictures run in groups of `batch`, as in FreeMoCap."""
+    """The worst difference over all pictures. The pictures run in groups of `batch`, as in FreeMoCap.
+
+    `pixels` and `score` compare with the nearest row before the NMS. Two rows of one object can lie almost on each other with
+    other scores, so for the score, `score_after_nms` is the value to read.
+    """
     import cv2
 
     data = np.load(upstream)
     names = [key.removeprefix("rows/") for key in data.files if key.startswith("rows/")]
-    total = {"pictures": len(names), "detections": 0, "pixels": 0.0, "score": 0.0, "pixels_after_nms": 0.0, "missing": 0, "extra": 0}
+    total = {"pictures": len(names), "detections": 0, "pixels": 0.0, "score": 0.0, "pixels_after_nms": 0.0, "score_after_nms": 0.0, "missing": 0, "extra": 0}
     rows, limit = without_nms(detector), float(data["score"])
     for start in range(0, len(names), batch):
         group = names[start : start + batch]
@@ -87,7 +91,8 @@ def compare_size(detector, upstream: Path, folder: Path, batch: int) -> dict:
             total["detections"] += len(theirs)
             total["missing"] += final["missing"]
             total["extra"] += final["extra"]
-            total["pixels_after_nms"] = max(total["pixels_after_nms"], final["pixels"])
+            for key in ("pixels", "score"):
+                total[f"{key}_after_nms"] = max(total[f"{key}_after_nms"], final[key])
             for key in ("pixels", "score"):
                 total[key] = float(np.maximum(total[key], cells[key]))
     return total

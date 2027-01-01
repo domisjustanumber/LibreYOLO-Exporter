@@ -41,10 +41,16 @@
 
 - After the NMS, one fp16 pose detection moved 2.9 pixels. Two cells of one object had the scores 0.7822 and 0.7823, and the
   NMS kept the other cell. The comparison of point 2 is before the NMS, so such a change does not fail a file.
-- The largest number in these small models was 632. In the published `n` pose model at 640 pixels it was 1271, in the
+- The ten published models, 2026-12-31, Windows, RTX 3070, 19 pictures, batch 3. All 50 checks of `parity/gpu.py` passed: fp32 on
+  `cuda`, `trt-rtx` and `directml`, and fp16 on `cuda` and `trt-rtx`, each against the fp32 file on the CPU. Each node was on the
+  GPU. The worst values of fp16 were a mean score difference of 0.0056, 4 detections of 140 on one side only, and 31 keypoints of
+  1326 too far away. The largest number in a network was 13180 (pose `xl`).
+- The same models in skellytracker on the CPU against LibreYOLO, at the scores 0.25 and 0.05: no fp32 file had a missing or an
+  extra detection, and the positions differ by less than 0.5 pixels, which is the rounding of the resize (ADR-D3TV).
+- The largest number in the small models was 632. In the published `n` pose model at 640 pixels it was 1271, in the
   keypoint layer.
 
 ## Consequences
 
-- These values are not from the published models, except the number 1271, and not from a GPU. They say little about fp16 on
-  a GPU. [`parity/gpu.py`](../../libreyolo_exporter/parity/gpu.py) does that check, with its own limits.
+- The values above are from small trained models on the CPU. [`parity/gpu.py`](../../libreyolo_exporter/parity/gpu.py) checks the
+  published models on a GPU, with the limits of skellyspecs.

@@ -1,0 +1,1221 @@
+{
+  "model_id": "libreyolo26",
+  "source_commit": "0e3e665d8a10f5a16fc0b78e202ce878d0d36f3e",
+  "upstream": {
+    "library": "libreyolo",
+    "version": "1.10.0",
+    "commit": "a25f88c84310e003c2478aee2ce642e952b5ed2c"
+  },
+  "classes": [
+    "person",
+    "bicycle",
+    "car",
+    "motorcycle",
+    "airplane",
+    "bus",
+    "train",
+    "truck",
+    "boat",
+    "traffic light",
+    "fire hydrant",
+    "stop sign",
+    "parking meter",
+    "bench",
+    "bird",
+    "cat",
+    "dog",
+    "horse",
+    "sheep",
+    "cow",
+    "elephant",
+    "bear",
+    "zebra",
+    "giraffe",
+    "backpack",
+    "umbrella",
+    "handbag",
+    "tie",
+    "suitcase",
+    "frisbee",
+    "skis",
+    "snowboard",
+    "sports ball",
+    "kite",
+    "baseball bat",
+    "baseball glove",
+    "skateboard",
+    "surfboard",
+    "tennis racket",
+    "bottle",
+    "wine glass",
+    "cup",
+    "fork",
+    "knife",
+    "spoon",
+    "bowl",
+    "banana",
+    "apple",
+    "sandwich",
+    "orange",
+    "broccoli",
+    "carrot",
+    "hot dog",
+    "pizza",
+    "donut",
+    "cake",
+    "chair",
+    "couch",
+    "potted plant",
+    "bed",
+    "dining table",
+    "toilet",
+    "tv",
+    "laptop",
+    "mouse",
+    "remote",
+    "keyboard",
+    "cell phone",
+    "microwave",
+    "oven",
+    "toaster",
+    "sink",
+    "refrigerator",
+    "book",
+    "clock",
+    "vase",
+    "scissors",
+    "teddy bear",
+    "hair drier",
+    "toothbrush"
+  ],
+  "files": [
+    {
+      "path": "verification/libreyolo26/libreyolo26-n_b1_fp32.onnx",
+      "size": "n",
+      "precision": "fp32",
+      "batch": 1,
+      "sha256": "d4459d770220aee5b75dc65c1d2c4b753ad97c1d1b832031ba668e7397165fc5",
+      "bytes": 13809510,
+      "checkpoint": {
+        "url": "https://huggingface.co/LibreYOLO/LibreYOLO26n/resolve/main/LibreYOLO26n.pt",
+        "sha256": "a522e29901d2fa6c80ef530dec8d301d37ffdcedd8f2262ef865f6e378ffe74c"
+      },
+      "export_tool": "pytorch 2.15.0",
+      "opset": 20,
+      "ir_version": 9,
+      "graph_changes": [
+        {
+          "change": "output_rows",
+          "decision": "D3TV"
+        }
+      ],
+      "fp16_conversion": null,
+      "published": null
+    },
+    {
+      "path": "verification/libreyolo26/libreyolo26-n_b2_fp32.onnx",
+      "size": "n",
+      "precision": "fp32",
+      "batch": 2,
+      "sha256": "e14078fe285b4455e6ca4a9730be226981e4099ecf7bfd6f87b0ddcd945e8195",
+      "bytes": 13809510,
+      "checkpoint": {
+        "url": "https://huggingface.co/LibreYOLO/LibreYOLO26n/resolve/main/LibreYOLO26n.pt",
+        "sha256": "a522e29901d2fa6c80ef530dec8d301d37ffdcedd8f2262ef865f6e378ffe74c"
+      },
+      "export_tool": "pytorch 2.15.0",
+      "opset": 20,
+      "ir_version": 9,
+      "graph_changes": [
+        {
+          "change": "output_rows",
+          "decision": "D3TV"
+        }
+      ],
+      "fp16_conversion": null,
+      "published": null
+    },
+    {
+      "path": "detectors/object_detectors/libreyolo26/libreyolo26-n_b3_fp32.onnx",
+      "size": "n",
+      "precision": "fp32",
+      "batch": 3,
+      "sha256": "81a55f9d92723685665d96c4d3eedc6021277b3c4892f45eb648030a06cb4906",
+      "bytes": 13809510,
+      "checkpoint": {
+        "url": "https://huggingface.co/LibreYOLO/LibreYOLO26n/resolve/main/LibreYOLO26n.pt",
+        "sha256": "a522e29901d2fa6c80ef530dec8d301d37ffdcedd8f2262ef865f6e378ffe74c"
+      },
+      "export_tool": "pytorch 2.15.0",
+      "opset": 20,
+      "ir_version": 9,
+      "graph_changes": [
+        {
+          "change": "output_rows",
+          "decision": "D3TV"
+        }
+      ],
+      "fp16_conversion": null,
+      "published": null
+    },
+    {
+      "path": "verification/libreyolo26/libreyolo26-n_b6_fp32.onnx",
+      "size": "n",
+      "precision": "fp32",
+      "batch": 6,
+      "sha256": "e06c71eaeecdf622f3aa52275b7599e7de6156f30cf00f8261e9a2fd08a25565",
+      "bytes": 13809510,
+      "checkpoint": {
+        "url": "https://huggingface.co/LibreYOLO/LibreYOLO26n/resolve/main/LibreYOLO26n.pt",
+        "sha256": "a522e29901d2fa6c80ef530dec8d301d37ffdcedd8f2262ef865f6e378ffe74c"
+      },
+      "export_tool": "pytorch 2.15.0",
+      "opset": 20,
+      "ir_version": 9,
+      "graph_changes": [
+        {
+          "change": "output_rows",
+          "decision": "D3TV"
+        }
+      ],
+      "fp16_conversion": null,
+      "published": null
+    },
+    {
+      "path": "verification/libreyolo26/libreyolo26-n_b1_fp16.onnx",
+      "size": "n",
+      "precision": "fp16",
+      "batch": 1,
+      "sha256": "6bcde383900b15fcdf572ce38e5c29e57d7568cead45b539c1d9a29f818a5238",
+      "bytes": 7055144,
+      "checkpoint": {
+        "url": "https://huggingface.co/LibreYOLO/LibreYOLO26n/resolve/main/LibreYOLO26n.pt",
+        "sha256": "a522e29901d2fa6c80ef530dec8d301d37ffdcedd8f2262ef865f6e378ffe74c"
+      },
+      "export_tool": "pytorch 2.15.0",
+      "opset": 20,
+      "ir_version": 9,
+      "graph_changes": [
+        {
+          "change": "output_rows",
+          "decision": "D3TV"
+        }
+      ],
+      "fp16_conversion": {
+        "tool": "libreyolo ExportWrapper.half()",
+        "version": "1.10.0",
+        "float32": "the boxes, the scores, the keypoints, the input and the output"
+      },
+      "published": null
+    },
+    {
+      "path": "verification/libreyolo26/libreyolo26-n_b2_fp16.onnx",
+      "size": "n",
+      "precision": "fp16",
+      "batch": 2,
+      "sha256": "b02a546a29a95f3309ae22a8f58f2b2f4f37f12bba9db327413bc94e8ec65d45",
+      "bytes": 7055144,
+      "checkpoint": {
+        "url": "https://huggingface.co/LibreYOLO/LibreYOLO26n/resolve/main/LibreYOLO26n.pt",
+        "sha256": "a522e29901d2fa6c80ef530dec8d301d37ffdcedd8f2262ef865f6e378ffe74c"
+      },
+      "export_tool": "pytorch 2.15.0",
+      "opset": 20,
+      "ir_version": 9,
+      "graph_changes": [
+        {
+          "change": "output_rows",
+          "decision": "D3TV"
+        }
+      ],
+      "fp16_conversion": {
+        "tool": "libreyolo ExportWrapper.half()",
+        "version": "1.10.0",
+        "float32": "the boxes, the scores, the keypoints, the input and the output"
+      },
+      "published": null
+    },
+    {
+      "path": "detectors/object_detectors/libreyolo26/libreyolo26-n_b3_fp16.onnx",
+      "size": "n",
+      "precision": "fp16",
+      "batch": 3,
+      "sha256": "1e350be459e65d76510beab7f09348cacf48378658b4e1ccd89e5058a2cf099a",
+      "bytes": 7055144,
+      "checkpoint": {
+        "url": "https://huggingface.co/LibreYOLO/LibreYOLO26n/resolve/main/LibreYOLO26n.pt",
+        "sha256": "a522e29901d2fa6c80ef530dec8d301d37ffdcedd8f2262ef865f6e378ffe74c"
+      },
+      "export_tool": "pytorch 2.15.0",
+      "opset": 20,
+      "ir_version": 9,
+      "graph_changes": [
+        {
+          "change": "output_rows",
+          "decision": "D3TV"
+        }
+      ],
+      "fp16_conversion": {
+        "tool": "libreyolo ExportWrapper.half()",
+        "version": "1.10.0",
+        "float32": "the boxes, the scores, the keypoints, the input and the output"
+      },
+      "published": null
+    },
+    {
+      "path": "verification/libreyolo26/libreyolo26-n_b6_fp16.onnx",
+      "size": "n",
+      "precision": "fp16",
+      "batch": 6,
+      "sha256": "5efb4b7b64c85b44087043d8ea4f628ae8796d96832e814bc64f0aab1023d465",
+      "bytes": 7055144,
+      "checkpoint": {
+        "url": "https://huggingface.co/LibreYOLO/LibreYOLO26n/resolve/main/LibreYOLO26n.pt",
+        "sha256": "a522e29901d2fa6c80ef530dec8d301d37ffdcedd8f2262ef865f6e378ffe74c"
+      },
+      "export_tool": "pytorch 2.15.0",
+      "opset": 20,
+      "ir_version": 9,
+      "graph_changes": [
+        {
+          "change": "output_rows",
+          "decision": "D3TV"
+        }
+      ],
+      "fp16_conversion": {
+        "tool": "libreyolo ExportWrapper.half()",
+        "version": "1.10.0",
+        "float32": "the boxes, the scores, the keypoints, the input and the output"
+      },
+      "published": null
+    },
+    {
+      "path": "verification/libreyolo26/libreyolo26-s_b1_fp32.onnx",
+      "size": "s",
+      "precision": "fp32",
+      "batch": 1,
+      "sha256": "74edd73b6841774c8ebd9bbb0deaceae34189bb236bf8cc8f7617006cc1dbfa2",
+      "bytes": 37083333,
+      "checkpoint": {
+        "url": "https://huggingface.co/LibreYOLO/LibreYOLO26s/resolve/main/LibreYOLO26s.pt",
+        "sha256": "183c9d093c42d5725284bcf75d58907667f4683f7c7097f1aceab0921425b09d"
+      },
+      "export_tool": "pytorch 2.15.0",
+      "opset": 20,
+      "ir_version": 9,
+      "graph_changes": [
+        {
+          "change": "output_rows",
+          "decision": "D3TV"
+        },
+        {
+          "change": "maximum_in_place_of_pool",
+          "decision": "1BZ2"
+        }
+      ],
+      "fp16_conversion": null,
+      "published": null
+    },
+    {
+      "path": "verification/libreyolo26/libreyolo26-s_b2_fp32.onnx",
+      "size": "s",
+      "precision": "fp32",
+      "batch": 2,
+      "sha256": "68916644a1c14c261bc50cecac19871c578d17aceb9995f72c582eb5b128b9f4",
+      "bytes": 37083333,
+      "checkpoint": {
+        "url": "https://huggingface.co/LibreYOLO/LibreYOLO26s/resolve/main/LibreYOLO26s.pt",
+        "sha256": "183c9d093c42d5725284bcf75d58907667f4683f7c7097f1aceab0921425b09d"
+      },
+      "export_tool": "pytorch 2.15.0",
+      "opset": 20,
+      "ir_version": 9,
+      "graph_changes": [
+        {
+          "change": "output_rows",
+          "decision": "D3TV"
+        },
+        {
+          "change": "maximum_in_place_of_pool",
+          "decision": "1BZ2"
+        }
+      ],
+      "fp16_conversion": null,
+      "published": null
+    },
+    {
+      "path": "detectors/object_detectors/libreyolo26/libreyolo26-s_b3_fp32.onnx",
+      "size": "s",
+      "precision": "fp32",
+      "batch": 3,
+      "sha256": "0c6b73ebaa845757330c2d39c759dc73e4b54921a1538ea2aacb1aeb09c5664a",
+      "bytes": 37083333,
+      "checkpoint": {
+        "url": "https://huggingface.co/LibreYOLO/LibreYOLO26s/resolve/main/LibreYOLO26s.pt",
+        "sha256": "183c9d093c42d5725284bcf75d58907667f4683f7c7097f1aceab0921425b09d"
+      },
+      "export_tool": "pytorch 2.15.0",
+      "opset": 20,
+      "ir_version": 9,
+      "graph_changes": [
+        {
+          "change": "output_rows",
+          "decision": "D3TV"
+        },
+        {
+          "change": "maximum_in_place_of_pool",
+          "decision": "1BZ2"
+        }
+      ],
+      "fp16_conversion": null,
+      "published": null
+    },
+    {
+      "path": "verification/libreyolo26/libreyolo26-s_b6_fp32.onnx",
+      "size": "s",
+      "precision": "fp32",
+      "batch": 6,
+      "sha256": "37b27264a92266d168d01ae8d882ca1fb570b7949daf7499568e53ba6462677a",
+      "bytes": 37083333,
+      "checkpoint": {
+        "url": "https://huggingface.co/LibreYOLO/LibreYOLO26s/resolve/main/LibreYOLO26s.pt",
+        "sha256": "183c9d093c42d5725284bcf75d58907667f4683f7c7097f1aceab0921425b09d"
+      },
+      "export_tool": "pytorch 2.15.0",
+      "opset": 20,
+      "ir_version": 9,
+      "graph_changes": [
+        {
+          "change": "output_rows",
+          "decision": "D3TV"
+        },
+        {
+          "change": "maximum_in_place_of_pool",
+          "decision": "1BZ2"
+        }
+      ],
+      "fp16_conversion": null,
+      "published": null
+    },
+    {
+      "path": "verification/libreyolo26/libreyolo26-s_b1_fp16.onnx",
+      "size": "s",
+      "precision": "fp16",
+      "batch": 1,
+      "sha256": "bc40d3c12107af15dd6ed4720fabeabd56f6262eebcb0b87fa7186f67dc8353f",
+      "bytes": 18713987,
+      "checkpoint": {
+        "url": "https://huggingface.co/LibreYOLO/LibreYOLO26s/resolve/main/LibreYOLO26s.pt",
+        "sha256": "183c9d093c42d5725284bcf75d58907667f4683f7c7097f1aceab0921425b09d"
+      },
+      "export_tool": "pytorch 2.15.0",
+      "opset": 20,
+      "ir_version": 9,
+      "graph_changes": [
+        {
+          "change": "output_rows",
+          "decision": "D3TV"
+        },
+        {
+          "change": "maximum_in_place_of_pool",
+          "decision": "1BZ2"
+        }
+      ],
+      "fp16_conversion": {
+        "tool": "libreyolo ExportWrapper.half()",
+        "version": "1.10.0",
+        "float32": "the boxes, the scores, the keypoints, the input and the output"
+      },
+      "published": null
+    },
+    {
+      "path": "verification/libreyolo26/libreyolo26-s_b2_fp16.onnx",
+      "size": "s",
+      "precision": "fp16",
+      "batch": 2,
+      "sha256": "49f65ae98fc85a36c047368ac1a8f4eef9d7a5b1c9995e4f946b321099d4de32",
+      "bytes": 18713987,
+      "checkpoint": {
+        "url": "https://huggingface.co/LibreYOLO/LibreYOLO26s/resolve/main/LibreYOLO26s.pt",
+        "sha256": "183c9d093c42d5725284bcf75d58907667f4683f7c7097f1aceab0921425b09d"
+      },
+      "export_tool": "pytorch 2.15.0",
+      "opset": 20,
+      "ir_version": 9,
+      "graph_changes": [
+        {
+          "change": "output_rows",
+          "decision": "D3TV"
+        },
+        {
+          "change": "maximum_in_place_of_pool",
+          "decision": "1BZ2"
+        }
+      ],
+      "fp16_conversion": {
+        "tool": "libreyolo ExportWrapper.half()",
+        "version": "1.10.0",
+        "float32": "the boxes, the scores, the keypoints, the input and the output"
+      },
+      "published": null
+    },
+    {
+      "path": "detectors/object_detectors/libreyolo26/libreyolo26-s_b3_fp16.onnx",
+      "size": "s",
+      "precision": "fp16",
+      "batch": 3,
+      "sha256": "cc921697d88d716624fbe6fdd1b5ad8034f8950fe1c2a05552022ee732172f75",
+      "bytes": 18713987,
+      "checkpoint": {
+        "url": "https://huggingface.co/LibreYOLO/LibreYOLO26s/resolve/main/LibreYOLO26s.pt",
+        "sha256": "183c9d093c42d5725284bcf75d58907667f4683f7c7097f1aceab0921425b09d"
+      },
+      "export_tool": "pytorch 2.15.0",
+      "opset": 20,
+      "ir_version": 9,
+      "graph_changes": [
+        {
+          "change": "output_rows",
+          "decision": "D3TV"
+        },
+        {
+          "change": "maximum_in_place_of_pool",
+          "decision": "1BZ2"
+        }
+      ],
+      "fp16_conversion": {
+        "tool": "libreyolo ExportWrapper.half()",
+        "version": "1.10.0",
+        "float32": "the boxes, the scores, the keypoints, the input and the output"
+      },
+      "published": null
+    },
+    {
+      "path": "verification/libreyolo26/libreyolo26-s_b6_fp16.onnx",
+      "size": "s",
+      "precision": "fp16",
+      "batch": 6,
+      "sha256": "919a34b5845cb391bd88c2f357db289e512bfcf9ff85d35d2035409864860b03",
+      "bytes": 18713987,
+      "checkpoint": {
+        "url": "https://huggingface.co/LibreYOLO/LibreYOLO26s/resolve/main/LibreYOLO26s.pt",
+        "sha256": "183c9d093c42d5725284bcf75d58907667f4683f7c7097f1aceab0921425b09d"
+      },
+      "export_tool": "pytorch 2.15.0",
+      "opset": 20,
+      "ir_version": 9,
+      "graph_changes": [
+        {
+          "change": "output_rows",
+          "decision": "D3TV"
+        },
+        {
+          "change": "maximum_in_place_of_pool",
+          "decision": "1BZ2"
+        }
+      ],
+      "fp16_conversion": {
+        "tool": "libreyolo ExportWrapper.half()",
+        "version": "1.10.0",
+        "float32": "the boxes, the scores, the keypoints, the input and the output"
+      },
+      "published": null
+    },
+    {
+      "path": "verification/libreyolo26/libreyolo26-m_b1_fp32.onnx",
+      "size": "m",
+      "precision": "fp32",
+      "batch": 1,
+      "sha256": "f64fe1f862ec93b24f0915b276761458b13d6af44566a4673ea8ddbb9e0f13e0",
+      "bytes": 49812635,
+      "checkpoint": {
+        "url": "https://huggingface.co/LibreYOLO/LibreYOLO26m/resolve/main/LibreYOLO26m.pt",
+        "sha256": "2f90603108f2a107098043fce4c2e9032c7547bb534378b99f745437fd05b843"
+      },
+      "export_tool": "pytorch 2.15.0",
+      "opset": 20,
+      "ir_version": 9,
+      "graph_changes": [
+        {
+          "change": "output_rows",
+          "decision": "D3TV"
+        },
+        {
+          "change": "maximum_in_place_of_pool",
+          "decision": "1BZ2"
+        }
+      ],
+      "fp16_conversion": null,
+      "published": null
+    },
+    {
+      "path": "verification/libreyolo26/libreyolo26-m_b2_fp32.onnx",
+      "size": "m",
+      "precision": "fp32",
+      "batch": 2,
+      "sha256": "1f3703658a9f9eae4a64102e92fbdb03a07192ffd0dd5039818f09c495daa997",
+      "bytes": 49812635,
+      "checkpoint": {
+        "url": "https://huggingface.co/LibreYOLO/LibreYOLO26m/resolve/main/LibreYOLO26m.pt",
+        "sha256": "2f90603108f2a107098043fce4c2e9032c7547bb534378b99f745437fd05b843"
+      },
+      "export_tool": "pytorch 2.15.0",
+      "opset": 20,
+      "ir_version": 9,
+      "graph_changes": [
+        {
+          "change": "output_rows",
+          "decision": "D3TV"
+        },
+        {
+          "change": "maximum_in_place_of_pool",
+          "decision": "1BZ2"
+        }
+      ],
+      "fp16_conversion": null,
+      "published": null
+    },
+    {
+      "path": "detectors/object_detectors/libreyolo26/libreyolo26-m_b3_fp32.onnx",
+      "size": "m",
+      "precision": "fp32",
+      "batch": 3,
+      "sha256": "f10ea554566ffa98838c808e7981219a6e19bb20557a01758b6628f18b8065e8",
+      "bytes": 49812635,
+      "checkpoint": {
+        "url": "https://huggingface.co/LibreYOLO/LibreYOLO26m/resolve/main/LibreYOLO26m.pt",
+        "sha256": "2f90603108f2a107098043fce4c2e9032c7547bb534378b99f745437fd05b843"
+      },
+      "export_tool": "pytorch 2.15.0",
+      "opset": 20,
+      "ir_version": 9,
+      "graph_changes": [
+        {
+          "change": "output_rows",
+          "decision": "D3TV"
+        },
+        {
+          "change": "maximum_in_place_of_pool",
+          "decision": "1BZ2"
+        }
+      ],
+      "fp16_conversion": null,
+      "published": null
+    },
+    {
+      "path": "verification/libreyolo26/libreyolo26-m_b6_fp32.onnx",
+      "size": "m",
+      "precision": "fp32",
+      "batch": 6,
+      "sha256": "c581335675d303c7b1480a3d6532e5ebce272543b7c5ece7974198ff91081e64",
+      "bytes": 49812635,
+      "checkpoint": {
+        "url": "https://huggingface.co/LibreYOLO/LibreYOLO26m/resolve/main/LibreYOLO26m.pt",
+        "sha256": "2f90603108f2a107098043fce4c2e9032c7547bb534378b99f745437fd05b843"
+      },
+      "export_tool": "pytorch 2.15.0",
+      "opset": 20,
+      "ir_version": 9,
+      "graph_changes": [
+        {
+          "change": "output_rows",
+          "decision": "D3TV"
+        },
+        {
+          "change": "maximum_in_place_of_pool",
+          "decision": "1BZ2"
+        }
+      ],
+      "fp16_conversion": null,
+      "published": null
+    },
+    {
+      "path": "verification/libreyolo26/libreyolo26-m_b1_fp16.onnx",
+      "size": "m",
+      "precision": "fp16",
+      "batch": 1,
+      "sha256": "064bc4a1abbd3c56386206035fdf0ad24c687194cedf40690b4e4533398c994c",
+      "bytes": 25082137,
+      "checkpoint": {
+        "url": "https://huggingface.co/LibreYOLO/LibreYOLO26m/resolve/main/LibreYOLO26m.pt",
+        "sha256": "2f90603108f2a107098043fce4c2e9032c7547bb534378b99f745437fd05b843"
+      },
+      "export_tool": "pytorch 2.15.0",
+      "opset": 20,
+      "ir_version": 9,
+      "graph_changes": [
+        {
+          "change": "output_rows",
+          "decision": "D3TV"
+        },
+        {
+          "change": "maximum_in_place_of_pool",
+          "decision": "1BZ2"
+        }
+      ],
+      "fp16_conversion": {
+        "tool": "libreyolo ExportWrapper.half()",
+        "version": "1.10.0",
+        "float32": "the boxes, the scores, the keypoints, the input and the output"
+      },
+      "published": null
+    },
+    {
+      "path": "verification/libreyolo26/libreyolo26-m_b2_fp16.onnx",
+      "size": "m",
+      "precision": "fp16",
+      "batch": 2,
+      "sha256": "31b160a81544a2db9a7d77f0851d98b4145c24fdbaf10014861aee735ce42924",
+      "bytes": 25082137,
+      "checkpoint": {
+        "url": "https://huggingface.co/LibreYOLO/LibreYOLO26m/resolve/main/LibreYOLO26m.pt",
+        "sha256": "2f90603108f2a107098043fce4c2e9032c7547bb534378b99f745437fd05b843"
+      },
+      "export_tool": "pytorch 2.15.0",
+      "opset": 20,
+      "ir_version": 9,
+      "graph_changes": [
+        {
+          "change": "output_rows",
+          "decision": "D3TV"
+        },
+        {
+          "change": "maximum_in_place_of_pool",
+          "decision": "1BZ2"
+        }
+      ],
+      "fp16_conversion": {
+        "tool": "libreyolo ExportWrapper.half()",
+        "version": "1.10.0",
+        "float32": "the boxes, the scores, the keypoints, the input and the output"
+      },
+      "published": null
+    },
+    {
+      "path": "detectors/object_detectors/libreyolo26/libreyolo26-m_b3_fp16.onnx",
+      "size": "m",
+      "precision": "fp16",
+      "batch": 3,
+      "sha256": "37e69ef3564807018516ba05b205d6a3d17fa89036b4124c15b9d1187bca553c",
+      "bytes": 25082137,
+      "checkpoint": {
+        "url": "https://huggingface.co/LibreYOLO/LibreYOLO26m/resolve/main/LibreYOLO26m.pt",
+        "sha256": "2f90603108f2a107098043fce4c2e9032c7547bb534378b99f745437fd05b843"
+      },
+      "export_tool": "pytorch 2.15.0",
+      "opset": 20,
+      "ir_version": 9,
+      "graph_changes": [
+        {
+          "change": "output_rows",
+          "decision": "D3TV"
+        },
+        {
+          "change": "maximum_in_place_of_pool",
+          "decision": "1BZ2"
+        }
+      ],
+      "fp16_conversion": {
+        "tool": "libreyolo ExportWrapper.half()",
+        "version": "1.10.0",
+        "float32": "the boxes, the scores, the keypoints, the input and the output"
+      },
+      "published": null
+    },
+    {
+      "path": "verification/libreyolo26/libreyolo26-m_b6_fp16.onnx",
+      "size": "m",
+      "precision": "fp16",
+      "batch": 6,
+      "sha256": "9792a51f265813e562e7282b1f2e000312486b8d3f425e77cd48c1a4facc97e1",
+      "bytes": 25082137,
+      "checkpoint": {
+        "url": "https://huggingface.co/LibreYOLO/LibreYOLO26m/resolve/main/LibreYOLO26m.pt",
+        "sha256": "2f90603108f2a107098043fce4c2e9032c7547bb534378b99f745437fd05b843"
+      },
+      "export_tool": "pytorch 2.15.0",
+      "opset": 20,
+      "ir_version": 9,
+      "graph_changes": [
+        {
+          "change": "output_rows",
+          "decision": "D3TV"
+        },
+        {
+          "change": "maximum_in_place_of_pool",
+          "decision": "1BZ2"
+        }
+      ],
+      "fp16_conversion": {
+        "tool": "libreyolo ExportWrapper.half()",
+        "version": "1.10.0",
+        "float32": "the boxes, the scores, the keypoints, the input and the output"
+      },
+      "published": null
+    },
+    {
+      "path": "verification/libreyolo26/libreyolo26-l_b1_fp32.onnx",
+      "size": "l",
+      "precision": "fp32",
+      "batch": 1,
+      "sha256": "a19978f3bc5f54e2b834d44d57751f2b6215fb73a1cc07d43116270e21f250e5",
+      "bytes": 125943926,
+      "checkpoint": {
+        "url": "https://huggingface.co/LibreYOLO/LibreYOLO26l/resolve/main/LibreYOLO26l.pt",
+        "sha256": "1bfd049b9947578b5e287e13b73de62777c1cafcec2054dbe04ff8455b9e5af1"
+      },
+      "export_tool": "pytorch 2.15.0",
+      "opset": 20,
+      "ir_version": 9,
+      "graph_changes": [
+        {
+          "change": "output_rows",
+          "decision": "D3TV"
+        },
+        {
+          "change": "maximum_in_place_of_pool",
+          "decision": "1BZ2"
+        }
+      ],
+      "fp16_conversion": null,
+      "published": null
+    },
+    {
+      "path": "verification/libreyolo26/libreyolo26-l_b2_fp32.onnx",
+      "size": "l",
+      "precision": "fp32",
+      "batch": 2,
+      "sha256": "296df01074c22c4eed1e250510f7bb6d90aa785950fb05d4e5c9682ce17f5818",
+      "bytes": 125943926,
+      "checkpoint": {
+        "url": "https://huggingface.co/LibreYOLO/LibreYOLO26l/resolve/main/LibreYOLO26l.pt",
+        "sha256": "1bfd049b9947578b5e287e13b73de62777c1cafcec2054dbe04ff8455b9e5af1"
+      },
+      "export_tool": "pytorch 2.15.0",
+      "opset": 20,
+      "ir_version": 9,
+      "graph_changes": [
+        {
+          "change": "output_rows",
+          "decision": "D3TV"
+        },
+        {
+          "change": "maximum_in_place_of_pool",
+          "decision": "1BZ2"
+        }
+      ],
+      "fp16_conversion": null,
+      "published": null
+    },
+    {
+      "path": "detectors/object_detectors/libreyolo26/libreyolo26-l_b3_fp32.onnx",
+      "size": "l",
+      "precision": "fp32",
+      "batch": 3,
+      "sha256": "78324fb339717c7e83a06a8ca1b3d4a0b718e47b189de86f01f984718a56b364",
+      "bytes": 125943926,
+      "checkpoint": {
+        "url": "https://huggingface.co/LibreYOLO/LibreYOLO26l/resolve/main/LibreYOLO26l.pt",
+        "sha256": "1bfd049b9947578b5e287e13b73de62777c1cafcec2054dbe04ff8455b9e5af1"
+      },
+      "export_tool": "pytorch 2.15.0",
+      "opset": 20,
+      "ir_version": 9,
+      "graph_changes": [
+        {
+          "change": "output_rows",
+          "decision": "D3TV"
+        },
+        {
+          "change": "maximum_in_place_of_pool",
+          "decision": "1BZ2"
+        }
+      ],
+      "fp16_conversion": null,
+      "published": null
+    },
+    {
+      "path": "verification/libreyolo26/libreyolo26-l_b6_fp32.onnx",
+      "size": "l",
+      "precision": "fp32",
+      "batch": 6,
+      "sha256": "7ce9287cac885b5f97b52d56faaaab25a49d492cd81694df2b67c40c69c0c2d3",
+      "bytes": 125943926,
+      "checkpoint": {
+        "url": "https://huggingface.co/LibreYOLO/LibreYOLO26l/resolve/main/LibreYOLO26l.pt",
+        "sha256": "1bfd049b9947578b5e287e13b73de62777c1cafcec2054dbe04ff8455b9e5af1"
+      },
+      "export_tool": "pytorch 2.15.0",
+      "opset": 20,
+      "ir_version": 9,
+      "graph_changes": [
+        {
+          "change": "output_rows",
+          "decision": "D3TV"
+        },
+        {
+          "change": "maximum_in_place_of_pool",
+          "decision": "1BZ2"
+        }
+      ],
+      "fp16_conversion": null,
+      "published": null
+    },
+    {
+      "path": "verification/libreyolo26/libreyolo26-l_b1_fp16.onnx",
+      "size": "l",
+      "precision": "fp16",
+      "batch": 1,
+      "sha256": "7f33726563c6d1f5b1b083645ff331582447f19922bdaa69e14d43f379035290",
+      "bytes": 63159765,
+      "checkpoint": {
+        "url": "https://huggingface.co/LibreYOLO/LibreYOLO26l/resolve/main/LibreYOLO26l.pt",
+        "sha256": "1bfd049b9947578b5e287e13b73de62777c1cafcec2054dbe04ff8455b9e5af1"
+      },
+      "export_tool": "pytorch 2.15.0",
+      "opset": 20,
+      "ir_version": 9,
+      "graph_changes": [
+        {
+          "change": "output_rows",
+          "decision": "D3TV"
+        },
+        {
+          "change": "maximum_in_place_of_pool",
+          "decision": "1BZ2"
+        }
+      ],
+      "fp16_conversion": {
+        "tool": "libreyolo ExportWrapper.half()",
+        "version": "1.10.0",
+        "float32": "the boxes, the scores, the keypoints, the input and the output"
+      },
+      "published": null
+    },
+    {
+      "path": "verification/libreyolo26/libreyolo26-l_b2_fp16.onnx",
+      "size": "l",
+      "precision": "fp16",
+      "batch": 2,
+      "sha256": "1082414460da4ca9ae37729e1aac9096396ec6b2996aab4f714862ee8540cf84",
+      "bytes": 63159765,
+      "checkpoint": {
+        "url": "https://huggingface.co/LibreYOLO/LibreYOLO26l/resolve/main/LibreYOLO26l.pt",
+        "sha256": "1bfd049b9947578b5e287e13b73de62777c1cafcec2054dbe04ff8455b9e5af1"
+      },
+      "export_tool": "pytorch 2.15.0",
+      "opset": 20,
+      "ir_version": 9,
+      "graph_changes": [
+        {
+          "change": "output_rows",
+          "decision": "D3TV"
+        },
+        {
+          "change": "maximum_in_place_of_pool",
+          "decision": "1BZ2"
+        }
+      ],
+      "fp16_conversion": {
+        "tool": "libreyolo ExportWrapper.half()",
+        "version": "1.10.0",
+        "float32": "the boxes, the scores, the keypoints, the input and the output"
+      },
+      "published": null
+    },
+    {
+      "path": "detectors/object_detectors/libreyolo26/libreyolo26-l_b3_fp16.onnx",
+      "size": "l",
+      "precision": "fp16",
+      "batch": 3,
+      "sha256": "1c30d9c93e81aae6d235be51cbcda70dd82ce1cff06d48cd1879d1f3e168d029",
+      "bytes": 63159765,
+      "checkpoint": {
+        "url": "https://huggingface.co/LibreYOLO/LibreYOLO26l/resolve/main/LibreYOLO26l.pt",
+        "sha256": "1bfd049b9947578b5e287e13b73de62777c1cafcec2054dbe04ff8455b9e5af1"
+      },
+      "export_tool": "pytorch 2.15.0",
+      "opset": 20,
+      "ir_version": 9,
+      "graph_changes": [
+        {
+          "change": "output_rows",
+          "decision": "D3TV"
+        },
+        {
+          "change": "maximum_in_place_of_pool",
+          "decision": "1BZ2"
+        }
+      ],
+      "fp16_conversion": {
+        "tool": "libreyolo ExportWrapper.half()",
+        "version": "1.10.0",
+        "float32": "the boxes, the scores, the keypoints, the input and the output"
+      },
+      "published": null
+    },
+    {
+      "path": "verification/libreyolo26/libreyolo26-l_b6_fp16.onnx",
+      "size": "l",
+      "precision": "fp16",
+      "batch": 6,
+      "sha256": "17d979e7a7cbe8970c71d8b64cf0f889edf747b8e4900882170fafa3bfb2894b",
+      "bytes": 63159765,
+      "checkpoint": {
+        "url": "https://huggingface.co/LibreYOLO/LibreYOLO26l/resolve/main/LibreYOLO26l.pt",
+        "sha256": "1bfd049b9947578b5e287e13b73de62777c1cafcec2054dbe04ff8455b9e5af1"
+      },
+      "export_tool": "pytorch 2.15.0",
+      "opset": 20,
+      "ir_version": 9,
+      "graph_changes": [
+        {
+          "change": "output_rows",
+          "decision": "D3TV"
+        },
+        {
+          "change": "maximum_in_place_of_pool",
+          "decision": "1BZ2"
+        }
+      ],
+      "fp16_conversion": {
+        "tool": "libreyolo ExportWrapper.half()",
+        "version": "1.10.0",
+        "float32": "the boxes, the scores, the keypoints, the input and the output"
+      },
+      "published": null
+    },
+    {
+      "path": "verification/libreyolo26/libreyolo26-xl_b1_fp32.onnx",
+      "size": "xl",
+      "precision": "fp32",
+      "batch": 1,
+      "sha256": "d049537678ad0b113f73f3bfadd467f7b201c9067e9f4d1a6d1492b9f8b45b24",
+      "bytes": 221153836,
+      "checkpoint": {
+        "url": "https://huggingface.co/LibreYOLO/LibreYOLO26xl/resolve/main/LibreYOLO26xl.pt",
+        "sha256": "841a961c36c26427dcad35f646fe1625c0946a347e16b554121f51c7a5275d20"
+      },
+      "export_tool": "pytorch 2.15.0",
+      "opset": 20,
+      "ir_version": 9,
+      "graph_changes": [
+        {
+          "change": "output_rows",
+          "decision": "D3TV"
+        },
+        {
+          "change": "maximum_in_place_of_pool",
+          "decision": "1BZ2"
+        }
+      ],
+      "fp16_conversion": null,
+      "published": null
+    },
+    {
+      "path": "verification/libreyolo26/libreyolo26-xl_b2_fp32.onnx",
+      "size": "xl",
+      "precision": "fp32",
+      "batch": 2,
+      "sha256": "2e886cddb216bcd277e6c6a5c451419a6f1a1b48ca6623fb0c0e777ee8878439",
+      "bytes": 221153836,
+      "checkpoint": {
+        "url": "https://huggingface.co/LibreYOLO/LibreYOLO26xl/resolve/main/LibreYOLO26xl.pt",
+        "sha256": "841a961c36c26427dcad35f646fe1625c0946a347e16b554121f51c7a5275d20"
+      },
+      "export_tool": "pytorch 2.15.0",
+      "opset": 20,
+      "ir_version": 9,
+      "graph_changes": [
+        {
+          "change": "output_rows",
+          "decision": "D3TV"
+        },
+        {
+          "change": "maximum_in_place_of_pool",
+          "decision": "1BZ2"
+        }
+      ],
+      "fp16_conversion": null,
+      "published": null
+    },
+    {
+      "path": "detectors/object_detectors/libreyolo26/libreyolo26-xl_b3_fp32.onnx",
+      "size": "xl",
+      "precision": "fp32",
+      "batch": 3,
+      "sha256": "7fdb867902a1e570475e49f1cf21bc12f8eb937fff54cc04d3185f57d95e4ebe",
+      "bytes": 221153836,
+      "checkpoint": {
+        "url": "https://huggingface.co/LibreYOLO/LibreYOLO26xl/resolve/main/LibreYOLO26xl.pt",
+        "sha256": "841a961c36c26427dcad35f646fe1625c0946a347e16b554121f51c7a5275d20"
+      },
+      "export_tool": "pytorch 2.15.0",
+      "opset": 20,
+      "ir_version": 9,
+      "graph_changes": [
+        {
+          "change": "output_rows",
+          "decision": "D3TV"
+        },
+        {
+          "change": "maximum_in_place_of_pool",
+          "decision": "1BZ2"
+        }
+      ],
+      "fp16_conversion": null,
+      "published": null
+    },
+    {
+      "path": "verification/libreyolo26/libreyolo26-xl_b6_fp32.onnx",
+      "size": "xl",
+      "precision": "fp32",
+      "batch": 6,
+      "sha256": "66d0364ac5466561461ef028017021674c8e7acd609e669b0c08da9e1bda4057",
+      "bytes": 221153836,
+      "checkpoint": {
+        "url": "https://huggingface.co/LibreYOLO/LibreYOLO26xl/resolve/main/LibreYOLO26xl.pt",
+        "sha256": "841a961c36c26427dcad35f646fe1625c0946a347e16b554121f51c7a5275d20"
+      },
+      "export_tool": "pytorch 2.15.0",
+      "opset": 20,
+      "ir_version": 9,
+      "graph_changes": [
+        {
+          "change": "output_rows",
+          "decision": "D3TV"
+        },
+        {
+          "change": "maximum_in_place_of_pool",
+          "decision": "1BZ2"
+        }
+      ],
+      "fp16_conversion": null,
+      "published": null
+    },
+    {
+      "path": "verification/libreyolo26/libreyolo26-xl_b1_fp16.onnx",
+      "size": "xl",
+      "precision": "fp16",
+      "batch": 1,
+      "sha256": "832ca1e717a83f78da6aabb4aadfaacf843588c3bcec51c65d3a25f3340a7ef5",
+      "bytes": 110786610,
+      "checkpoint": {
+        "url": "https://huggingface.co/LibreYOLO/LibreYOLO26xl/resolve/main/LibreYOLO26xl.pt",
+        "sha256": "841a961c36c26427dcad35f646fe1625c0946a347e16b554121f51c7a5275d20"
+      },
+      "export_tool": "pytorch 2.15.0",
+      "opset": 20,
+      "ir_version": 9,
+      "graph_changes": [
+        {
+          "change": "output_rows",
+          "decision": "D3TV"
+        },
+        {
+          "change": "maximum_in_place_of_pool",
+          "decision": "1BZ2"
+        }
+      ],
+      "fp16_conversion": {
+        "tool": "libreyolo ExportWrapper.half()",
+        "version": "1.10.0",
+        "float32": "the boxes, the scores, the keypoints, the input and the output"
+      },
+      "published": null
+    },
+    {
+      "path": "verification/libreyolo26/libreyolo26-xl_b2_fp16.onnx",
+      "size": "xl",
+      "precision": "fp16",
+      "batch": 2,
+      "sha256": "138525db2a507db08a0f40817589b6208d7047593fa625c41f5cae7a4fcb34b7",
+      "bytes": 110786610,
+      "checkpoint": {
+        "url": "https://huggingface.co/LibreYOLO/LibreYOLO26xl/resolve/main/LibreYOLO26xl.pt",
+        "sha256": "841a961c36c26427dcad35f646fe1625c0946a347e16b554121f51c7a5275d20"
+      },
+      "export_tool": "pytorch 2.15.0",
+      "opset": 20,
+      "ir_version": 9,
+      "graph_changes": [
+        {
+          "change": "output_rows",
+          "decision": "D3TV"
+        },
+        {
+          "change": "maximum_in_place_of_pool",
+          "decision": "1BZ2"
+        }
+      ],
+      "fp16_conversion": {
+        "tool": "libreyolo ExportWrapper.half()",
+        "version": "1.10.0",
+        "float32": "the boxes, the scores, the keypoints, the input and the output"
+      },
+      "published": null
+    },
+    {
+      "path": "detectors/object_detectors/libreyolo26/libreyolo26-xl_b3_fp16.onnx",
+      "size": "xl",
+      "precision": "fp16",
+      "batch": 3,
+      "sha256": "ac5147b07b57125dc5a36c2fe26928592a3f2369e39398318435fd7658a88f7b",
+      "bytes": 110786610,
+      "checkpoint": {
+        "url": "https://huggingface.co/LibreYOLO/LibreYOLO26xl/resolve/main/LibreYOLO26xl.pt",
+        "sha256": "841a961c36c26427dcad35f646fe1625c0946a347e16b554121f51c7a5275d20"
+      },
+      "export_tool": "pytorch 2.15.0",
+      "opset": 20,
+      "ir_version": 9,
+      "graph_changes": [
+        {
+          "change": "output_rows",
+          "decision": "D3TV"
+        },
+        {
+          "change": "maximum_in_place_of_pool",
+          "decision": "1BZ2"
+        }
+      ],
+      "fp16_conversion": {
+        "tool": "libreyolo ExportWrapper.half()",
+        "version": "1.10.0",
+        "float32": "the boxes, the scores, the keypoints, the input and the output"
+      },
+      "published": null
+    },
+    {
+      "path": "verification/libreyolo26/libreyolo26-xl_b6_fp16.onnx",
+      "size": "xl",
+      "precision": "fp16",
+      "batch": 6,
+      "sha256": "fc148b68198e6f584c3a7175988d26b21777791ad15ed8d6635a8d6e4ffa21fb",
+      "bytes": 110786610,
+      "checkpoint": {
+        "url": "https://huggingface.co/LibreYOLO/LibreYOLO26xl/resolve/main/LibreYOLO26xl.pt",
+        "sha256": "841a961c36c26427dcad35f646fe1625c0946a347e16b554121f51c7a5275d20"
+      },
+      "export_tool": "pytorch 2.15.0",
+      "opset": 20,
+      "ir_version": 9,
+      "graph_changes": [
+        {
+          "change": "output_rows",
+          "decision": "D3TV"
+        },
+        {
+          "change": "maximum_in_place_of_pool",
+          "decision": "1BZ2"
+        }
+      ],
+      "fp16_conversion": {
+        "tool": "libreyolo ExportWrapper.half()",
+        "version": "1.10.0",
+        "float32": "the boxes, the scores, the keypoints, the input and the output"
+      },
+      "published": null
+    }
+  ]
+}

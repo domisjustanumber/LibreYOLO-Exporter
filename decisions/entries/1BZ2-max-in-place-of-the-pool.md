@@ -30,6 +30,7 @@ Windows, RTX 3070, 2026-12-31, 19 pictures, each EP against the fp32 file on the
   The pool was wrong by 7.6, with a largest value of 8.3.
 - After the change, `s` of both families was good on `trt-rtx` and on `cuda`, in fp32 and fp16: 141 of 141 and 73 of 73
   detections with no one-sided detection, and a mean score difference of 0.0032 or less.
+- Then all sizes of both families were good on `trt-rtx`, in fp32 and fp16 (ADR-36K1).
 - On the CPU the new fp32 files of `n` and `s` of both families give the same bits as the old files.
 
 ## Alternatives rejected

@@ -23,19 +23,15 @@ The test install of the plugin had torch from PyPI, not from the CPU index. The 
 
 ## What is left
 
-1. **The published checkpoints.** The ten checkpoints are checked (ADR-1KSP). Then run the two exports, `finalize` and the sidecar writer.
-2. **Parity.** Run `parity/upstream.py` and `parity/host.py` on the standard picture set with the published checkpoints. Also use
-   `--score 0.05`. Measure the consequences of [ADR-D3TV](decisions/entries/D3TV-convert-step-and-output-rows.md). Then make the payload of the model addition workflow.
-3. **GPU.** Run `parity/host.py --provider` with the keys `cuda` and `trt-rtx`, fp32 and fp16, at the batches 1, 3 and 6. Check that each node is on the GPU,
-   and that opset 18 is good for TensorRT. ONNX Runtime on the CPU calculates much of an fp16 file in fp32, so the CPU
-   result says little about fp16 on a GPU. The largest number inside the small models was 632, and the plugin drops an fp16 file above 16376.
-4. **Real computers.** Run `tests/check_plugin.py` from the packed zip on Windows and on Linux. Then import a model in
-   FreeMoCap, record with it, and look at the result. Also cancel an import while it converts.
-5. **The repository.** Make the GitHub repository and push. The name `LibreYOLO-Exporter` is a proposal.
+The ten published models are exported, compared and checked on an RTX 3070 (ADR-36K1), and the packed plugin passed
+`tests/check_plugin.py` on Windows and in a Linux container (2026-12-31).
+
+1. **The real app.** Import a model in FreeMoCap, record with it, and look at the result. Also cancel an import while it converts.
+2. **The payload** of the model addition workflow, and the step that sets `published` in the lineage. Nothing sets it now.
+3. **The repository.** Make the GitHub repository and push. The name `LibreYOLO-Exporter` is a proposal.
 
 ## Dom decides
 
-- The points 2, 3 and 4 of [ADR-D3TV](decisions/entries/D3TV-convert-step-and-output-rows.md) (the graph review).
 - The license of this repository. It has AGPL-3.0-or-later, as the Roboflow and OpenMMLab exporters. LibreYOLO is MIT, so another
   license is possible.
 - Each release, each upload of a model, each merge, and the entry in `plugin_store_experimental.json` of FreeMoCap.

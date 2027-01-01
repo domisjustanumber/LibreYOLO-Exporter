@@ -1,0 +1,272 @@
+schema_version: "2.0.0-alpha.2"
+source:
+  name: libreyolo-exporter
+  version: 0.1.0-alpha.1
+model_id: libreyolo26
+display_name: LibreYOLO26
+role:
+- object_detector
+license:
+  model:
+    id: Apache-2.0
+    url: https://github.com/LibreYOLO/libreyolo/blob/a25f88c84310e003c2478aee2ce642e952b5ed2c/weights/LICENSE_NOTICE.txt
+  training_data:
+  - name: COCO 2017 (train2017)
+    url: https://cocodataset.org/
+    use: training
+    license:
+      id: CC-BY-4.0 AND LicenseRef-COCO-Images
+      url: https://cocodataset.org/#termsofuse
+  - name: Objects365
+    url: https://www.objects365.org/
+    use: pretraining
+    license:
+      id: CC-BY-4.0 AND LicenseRef-Objects365-Terms
+      url: https://www.objects365.org/download.html
+  - name: ImageNet-1K
+    url: https://www.image-net.org/
+    use: pretraining
+    license:
+      id: LicenseRef-ImageNet-Terms
+      url: https://www.image-net.org/download.php
+input:
+  name: images
+  dtype:
+    fp32: float32
+    fp16: float32
+  color_format: rgb
+  normalization: unit_float
+  resize:
+    method: letterbox
+    pad_position: center
+    rounding: half_even
+    pad_value: 114
+    interpolation: linear
+batching:
+  batch: 3
+  batch_conversion:
+    profile_id: static-batch-v1
+outputs:
+- name: detections
+  dtype:
+    fp32: float32
+    fp16: float32
+  semantic: packed_detections
+  fields:
+  - x1
+  - y1
+  - x2
+  - y2
+  - score
+  - class_index
+object:
+  classes:
+  - person
+  - bicycle
+  - car
+  - motorcycle
+  - airplane
+  - bus
+  - train
+  - truck
+  - boat
+  - traffic light
+  - fire hydrant
+  - stop sign
+  - parking meter
+  - bench
+  - bird
+  - cat
+  - dog
+  - horse
+  - sheep
+  - cow
+  - elephant
+  - bear
+  - zebra
+  - giraffe
+  - backpack
+  - umbrella
+  - handbag
+  - tie
+  - suitcase
+  - frisbee
+  - skis
+  - snowboard
+  - sports ball
+  - kite
+  - baseball bat
+  - baseball glove
+  - skateboard
+  - surfboard
+  - tennis racket
+  - bottle
+  - wine glass
+  - cup
+  - fork
+  - knife
+  - spoon
+  - bowl
+  - banana
+  - apple
+  - sandwich
+  - orange
+  - broccoli
+  - carrot
+  - hot dog
+  - pizza
+  - donut
+  - cake
+  - chair
+  - couch
+  - potted plant
+  - bed
+  - dining table
+  - toilet
+  - tv
+  - laptop
+  - mouse
+  - remote
+  - keyboard
+  - cell phone
+  - microwave
+  - oven
+  - toaster
+  - sink
+  - refrigerator
+  - book
+  - clock
+  - vase
+  - scissors
+  - teddy bear
+  - hair drier
+  - toothbrush
+  decode:
+    selection: nms
+    box_format: xyxy
+    box_space: pixel
+    score_field: score
+    class_field: class_index
+    min_score: 0.25
+    clamp_boxes: true
+    nms:
+      iou_threshold: 0.45
+      score_threshold: 0.01
+      class_agnostic: false
+      post_nms_top_k: 300
+sizes:
+  n:
+    input:
+      shape:
+      - -1
+      - 3
+      - 640
+      - 640
+      resize:
+        target_size:
+        - 640
+        - 640
+    onnx:
+      precision_artifacts:
+        fp32:
+          filename: libreyolo26-n_b3_fp32.onnx
+          sha256: 81a55f9d92723685665d96c4d3eedc6021277b3c4892f45eb648030a06cb4906
+        fp16:
+          filename: libreyolo26-n_b3_fp16.onnx
+          sha256: 1e350be459e65d76510beab7f09348cacf48378658b4e1ccd89e5058a2cf099a
+      output_shapes:
+      - - 3
+        - 8400
+        - 6
+  s:
+    input:
+      shape:
+      - -1
+      - 3
+      - 640
+      - 640
+      resize:
+        target_size:
+        - 640
+        - 640
+    onnx:
+      precision_artifacts:
+        fp32:
+          filename: libreyolo26-s_b3_fp32.onnx
+          sha256: 0c6b73ebaa845757330c2d39c759dc73e4b54921a1538ea2aacb1aeb09c5664a
+        fp16:
+          filename: libreyolo26-s_b3_fp16.onnx
+          sha256: cc921697d88d716624fbe6fdd1b5ad8034f8950fe1c2a05552022ee732172f75
+      output_shapes:
+      - - 3
+        - 8400
+        - 6
+  m:
+    input:
+      shape:
+      - -1
+      - 3
+      - 640
+      - 640
+      resize:
+        target_size:
+        - 640
+        - 640
+    onnx:
+      precision_artifacts:
+        fp32:
+          filename: libreyolo26-m_b3_fp32.onnx
+          sha256: f10ea554566ffa98838c808e7981219a6e19bb20557a01758b6628f18b8065e8
+        fp16:
+          filename: libreyolo26-m_b3_fp16.onnx
+          sha256: 37e69ef3564807018516ba05b205d6a3d17fa89036b4124c15b9d1187bca553c
+      output_shapes:
+      - - 3
+        - 8400
+        - 6
+  l:
+    input:
+      shape:
+      - -1
+      - 3
+      - 640
+      - 640
+      resize:
+        target_size:
+        - 640
+        - 640
+    onnx:
+      precision_artifacts:
+        fp32:
+          filename: libreyolo26-l_b3_fp32.onnx
+          sha256: 78324fb339717c7e83a06a8ca1b3d4a0b718e47b189de86f01f984718a56b364
+        fp16:
+          filename: libreyolo26-l_b3_fp16.onnx
+          sha256: 1c30d9c93e81aae6d235be51cbcda70dd82ce1cff06d48cd1879d1f3e168d029
+      output_shapes:
+      - - 3
+        - 8400
+        - 6
+  xl:
+    input:
+      shape:
+      - -1
+      - 3
+      - 640
+      - 640
+      resize:
+        target_size:
+        - 640
+        - 640
+    onnx:
+      precision_artifacts:
+        fp32:
+          filename: libreyolo26-xl_b3_fp32.onnx
+          sha256: 7fdb867902a1e570475e49f1cf21bc12f8eb937fff54cc04d3185f57d95e4ebe
+        fp16:
+          filename: libreyolo26-xl_b3_fp16.onnx
+          sha256: ac5147b07b57125dc5a36c2fe26928592a3f2369e39398318435fd7658a88f7b
+      output_shapes:
+      - - 3
+        - 8400
+        - 6

@@ -43,7 +43,11 @@ suite = []
 [[tool.skellyspecs.format]]
 id = "model-sidecars"
 writes = "2.0.0-alpha.2"
-written_in = ["libreyolo_exporter/sidecar/build.py"]
+written_in = [
+    "libreyolo_exporter/sidecar/build.py",
+    "exports/detectors/object_detectors/libreyolo26/libreyolo26.yaml",
+    "exports/detectors/keypoint_detectors/libreyolo26/coco17/libreyolo26-coco17.yaml",
+]
 
 [[tool.skellyspecs.format]]
 id = "tracker-pipelines"
