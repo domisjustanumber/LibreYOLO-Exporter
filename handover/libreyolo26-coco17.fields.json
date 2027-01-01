@@ -3,8 +3,8 @@
  "kind": "model",
  "name": "libreyolo26-coco17",
  "contributor": "libreyolo-exporter",
- "source_commit": "794b1ce0e98843483de33fdae84a420371838a40",
- "spec_commit": "dec16b15e4bd444ef1c499f385dd0bcca0ced0fc",
+ "source_commit": "67f866909a8b5bfcd568b3047cf091fe3202f0db",
+ "spec_commit": "ac7b69b0f3a3fef363d7f76ea8d88bc8db8a46a8",
  "sections": [
   "format.versioning",
   "format.composition",
